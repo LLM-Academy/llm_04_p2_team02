@@ -238,5 +238,5 @@
 6. [모두의 AI와 지방 지원사업 통합 계획 (서플, 머니투데이 2026-12-01)](https://supple.kr/news/cmx4fscnu00f7qv7i3takb7qg), [모두의 AI 활용 사례 (정책브리핑, 2026-12-18)](https://www.korea.kr/news/policyNewsView.do?newsId=148978206) · 요약만 확인
 7. 모두의혜택 [소개](https://www.servedream.com/about/), [AI 상담](https://www.servedream.com/chat/), [서구 지원 예시](https://www.servedream.com/service/360000000259/) · 원문 확인, AI 상담은 써 보지 않음
 8. [웰로 앱 소개 (Google Play)](https://play.google.com/store/apps/details?hl=ko&gl=KR&id=com.wello.welfarehello) · 원문 확인
-9. 박준영 · [공식자료 확인](official-note.md), [모은 자료 6건](archive/), [서비스별 5개 구 건수 조사](research.md) · 원문 확인. 자료마다 URL과 열람일이 있음
+9. 박준영 · [공식자료 확인](official-note.md), [모은 자료 6건](archive/), [서비스별 5개 구 건수 조사](archive/research.md) · 원문 확인. 자료마다 URL과 열람일이 있음
 10. 박준영 · [리뷰 분석](reviews/my-analysis.md), [리뷰 50건](reviews/reviews.csv) · 원문 확인
