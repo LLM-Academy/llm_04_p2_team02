@@ -45,3 +45,5 @@ python3 auto.py
 
 `.github/workflows/collect.yml`이 금요일 오전 9시 47분(한국 시간)쯤 돌립니다. GitHub 사정으로 늦어질 수 있습니다.
 키는 저장소 Settings → Secrets and variables → Actions → `DATA_GO_KR_KEY`에 넣습니다. 바로 돌려 보려면 Actions 탭에서 `Run workflow`를 누릅니다.
+
+`공고 확인` 칸 앞의 `[상황: …]`은 지원 이름만 보고 붙인 표시입니다. 승인할 때 참고만 하고, `세부 분야`는 직접 골라 적습니다.

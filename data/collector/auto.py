@@ -88,6 +88,23 @@ def duplicate(name, gu, link, rows):
     return f"[비슷: 팀 표 {similar[1]['번호']}번 {similar[1]['지원']}] " if similar else ''
 
 
+# 이름으로만 고른 상황 표시. 앱의 '더 고르기' 이름을 따르고, 틀릴 수 있어 사람이 확인합니다.
+TAGS = {
+    '장애': '장애', '농어촌': '농업|농가|농기계|농자재|농어|영농|어업|어가|축산|임업',
+    '군 복무': '군인|장병|입영|입대|제대군|군 ?복무', '가족돌봄': '가족 ?돌봄',
+    '결혼·신혼': '결혼|신혼', '학자금·교육': '장학|학자금|대학|학교|교육비',
+    '전세·보증금': '전세|보증금', '건강·마음건강': '마음|심리|정신|건강|의료|질환|진료|검진',
+    '창업': '창업', '아이·임신': '출산|임산|임신|산모|신생아|영유아|아동|아이|난임|다자녀|육아|보육',
+    '청소년': '청소년', '어르신': '어르신|노인|경로|치매', '보훈': '보훈|유공자|참전',
+}
+
+
+def tag(row):
+    found = [t for t, p in TAGS.items() if re.search(p, row['지원'])]
+    if found and '[상황: ' not in row['공고 확인']:
+        row['공고 확인'] = f"[상황: {', '.join(found)}] " + row['공고 확인']
+
+
 def collect(services, conditions):
     by_id = {c['서비스ID']: c for c in conditions}
     for s in services:
@@ -156,12 +173,14 @@ def main():
         })
         new.append(row)
 
+    for row in cands + new: tag(row)
+
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, ['승인', *head])
         w.writeheader()
         w.writerows(cands + new)
-    marked = sum(r['공고 확인'].startswith('[') for r in new)
+    marked = sum(bool(re.search(r'\[(중복|비슷)', r['공고 확인'])) for r in new)
     print(f'{TODAY} 새 후보 {len(new)}건(중복·비슷 표시 {marked}건), 기존 후보 중 값이 달라진 것 {len(changed)}건 → {a.out}')
     for r in new[:20]: print(' -', r['번호'], r['지역'], r['지원'])
 
