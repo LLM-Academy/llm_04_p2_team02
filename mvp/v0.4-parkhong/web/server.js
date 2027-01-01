@@ -10,9 +10,11 @@ import letter from '../api/letter.js';
 import review from '../api/review.js';
 import { MOUNTS } from './mounts.js';
 
+// vercel.json과 같아야 한다. wasm은 휴대폰 안에서 글자를 읽는 프로그램(letter/ocr)에 필요하다.
+const CSP = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'";
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
+  '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.gz': 'application/gzip',
 };
 
 // 주소에 맞는 파일의 자리. 정해 둔 폴더 밖이거나 보여줄 종류가 아니면 null.
@@ -57,7 +59,7 @@ export const server = createServer(async (req, res) => {
   try {
     if (!file) throw new Error('없는 주소');
     const body = await readFile(file);
-    res.writeHead(200, { 'content-type': TYPES[extname(file)], 'content-security-policy': "default-src 'self'", 'cache-control': 'no-store' }).end(body);
+    res.writeHead(200, { 'content-type': TYPES[extname(file)], 'content-security-policy': CSP, 'cache-control': 'no-store' }).end(body);
   } catch {
     res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('찾을 수 없어요.');
   }

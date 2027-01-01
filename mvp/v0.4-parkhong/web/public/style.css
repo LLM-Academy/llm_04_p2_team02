@@ -659,3 +659,11 @@ textarea.line-input { resize: vertical; }
 .said { margin: 0.3rem 0 0; padding: 0; list-style: none; }
 .said li { display: flex; align-items: center; gap: 0.75rem; padding: 0.4rem 0; }
 .said .open { flex: none; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; text-decoration: underline; }
+
+/* 기기가 찾아 가린 개인정보 */
+.found { margin-top: 0.6rem; }
+.found small { display: block; margin-top: 0.2rem; font-size: 0.875rem; }
+.photo .picks button { display: inline-flex; align-items: center; gap: 0.3rem; }
+.photo .picks .icon { width: 1rem; height: 1rem; }
+.photo .picks:empty { display: none; }
+.photo .picks + canvas { margin-top: 0.6rem; }

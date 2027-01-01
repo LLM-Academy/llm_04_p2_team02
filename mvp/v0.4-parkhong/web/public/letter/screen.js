@@ -52,6 +52,7 @@ export function letterScreen({ letter, on }) {
   const sample = async () => add([await (await fetch('/letter/sample.jpg')).blob()]);
 
   async function send() {
+    if (letter.photos.some((photo) => photo.looking === 'wait')) { root.querySelector('.error').textContent = '개인정보를 찾는 중이에요. 잠시만 기다려 주세요.'; return; }
     if (!letter.hidden) { root.querySelector('.error').textContent = `먼저 "${UI.ko.done}"에 표시해 주세요.`; root.querySelector('.hide-check').scrollIntoView({ block: 'center' }); return; }
     const asking = new AbortController();
     set({ stage: 'wait', error: null, asking });
@@ -80,7 +81,7 @@ export function letterScreen({ letter, on }) {
   langSelect(letter, (value) => set({ lang: value })),
   has && h('section', { class: 'box hide-how' }, h('h2', {}, say(lang, 'hide')), h('p', {}, say(lang, 'hideHow'))),
   letter.photos.map((photo, i) => photoBox(photo, {
-    at: i + 1, blurText: say(lang, 'blurry'),
+    at: i + 1, lang, blurText: say(lang, 'blurry'),
     remove: () => { letter.photos.splice(i, 1); set({ hidden: false, error: null }); },
     // 더 가리거나 되돌렸으면 다시 확인받는다.
     changed: () => { if (letter.hidden) { letter.hidden = false; check.querySelector('input').checked = false; root.querySelector('.big').classList.add('waiting'); } },
