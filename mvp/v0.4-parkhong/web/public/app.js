@@ -10,6 +10,9 @@ import { homeScreen } from './home.js';
 import { letterCardsScreen } from './letter/cards.js';
 import { letterResultScreen, letterScreen, newLetter } from './letter/screen.js';
 import { stop as stopReading } from './letter/speak.js';
+import { letterCenterScreen } from './letter/center.js';
+import { stopTalking } from './letter/talk.js';
+import { letterWriteScreen, newDraft, supportText } from './letter/write.js';
 import { pickScreen, planItemScreen, planScreen } from './plan.js';
 import { closedScreen, endingScreen, itemScreen, listScreen, mineScreen, priorityContent } from './results.js';
 import { UNSAVED, resumeScreen } from './resume.js';
@@ -21,6 +24,7 @@ import { aiRequest, reviewByAi, reviewByRules } from './rules/review.js';
 import { detailNames } from './rules/detail.js';
 import { FLOW, QUESTION_NAMES, SEGMENTS, STEPS, firstMissing } from './rules/steps.js';
 import { dateOnly } from './rules/util.js';
+import { phonesOf } from './rules/words.js';
 import { sampleAnswers, sampleBar, sampleScreen } from './sample.js';
 import { contentOf } from './setup.js';
 import * as store from './store.js';
@@ -69,7 +73,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const complete = () => firstMissing(answers) === null;
 const missing = () => STEPS[here.step].missing(answers);
 const buttonText = () => (here.edit ? '이렇게 바꾸기' : STEPS[here.step].button?.(answers) ?? '다음');
-const LETTER = ['letter', 'letterResult', 'letterCards']; // 조건을 고르지 않아도 여는 공문 풀이 화면
+const LETTER = ['letter', 'letterResult', 'letterCards', 'letterCenter', 'letterWrite'];
+const NEED_LETTER = ({ step, id }) => ['letterResult', 'letterCards'].includes(step) || (step === 'letterWrite' && !id); // 풀이 결과가 있어야 그리는 화면 // 조건을 고르지 않아도 여는 공문 풀이 화면
 const NEED_DATA = ['detail', 'priority']; // 지원 자료가 있어야 그리는 고르기 화면
 // 가상 인물로 채운 예시는 저장하지 않아, 전에 저장한 내 답이 그대로 남는다.
 function save() {
@@ -120,7 +125,7 @@ function show(next, { back = false } = {}) {
   // 내 조건에서 고치는 동안은 비어 있어도 된다. 모두 지운 뒤에 뒤로 온 것이면 처음부터 묻는다.
   const fixing = (next.edit || next.step === 'mine') && Object.keys(answers.pick).length > 0;
   const early = gap !== null && !fixing && !['demo', 'sample', 'resume', ...LETTER].includes(next.step) && (at < 0 || at > FLOW.indexOf(gap));
-  here = early ? { step: gap } : ['letterResult', 'letterCards'].includes(next.step) && !letter.result ? { step: 'letter' } : next;
+  here = early ? { step: gap } : NEED_LETTER(next) && !letter.result ? { step: 'letter' } : next;
   if (early) history.replaceState(here, '');
   if (here.field) opened.add(here.field);
   render();
@@ -343,10 +348,20 @@ function letterPage(at) {
     here: () => here.step === at.step,
     open: () => go({ step: 'letterResult' }),
     cards: () => go({ step: 'letterCards' }),
+    center: () => go({ step: 'letterCenter' }),
+    write: () => go({ step: 'letterWrite' }),
     item: (id) => go({ step: 'item', id }),
     again: () => { letter = { ...newLetter(), lang: letter.lang }; history.back(); },
   };
   if (at.step === 'letter') return letterScreen({ letter, on });
+  if (at.step === 'letterCenter') return letterCenterScreen({ lang: letter.lang, place: letter.place, gu: answers.gu, redraw });
+  if (at.step === 'letterWrite') {
+    // 지원 상세에서 열면 그 지원을, 아니면 공문을 보고 쓴다.
+    const x = at.id ? catalog && complete() && resultNow().find(at.id) : letter.result;
+    if (!x) return noticeScreen(catalog || failed ? '지금은 쓸 수 없어요' : '지원을\n찾고 있어요', '뒤로', () => history.back());
+    const source = at.id ? { title: x.name, text: supportText(x), phones: phonesOf(x).map((p) => ({ who: p.gu, number: p.number })) } : { title: x.title || '공문', text: x.text, phones: x.phones };
+    return letterWriteScreen({ lang: at.id ? 'ko' : letter.lang, source, draft: letter.drafts[at.id ?? ''] ??= newDraft(), on });
+  }
   if (at.step === 'letterCards') return letterCardsScreen({ letter });
   return letterResultScreen({ letter, on, now: now(), supports: catalog && complete() ? resultNow().supports : [] });
 }
@@ -428,6 +443,7 @@ function makeScreen(at) {
 
 function render() {
   stopReading();
+  stopTalking();
   const page = screen();
   slider.clear();
   root.replaceChildren(page);
@@ -471,7 +487,7 @@ const sameWindow = draft && FLOW.includes(history.state?.step) && history.state.
 if (draft) here = { step: sameWindow ? draft.step : 'resume' };
 else if (saved && history.state?.step) here = history.state;
 else if (saved && (!demo || location.hash === '#list')) here = { step: 'home' };
-if (['letterResult', 'letterCards'].includes(here.step)) here = { step: 'letter' }; // 새로 열면 결과가 남아 있지 않다
+if (NEED_LETTER(here)) here = { step: 'letter' }; // 새로 열면 결과가 남아 있지 않다
 history.replaceState(here, '', location.pathname + location.search);
 render();
 load();

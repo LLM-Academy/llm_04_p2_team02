@@ -604,3 +604,35 @@ html.large { font-size: 112.5%; }
 .show-card .show-other { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--line); color: var(--sub); }
 .show-buttons { margin-top: 1.2rem; }
 .show-buttons .second { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 0 0 0.6rem; }
+
+/* 묻기, 문의 글, 보내기, 주민센터 */
+.line-input { width: 100%; min-height: 3.25rem; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 1rem; background: #fff; font: inherit; color: var(--ink); line-height: 1.5; }
+textarea.line-input { resize: vertical; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
+.choices button { min-height: 2.75rem; padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 1.4rem; background: var(--card); font-size: 0.9375rem; font-weight: 600; text-align: left; }
+.choices [aria-pressed="true"] { border-color: var(--strong); background: var(--picked); }
+.ask-form { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
+.ask-form input { flex: 1; min-width: 0; }
+.ask-form .second { flex: none; width: auto; margin: 0; }
+.mic { display: flex; align-items: center; justify-content: center; gap: 0.6rem; }
+.mic.on { background: #ffb59c; }
+.hearing { margin-top: 0.5rem; font-weight: 600; }
+.mic-note { margin-top: 0.6rem; padding: 0.8rem; border-radius: 1rem; background: #ffedbd; }
+.mic-note .ko, .calendar .ko { color: inherit; }
+.answer { margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
+.asked { color: var(--sub); }
+.answer .quote, .mine { margin-top: 0.3rem; font-size: 0.9375rem; color: var(--sub); }
+.answer .open { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; padding: 0; border: 0; background: none; }
+.calendar summary { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin-top: 0.3rem; font-weight: 700; cursor: pointer; }
+.calendar fieldset { margin: 0; padding: 0; border: 0; }
+.calendar legend { font-weight: 600; }
+.calendar .note-in { color: inherit; }
+.calendar :checked + .mark { border-color: var(--strong); background: var(--strong); color: var(--on-strong); }
+.send-buttons { display: flex; gap: 0.5rem; }
+.told:not(:empty) { margin-top: 0.4rem; font-weight: 600; }
+.show-card .line-input { margin-top: 0.6rem; }
+.show-card .big { margin-top: 0.8rem; }
+.center-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
+.center-pick .number { display: block; margin-top: 0.3rem; }
+.answer:first-child { border-top: 0; }
+.show-card h2:focus { outline: none; }

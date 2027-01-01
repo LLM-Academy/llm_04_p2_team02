@@ -1,10 +1,12 @@
-// 공문 풀이 주소 /api/letter. { images } 를 받으면 읽어 정리하고, { lang, lines } 를 받으면 번역한다.
+// 공문 풀이 주소 /api/letter. { images } 를 받으면 읽어 정리하고, { lang, lines } 를 받으면 번역하고, { question, text } 를 받으면 그 글에서 답을 찾고, { want, text } 를 받으면 문의 글을 쓴다.
 // 받은 사진과 글은 저장하지도 기록하지도 않는다.
 import { isAllowed } from '../../app/server/src/handle.js';
 import { createLimiter } from '../../app/server/src/limit.js';
+import { MAX_QUESTION, MAX_TEXT, answer } from './answer.js';
 import { askJson } from './gemini.js';
 import { readLetter } from './read.js';
 import { LANGS, MAX_CHARS, MAX_LINES, translate } from './translate.js';
+import { MAX_WANT, write } from './write.js';
 
 const MAX_BYTES = 4_300_000; // 버셀이 받는 가장 큰 요청이 4.5MB
 export const MAX_IMAGES = 3;
@@ -12,6 +14,16 @@ const JPEG = /^\/9j\/[A-Za-z0-9+/]+={0,2}$/; // base64로 적은 JPEG의 앞부�
 
 const isImages = (x) => Array.isArray(x) && x.length > 0 && x.length <= MAX_IMAGES && x.every((i) => typeof i === 'string' && JPEG.test(i));
 const isLines = (x) => Array.isArray(x) && x.length > 0 && x.length <= MAX_LINES && x.every((l) => typeof l === 'string' && l.trim()) && x.join('').length <= MAX_CHARS;
+const isText = (x, most) => typeof x === 'string' && x.trim() !== '' && x.length <= most;
+
+// 받은 것이 무엇인지 보고 할 일을 고른다. 모양이 다르면 null.
+function jobFor(body) {
+  if (isImages(body?.images)) return (ask) => readLetter(body.images, ask);
+  if (Object.hasOwn(LANGS, body?.lang ?? '') && isLines(body.lines)) return async (ask) => ({ lines: await translate(body.lines, body.lang, ask) });
+  if (isText(body?.question, MAX_QUESTION) && isText(body.text, MAX_TEXT)) return (ask) => answer(body, ask);
+  if (isText(body?.want, MAX_WANT) && isText(body.text, MAX_TEXT)) return (ask) => write(body, ask);
+  return null;
+}
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
@@ -31,8 +43,8 @@ export function createHandler({ ask = askJson, pause = wait, allow = createLimit
     } catch {
       // 읽을 수 없는 요청
     }
-    const reading = isImages(body?.images);
-    if (!reading && !(Object.hasOwn(LANGS, body?.lang ?? '') && isLines(body.lines))) return fail(400, 'shape');
+    const job = jobFor(body);
+    if (!job) return fail(400, 'shape');
     const apiKey = key();
     if (!apiKey) return fail(503, 'key');
     if (!allow(request.headers.get('x-real-ip') ?? '알 수 없음')) return fail(429, 'busy');
@@ -44,7 +56,7 @@ export function createHandler({ ask = askJson, pause = wait, allow = createLimit
       if (turn > 1) await pause(1500);
       const once = (question) => ask({ ...question, apiKey, turn, timeoutMs: Math.min(27_000, until - Date.now()) });
       try {
-        return Response.json(reading ? await readLetter(body.images, once) : { lines: await translate(body.lines, body.lang, once) }, { headers });
+        return Response.json(await job(once), { headers });
       } catch (error) {
         last = error;
         console.error('공문 풀이 실패:', error.name === 'TimeoutError' ? '시간 초과' : error.message);

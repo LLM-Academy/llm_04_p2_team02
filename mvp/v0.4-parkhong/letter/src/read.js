@@ -50,12 +50,12 @@ summary, todo, who, miss, words에서 쓰는 숫자와 날짜는 종이에 적�
 const PROMPT = (count) => `${count > 1 ? `사진 ${count}장은 이어지는 한 종이다. 차례대로 이어서 읽어라.` : '이 사진을 읽어라.'} 모든 칸을 한국어로 채워라.`;
 
 const MANY_GAPS = 4; // [안 보임]이 이만큼이면 다시 찍어 달라고 한다
-const ID_NUMBER = /\d{6}\s*[-–]?\s*[1-8][\d*]{6}(?!\d)/g;
+export const ID_NUMBER = /\d{6}\s*[-–]?\s*[1-8][\d*]{6}(?!\d)/g;
 // 이름과 주소 칸에 적힌 것. AI가 [개인정보]로 바꾸지 않고 옮길 때가 있어 한 번 더 가린다. 종이마다 모양이 달라 다 막지는 못한다.
 const NAME = /((?:성\s?명|이름|받는 분|받는 사람)[\s:|]+)(?!\[|생년|주민|주소)[가-힣]{2,5}(?![가-힣])/g;
 const ADDRESS = /(주소(?:[\t:|]|\s*[:|])[\s|]*)(?!\[)[^\n\t|[]{5,}/g;
-const hide = (value) => value.replace(ID_NUMBER, '[개인정보]').replace(NAME, '$1[개인정보]').replace(ADDRESS, '$1[개인정보]');
-const say = (value, most = 200) => (typeof value === 'string' ? hide(value).replace(/\s+/g, ' ').trim().slice(0, most) : '');
+export const hide = (value) => value.replace(ID_NUMBER, '[개인정보]').replace(NAME, '$1[개인정보]').replace(ADDRESS, '$1[개인정보]');
+export const say = (value, most = 200) => (typeof value === 'string' ? hide(value).replace(/\s+/g, ' ').trim().slice(0, most) : '');
 const rows = (value, most) => (Array.isArray(value) ? value.slice(0, most) : []);
 
 // YYYY-MM-DD가 진짜 있는 날이고, 달과 날이 따온 글에, 해가 종이 어딘가에 적혀 있으면 그대로. 아니면 ''.

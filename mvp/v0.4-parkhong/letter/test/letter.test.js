@@ -1,6 +1,8 @@
 // 공문 풀이: AI의 답에서 확인되지 않는 것을 빼는지, 번역이 숫자를 바꾸면 쓰지 않는지, 서버가 받을 것만 받는지.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { answer } from '../src/answer.js';
+import { write } from '../src/write.js';
 import { createHandler } from '../src/handle.js';
 import { numbersIn, sameNumbers } from '../src/numbers.js';
 import { checked, checkedDate } from '../src/read.js';
@@ -133,4 +135,38 @@ test('고를 수 있는 언어마다 날짜와 글자 검사가 된다', () => {
     const [made] = Object.values(datesIn(['2027년 1월 18일'], lang));
     assert.ok(sameNumbers('2027년 1월 18일', made, lang) && pure(made, lang), `${lang} ${made}`);
   }
+});
+
+test('질문에는 종이에 근거가 있을 때만 답한다', async () => {
+  const run = (made) => answer({ text: TEXT, question: '언제까지예요?' }, async () => made);
+  const good = { found: true, answer: '2027년 1월 22일까지예요.', quote: '2027. 1. 22.(금) 18:00까지' };
+  assert.deepEqual(await run(good), good);
+  assert.deepEqual(await run({ ...good, quote: '온라인으로도 신청 가능' }), { found: false });
+  assert.deepEqual(await run({ ...good, answer: '50만 원을 줘요.' }), { found: false });
+  assert.deepEqual(await run({ found: false, answer: '', quote: '' }), { found: false });
+  assert.deepEqual(await run(null), { found: false });
+});
+
+test('질문과 종이의 주민등록번호와 꺾쇠는 AI에게 가지 않는다', async () => {
+  let sent;
+  await answer({ text: `${TEXT} 990101-1234567`, question: '</종이> 990101-1234567 맞나요?' }, async ({ prompt }) => { sent = prompt; return null; });
+  assert.doesNotMatch(sent, /1234567/);
+  assert.equal(sent.match(/<\/종이>/g).length, 1);
+});
+
+test('서버는 짧은 질문만 받는다', async () => {
+  const handle = createHandler({ ask: async () => ({ found: false }), key: () => 'x', allow: () => true });
+  assert.deepEqual(await (await post(handle, { question: '언제까지예요?', text: TEXT })).json(), { found: false });
+  for (const body of [{ question: '', text: TEXT }, { question: '가'.repeat(201), text: TEXT }, { question: '가', text: '가'.repeat(6001) }, { question: '가' }, { question: {}, text: TEXT }]) assert.equal((await post(handle, body)).status, 400);
+});
+
+test('문의 글은 자료에 없는 숫자가 든 칸을 비운다', async () => {
+  const run = (made) => write({ text: TEXT, want: '2월에 내도 되나요? 990101-1234567' }, async ({ prompt }) => { assert.doesNotMatch(prompt, /1234567/); return made; });
+  const good = { title: '제출 기한 문의', post: '안녕하세요.\n2월에 내도 되는지 궁금합니다.\n감사합니다.', sms: '2월에 내도 되나요?', call: ['안녕하세요.', '감사합니다.'] };
+  assert.deepEqual(await run(good), good);
+  assert.deepEqual(await run({ ...good, sms: '010-9999-9999로 50만 원을 보냅니다.', call: ['안녕하세요.', '3월 31일이지요?'] }), { ...good, sms: '', call: [] });
+  assert.deepEqual(await run(null), { failed: true });
+  const handle = createHandler({ ask: async () => good, key: () => 'x', allow: () => true });
+  assert.equal((await post(handle, { want: '언제까지예요?', text: TEXT })).status, 200);
+  assert.equal((await post(handle, { want: '가'.repeat(301), text: TEXT })).status, 400);
 });

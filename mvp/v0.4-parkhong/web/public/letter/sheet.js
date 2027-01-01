@@ -21,8 +21,12 @@ export function leftText(iso, today) {
 const LOCALE = { th: 'th-TH-u-ca-gregory', tl: 'fil', ne: 'ne-u-nu-latn', km: 'km-u-nu-latn' };
 export const longDate = (iso, lang) => new Intl.DateTimeFormat(LOCALE[lang] ?? lang, { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }).format(parseDay(iso));
 
-// 휴대폰 달력에 넣는 파일. 마감일 하루짜리 일정이고, 하루 전 아침 9시에 알린다.
-export function calendarFile(title, { what, date, quote }, now = new Date()) {
+// 고를 수 있는 알림(며칠 전). 아침 9시에 알리므로, 그때가 이미 지났으면 뺀다.
+export const ALARMS = [3, 1, 0];
+export const alarmsFor = (iso, now) => ALARMS.filter((days) => addDays(parseDay(iso), -days).getTime() + 9 * 3_600_000 > now.getTime());
+
+// 휴대폰 달력에 넣는 파일. 마감일 하루짜리 일정이고, before에 든 날(며칠 전)마다 아침 9시에 알린다.
+export function calendarFile(title, { what, date, quote }, { now = new Date(), before = [3, 1] } = {}) {
   const safe = (text) => text.replace(/[\\;,]/g, '\\$&').replace(/\s+/g, ' ');
   const day = (d) => isoDate(d).replaceAll('-', ''), start = parseDay(date);
   // 한 줄은 75바이트까지라서 나눠 적는다.
@@ -37,7 +41,19 @@ export function calendarFile(title, { what, date, quote }, now = new Date()) {
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//gwangcle//letter//KO', 'BEGIN:VEVENT', `UID:${date}-${now.getTime()}@gwangcle`,
     `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${day(start)}`, `DTEND;VALUE=DATE:${day(addDays(start, 1))}`,
     `SUMMARY:${safe(`[${what || '마감'}] ${title}`)}`, `DESCRIPTION:${safe(`공문에 적힌 글: ${quote}. AI가 읽은 날짜이니 종이에서 다시 확인하세요.`)}`,
-    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${safe(title)}`, 'TRIGGER:-PT15H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].map(fold).join('\r\n');
+    // 하루짜리 일정은 0시에 시작한다. 하루 전 9시는 15시간 앞, 그날 9시는 9시간 뒤.
+    ...before.flatMap((days) => ['BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${safe(title)}`, `TRIGGER:${days ? `-PT${days * 24 - 9}H` : 'PT9H'}`, 'END:VALARM']), 'END:VEVENT', 'END:VCALENDAR', ''].map(fold).join('\r\n');
+}
+
+// 가족이나 복지사에게 보낼 글. 원문 전체는 넣지 않고 챙길 것만 적는다. 번역이 없는 줄은 한국어로 적는다.
+export function shareText(x, { lang, made, today, word }) {
+  const t = (ko) => made[ko] ?? ko, main = nextDeadline(x, today);
+  const part = (key, rows) => (rows.length ? ['', `■ ${word(key)}`, ...rows.map((row) => `- ${row}`)] : []);
+  return [`[${t(x.title || '공문')}]`, x.from, word(x.must),
+    ...part('until', main ? [`${longDate(main.date, lang)} (${main.quote})`] : []),
+    ...part('dates', x.dates.filter((d) => d !== main).map((d) => [d.what && t(d.what), d.quote].filter(Boolean).join(': '))),
+    ...part('todo', x.todo.map((d) => t(d.text))), ...part('bring', x.bring.map((b) => t(b.name))),
+    ...part('call', x.phones.map((p) => `${p.who} ${p.number}`.trim())), '', word('check')].filter((line) => typeof line === 'string').join('\n');
 }
 
 // 이름이 공문에 나오는 앱 속 지원. 같은 지원인지는 알 수 없으므로 화면에서 "이름이 비슷한"이라고 적는다.

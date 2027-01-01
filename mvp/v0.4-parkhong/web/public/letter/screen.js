@@ -4,26 +4,19 @@ import { dateOnly, parseDay } from '../rules/util.js';
 import { h, icon } from '../ui/dom.js';
 import { frame, glyph, listOf, pickFrame, rowButton } from '../ui/parts.js';
 import { toast } from '../ui/toast.js';
+import { errorText, post, say, textOf, translated } from './api.js';
+import { askBox } from './ask.js';
 import { CARDS } from './cards.js';
 import { UI, guessLang } from './langs.js';
 import { loadPhoto, photoBox, photoButton, toSend } from './photo.js';
-import { calendarFile, leftText, linesOf, longDate, nextDeadline, related } from './sheet.js';
+import { shareDialog } from './share.js';
+import { alarmsFor, calendarFile, leftText, linesOf, longDate, nextDeadline, related } from './sheet.js';
 import { speak, stop, voiceFor, voicesReady } from './speak.js';
 
 const MOST_PHOTOS = 3;
-const WAIT = 60_000;
 const DANURI = '1577-1366'; // 성평등가족부 다누리콜센터. 2027-01-01 확인 https://www.mogef.go.kr/cc/dcc/cc_dcc_f001.do
 
-export const newLetter = () => ({ lang: guessLang(), photos: [], hidden: false, stage: 'pick', error: null, result: null, made: {}, translating: false, slow: false, asking: null });
-
-async function post(body, signal) {
-  const res = await fetch('/api/letter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.any([AbortSignal.timeout(WAIT), signal].filter(Boolean)) });
-  if (!res.ok) throw new Error(String(res.status));
-  return res.json();
-}
-
-// 고른 언어로 크게, 한국어를 그 아래 작게. 한국어를 고르면 한 번만.
-const say = (lang, key) => (lang === 'ko' ? UI.ko[key] : [h('span', { lang }, UI[lang][key]), h('small', { class: 'ko', lang: 'ko' }, UI.ko[key])]);
+export const newLetter = () => ({ lang: guessLang(), photos: [], hidden: false, stage: 'pick', error: null, result: null, made: {}, translating: false, slow: false, asking: null, asked: [], drafts: {}, place: { gu: null, dong: '' } });
 
 function langSelect(letter, onChange) {
   const select = h('select', { name: 'lang', onchange: (event) => onChange(event.target.value) },
@@ -65,12 +58,12 @@ export function letterScreen({ letter, on }) {
       const images = await Promise.all(letter.photos.map(toSend)), result = await post({ images }, asking.signal);
       if (letter.asking !== asking || asking.signal.aborted) return;
       if (result.kind !== 'letter') { set({ stage: 'pick', error: result.kind === 'other' ? 'other' : 'blurry' }); return; }
-      Object.assign(letter, { stage: 'pick', result: { ...result, blurry: letter.photos.some((photo) => photo.blurry) }, made: {} });
+      Object.assign(letter, { stage: 'pick', result: { ...result, blurry: letter.photos.some((photo) => photo.blurry) }, made: {}, asked: [], drafts: {} });
       if (on.here()) on.open();
     } catch (error) {
       if (asking.signal.aborted) return;
       console.error('공문 풀이:', error.message);
-      set({ stage: 'pick', error: error.message === '429' ? '지금은 쓰는 사람이 많아요. 1분쯤 뒤에 다시 해 주세요.' : error.message === '503' ? '이 서버에는 아직 AI 키가 없어 읽을 수 없어요.' : 'fail' });
+      set({ stage: 'pick', error: errorText(lang, error) });
     }
   }
 
@@ -95,6 +88,7 @@ export function letterScreen({ letter, on }) {
     photoButton('camera', has ? '다음 장 찍기' : say(lang, 'take'), { camera: true, onpick: add }),
     photoButton('frame', has ? '더 고르기' : say(lang, 'pick'), { onpick: add })),
   !has && h('button', { type: 'button', class: 'plain', 'data-key': 'sample', onclick: sample }, '연습용 공문으로 해 보기'),
+  !has && h('button', { type: 'button', class: 'plain', 'data-key': 'center', onclick: on.center }, say(lang, 'center')),
   has && check,
   h('p', { class: 'note' }, say(lang, 'sent')));
   return root;
@@ -134,15 +128,9 @@ export function letterResultScreen({ letter, on, supports, now }) {
   async function fill() {
     if (ready || letter.translating) return;
     letter.translating = true;
-    const lines = linesOf(x);
-    try {
-      const { lines: got } = await post({ lang, lines });
-      letter.made[lang] = Object.fromEntries(lines.map((ko, i) => [ko, got[i]]));
-    } catch (error) {
-      console.error('번역:', error.message);
-      letter.made[lang] = {};
-      toast('번역하지 못해 한국어로 보여드려요.');
-    }
+    const got = await translated(lang, linesOf(x));
+    if (!Object.keys(got).length) toast('번역하지 못해 한국어로 보여드려요.');
+    letter.made[lang] = got;
     letter.translating = false;
     if (letter.result === x && on.here()) on.redraw();
   }
@@ -156,9 +144,17 @@ export function letterResultScreen({ letter, on, supports, now }) {
     h('div', { class: 'until-row' }, aloud(h('b', { lang }, longDate(main.date, lang)), longDate(main.date, 'ko'), `${UI[lang].until}: ${longDate(main.date, lang)}`), h('span', { class: 'chip' }, leftText(main.date, today))),
     lang !== 'ko' && h('small', { class: 'ko', lang: 'ko' }, longDate(main.date, 'ko')),
     h('p', { class: 'quote' }, '종이에 적힌 글: ', main.quote),
-    parseDay(main.date) >= today && h('button', { type: 'button', class: 'open', onclick: () => save(main) }, h('span', {}, say(lang, 'save')), icon('next')));
-  const save = (d) => {
-    const url = URL.createObjectURL(new Blob([calendarFile(title, d)], { type: 'text/calendar' }));
+    parseDay(main.date) >= today && calendarBox(main));
+  // 알림을 고르고 달력에 넣는다. 처음에는 3일 전과 하루 전이 골라져 있다.
+  function calendarBox(d) {
+    const can = alarmsFor(d.date, now), picks = can.map((days) => h('input', { type: 'checkbox', value: String(days), checked: days > 0 || can.length === 1 }));
+    return h('details', { class: 'calendar' }, h('summary', {}, icon('bell'), h('span', {}, say(lang, 'save'))),
+      picks.length > 0 && h('fieldset', {}, h('legend', {}, say(lang, 'alarm')), picks.map((input, i) => h('label', { class: 'slow' }, input, h('span', { class: 'mark' }, icon('check')), h('span', {}, say(lang, `d${can[i]}`))))),
+      h('button', { type: 'button', class: 'second', onclick: () => save(d, picks.filter((p) => p.checked).map((p) => Number(p.value))) }, say(lang, 'save')),
+      h('p', { class: 'note-in' }, say(lang, 'alarmNote')));
+  }
+  const save = (d, before) => {
+    const url = URL.createObjectURL(new Blob([calendarFile(title, d, { before })], { type: 'text/calendar' }));
     h('a', { href: url, download: '마감일.ics' }).click();
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
   };
@@ -174,6 +170,9 @@ export function letterResultScreen({ letter, on, supports, now }) {
     box('miss', x.miss, (m) => line(m.text), 'dots', ' warn'),
   ];
   const unsure = [x.blurry && say(lang, 'blurry'), x.unread.length > 0 && ['사진에서 읽지 못한 곳: ', x.unread.map((u, i) => [i > 0 && ', ', text(u)])], x.dropped > 0 && `종이의 글과 맞지 않아 뺀 내용이 ${x.dropped}가지 있어요.`].filter(Boolean);
+
+  const share = shareDialog({ letter, today });
+  const tool = (key, look, name, onPress) => rowButton({ key, onPress }, glyph(look), h('span', { class: 'row-text' }, h('b', { lang }, name(lang, key)), lang !== 'ko' && h('small', { class: 'ko', lang: 'ko' }, name('ko', key))), icon('next'));
 
   let reading = null;
   const listen = h('button', { type: 'button', class: 'big listen', 'data-key': 'listen', disabled: !ready }, icon('sound'), h('span', {}, say(lang, 'listen')));
@@ -197,12 +196,17 @@ export function letterResultScreen({ letter, on, supports, now }) {
   !ready && h('p', { class: 'box', role: 'status' }, '번역하고 있어요…'),
   unsure.length > 0 && h('section', { class: 'box warn' }, head('confirm'), h('ul', { class: 'dots' }, unsure.map((u) => h('li', {}, u)))),
   body,
+  askBox({ letter }),
   x.words.length > 0 && h('section', { class: 'box' }, head('words'), h('dl', { class: 'words' }, x.words.map((w) => [h('dt', {}, w.word), h('dd', {}, text(w.easy))]))),
   h('section', { class: 'box' }, head('call'), listOf([
     ...x.phones.map((p) => h('a', { class: 'row', href: `tel:${p.number.replace(/[^\d+]/g, '')}` }, icon('phone'), h('span', { class: 'row-text' }, h('b', {}, `${p.who} ${p.number}`), h('small', {}, '종이에 적힌 번호')), icon('next'))),
     lang !== 'ko' && h('a', { class: 'row', href: `tel:${DANURI}` }, icon('phone'), h('span', { class: 'row-text' }, h('b', {}, `다누리콜센터 ${DANURI}`), h('small', { lang }, UI[lang].help)), icon('next')),
   ].filter(Boolean)), h('p', { class: 'note-in' }, say(lang, 'real'))),
-  lang !== 'ko' && h('div', { class: 'box line' }, rowButton({ key: 'cards', onPress: on.cards }, glyph('talk'), h('span', { class: 'row-text' }, h('b', { lang }, CARDS[lang].name), h('small', { class: 'ko', lang: 'ko' }, CARDS.ko.name)), icon('next'))),
+  h('section', { class: 'box' }, h('h2', {}, say(lang, 'help2')), listOf([
+    tool('write', 'chat', textOf, on.write), tool('share', 'people', textOf, () => share.showModal()),
+    lang !== 'ko' && tool('name', 'talk', (code) => CARDS[code].name, on.cards), tool('center', 'home', textOf, on.center),
+  ].filter(Boolean))),
+  share,
   near.length > 0 && h('section', { class: 'box' }, h('h2', {}, '이름이 비슷한 지원이 앱에 있어요'), listOf(near.map((s) => rowButton({ key: s.id, field: s.field, onPress: () => on.item(s.id) }, glyph(s.icon), h('span', { class: 'row-text' }, h('b', {}, s.name), h('small', {}, '같은 지원인지는 확인이 필요해요')), icon('next'))))),
   h('details', { class: 'box origin' }, h('summary', {}, say(lang, 'korean')), h('p', { lang: 'ko' }, x.text)),
   h('p', { class: 'note' }, say(lang, 'check')),

@@ -192,6 +192,7 @@ export function itemScreen({ r, id, plan, go, act }) {
   x.yes.length > 0 && section('맞는 조건', marks(x.yes, true)),
   x.quote && !x.quoteRepeats && section('공고에 적힌 문장', h('blockquote', {}, words(x.quote))),
   phoneSection(x),
+  !event && h('div', { class: 'box line' }, rowButton({ key: 'write', onPress: () => go({ step: 'letterWrite', id }) }, h('span', { class: 'row-text' }, h('b', {}, '문의 글 써 주기'), h('small', {}, '문의 글, 문자, 전화할 때 읽을 말')), icon('next'))),
   h('p', { class: 'note' }, checked.filter(Boolean).join(' ')));
 }
 

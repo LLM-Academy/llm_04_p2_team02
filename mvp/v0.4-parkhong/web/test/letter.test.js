@@ -4,9 +4,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { LANGS } from '../../letter/src/translate.js';
 import { ASKS, CARDS, REPLIES, extraOf } from '../public/letter/cards.js';
+import { CENTERS, HOURS } from '../public/letter/centers.js';
+import { HELP } from '../public/letter/help.js';
 import { UI, guessLang } from '../public/letter/langs.js';
-import { calendarFile, leftText, linesOf, longDate, nextDeadline, related, sharpness, BLURRY } from '../public/letter/sheet.js';
+import { alarmsFor, calendarFile, leftText, linesOf, longDate, nextDeadline, related, shareText, sharpness, BLURRY } from '../public/letter/sheet.js';
 import { voiceFor } from '../public/letter/speak.js';
+import { supportText } from '../public/letter/write.js';
 import { fileFor } from '../server.js';
 import { catalog, day } from './helpers.js';
 
@@ -22,7 +25,8 @@ test('남은 마감일 가운데 가장 가까운 것을 고르고, 모두 지�
 });
 
 test('달력 파일은 그날 하루짜리이고, 글이 달력의 다른 칸으로 새지 않는다', () => {
-  const file = calendarFile('안내\nEND:VEVENT, 둘; 셋', { what: '마감', date: '2027-01-31', quote: '1월 31일까지' }, new Date('2027-01-01T00:00:00Z'));
+  const file = calendarFile('안내\nEND:VEVENT, 둘; 셋', { what: '마감', date: '2027-01-31', quote: '1월 31일까지' }, { now: new Date('2027-01-01T00:00:00Z'), before: [3, 1, 0] });
+  assert.deepEqual(file.match(/TRIGGER.*(?=\r)/g), ['TRIGGER:-PT63H', 'TRIGGER:-PT15H', 'TRIGGER:PT9H']);
   assert.match(file, /DTSTART;VALUE=DATE:20270131\r\nDTEND;VALUE=DATE:20270201/);
   assert.equal(file.match(/^END:VEVENT/gm).length, 1);
   for (const line of file.split('\r\n')) assert.ok(Buffer.byteLength(line) <= 75, line);
@@ -44,6 +48,7 @@ test('언어마다 모든 글이 있고, 서버가 번역하는 언어와 같다
   for (const [lang, texts] of Object.entries(UI)) {
     for (const key of Object.keys(UI.ko)) assert.ok(texts[key], `${lang} ${key}`);
     assert.equal(Object.keys(texts).includes('undefined'), false, lang);
+    for (const key of Object.keys(HELP.ko)) { assert.ok(HELP[lang][key], `${lang} ${key}`); assert.ok(!(key in texts), key); }
     if (lang !== 'ko') assert.match(longDate('2027-01-22', lang), /2027/, lang);
   }
 });
@@ -61,7 +66,7 @@ test('목소리는 그 언어의 것만 쓰고, 기기 안의 것을 먼저 고�
 
 test('연습용 공문 사진이 있고, 사진과 결과를 저장하는 코드가 없다', () => {
   assert.ok(existsSync(fileFor('/letter/sample.jpg')));
-  for (const name of ['screen', 'cards', 'photo', 'sheet', 'speak', 'langs']) assert.doesNotMatch(readFileSync(fileFor(`/letter/${name}.js`), 'utf8'), /localStorage|sessionStorage|indexedDB|document\.cookie/);
+  for (const name of ['screen', 'cards', 'photo', 'sheet', 'speak', 'langs', 'api', 'ask', 'talk', 'write', 'share', 'center']) assert.doesNotMatch(readFileSync(fileFor(`/letter/${name}.js`), 'utf8'), /localStorage|sessionStorage|indexedDB|document\.cookie/);
 });
 
 test('또렷한 글자와 흐린 글자를 가린다', () => {
@@ -83,4 +88,32 @@ test('창구 카드는 언어마다 모든 문장이 있고, 상담 번호가 �
     assert.ok(!('undefined' in texts) && texts.interpreter.includes('1577-1366'), lang);
   }
   assert.deepEqual([extraOf('why', X), extraOf('papers', X), extraOf('pay', X)], [['이사비 안내'], ['신분증'], []]);
+});
+
+test('이미 지난 알림은 고를 수 없다', () => {
+  const at = (date, hour) => { const t = day(2027, 1, date); t.setHours(hour); return alarmsFor('2027-01-22', t); };
+  assert.deepEqual([at(1, 0), at(19, 10), at(21, 10), at(22, 10)], [[3, 1, 0], [1, 0], [0], []]);
+});
+
+test('보낼 요약에는 챙길 것만 있고 종이의 글 전체는 없다', () => {
+  const x = { ...X, from: '누리구청', must: 'choice', text: '종이 전체의 글', todo: [{ text: '신청서를 내요.' }], phones: [{ who: '담당', number: '062-000-0123' }] };
+  const word = (key) => UI.ko[key] ?? HELP.ko[key], out = shareText(x, { lang: 'ko', made: {}, today: day(2027, 1, 3), word });
+  for (const text of ['이사비 안내', '2027년 1월 22일', '1월 22일까지', '신청서를 내요.', '신분증', '062-000-0123']) assert.ok(out.includes(text), text);
+  assert.ok(!out.includes(x.text) && !out.includes('undefined'));
+  assert.ok(shareText(x, { lang: 'vi', made: { 신분증: 'Căn cước' }, today: day(2027, 1, 3), word }).includes('- Căn cước'));
+});
+
+test('주민센터는 5개 구 96곳이고, 주소와 전화번호가 그 구의 것이다', () => {
+  const prefix = { 동구: '062-608-', 서구: '062-350-', 남구: '062-607-', 북구: '062-410-', 광산구: '062-960-' };
+  assert.deepEqual(Object.keys(CENTERS).sort(), Object.keys(prefix).sort());
+  assert.equal(Object.values(CENTERS).flat().length, 96);
+  for (const [gu, list] of Object.entries(CENTERS)) for (const [dong, address, phone] of list) {
+    assert.ok(address.startsWith(`${gu} `) && phone.startsWith(prefix[gu]) && /^[\d-]{12}$/.test(phone), `${gu} ${dong}`);
+  }
+  for (const gu of Object.keys(HOURS)) assert.ok(HOURS[gu].url.includes('.go.kr/'));
+});
+
+test('지원 문의 글에는 지원 자료만 보내고 내 답은 넣지 않는다', () => {
+  const text = supportText({ name: '월세 지원', get: '월 20만 원', when: '상시', quote: '', yes: ['만 29세입니다.'] });
+  assert.equal(text, '월세 지원\n내용: 월 20만 원\n신청: 상시');
 });
