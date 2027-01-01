@@ -1,6 +1,7 @@
 // 공문 사진을 기기 안에서 줄이고 개인정보를 가린다. 보내는 것은 화면에 보이는 그림 그대로라서, 가린 곳의 원래 글은 나가지 않는다.
 // 새로 그린 그림이라 사진에 붙어 있던 찍은 곳과 시각도 빠진다.
 import { h, icon } from '../ui/dom.js';
+import { BLURRY, sharpness } from './sheet.js';
 
 const LONG = 1800; // 긴 쪽의 점 수. 작은 글씨도 읽히면서 보내기에 크지 않은 크기
 const MOST = 1_000_000; // 한 장의 가장 큰 크기(바이트). 세 장을 보내도 서버가 받을 수 있게
@@ -12,6 +13,8 @@ export async function loadPhoto(file) {
   const canvas = h('canvas', { role: 'img', 'aria-label': '고른 사진', width: Math.round(picture.width * scale), height: Math.round(picture.height * scale) });
   const photo = { canvas, picture, marks: [] };
   paint(photo);
+  // 가리기 전에 잰다. 까만 칠의 가장자리는 늘 또렷하다.
+  photo.blurry = sharpness(canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height)) < BLURRY;
   return photo;
 }
 
@@ -35,7 +38,7 @@ function stroke(pen, points, width, height) {
 }
 
 // 손가락이나 마우스로 문질러 가리는 칸. changed는 가린 곳이 바뀔 때마다 부른다.
-export function photoBox(photo, { at, remove, changed }) {
+export function photoBox(photo, { at, remove, changed, blurText }) {
   const { canvas, marks } = photo;
   const redo = () => { paint(photo); undo.disabled = clear.disabled = marks.length === 0; changed(); };
   const button = (text, work) => h('button', { type: 'button', class: 'pill-button', onclick: work }, text);
@@ -66,6 +69,7 @@ export function photoBox(photo, { at, remove, changed }) {
 
   return h('div', { class: 'photo' },
     h('div', { class: 'photo-head' }, h('b', {}, `${at}장째`), h('button', { type: 'button', class: 'danger', onclick: remove }, '이 사진 빼기')),
+    photo.blurry && h('p', { class: 'box warn blurry', role: 'status' }, blurText),
     canvas, h('div', { class: 'photo-tools' }, undo, top, clear));
 }
 

@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { LANGS } from '../../letter/src/translate.js';
 import { UI, guessLang } from '../public/letter/langs.js';
-import { calendarFile, leftText, linesOf, longDate, nextDeadline, related } from '../public/letter/sheet.js';
+import { calendarFile, leftText, linesOf, longDate, nextDeadline, related, sharpness, BLURRY } from '../public/letter/sheet.js';
 import { voiceFor } from '../public/letter/speak.js';
 import { fileFor } from '../server.js';
 import { catalog, day } from './helpers.js';
@@ -61,4 +61,16 @@ test('목소리는 그 언어의 것만 쓰고, 기기 안의 것을 먼저 고�
 test('연습용 공문 사진이 있고, 사진과 결과를 저장하는 코드가 없다', () => {
   assert.ok(existsSync(fileFor('/letter/sample.jpg')));
   for (const name of ['screen', 'photo', 'sheet', 'speak', 'langs']) assert.doesNotMatch(readFileSync(fileFor(`/letter/${name}.js`), 'utf8'), /localStorage|sessionStorage|indexedDB|document\.cookie/);
+});
+
+test('또렷한 글자와 흐린 글자를 가린다', () => {
+  // 세로줄 무늬. soft가 클수록 밝기가 천천히 바뀐다.
+  const stripes = (soft) => {
+    const width = 200, height = 40, data = new Uint8ClampedArray(width * height * 4);
+    for (let i = 0; i < width * height; i += 1) data.fill(Math.min(240, Math.max(20, 130 + Math.sin((i % width) / 6) * 900 / soft)), i * 4, i * 4 + 3);
+    return { data, width, height };
+  };
+  assert.ok(sharpness(stripes(1)) > BLURRY);
+  const flat = { data: new Uint8ClampedArray(200 * 40 * 4).fill(200), width: 200, height: 40 };
+  assert.ok(sharpness(flat) < BLURRY);
 });

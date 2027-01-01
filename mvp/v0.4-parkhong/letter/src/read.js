@@ -30,7 +30,7 @@ export const SYSTEM = `너는 관공서, 학교, 공공기관이 보낸 한국�
 
 칸마다 쓰는 법
 - kind: 안내문이나 고지서 같은 글이면 letter, 글이 아닌 사진이거나 개인 편지·광고지·영수증이면 other, 흐리거나 잘려서 대부분 못 읽으면 unreadable.
-- text: 사진의 글을 위에서 아래로, 보이는 그대로 옮긴다. 줄바꿈을 지킨다. 못 읽는 글자는 [안 보임], 까맣게 가린 곳은 [가림]이라고 쓴다. 받는 사람의 이름, 주민등록번호, 집 주소, 계좌번호가 보이면 옮기지 말고 [개인정보]라고 쓴다.
+- text: 사진의 글을 위에서 아래로, 보이는 그대로 옮긴다. 줄바꿈을 지킨다. 못 읽는 글자는 [안 보임]이라고 쓴다. 종이가 사진 밖으로 잘려 줄이 중간에 끊겼으면 뒷말을 이어 만들지 말고 끊긴 데서 [안 보임]이라고 쓴다. 전화번호와 숫자가 흐리면 비슷한 번호를 만들지 말고 [안 보임], 까맣게 가린 곳은 [가림]이라고 쓴다. 받는 사람의 이름, 주민등록번호, 집 주소, 계좌번호가 보이면 옮기지 말고 [개인정보]라고 쓴다.
 - unread: 흐리거나 잘려서 못 읽은 부분이 무엇에 관한 것인지 짧게. 예: "신청 기간의 끝나는 날". 항목 이름(예: "일시", "기한")은 보이는데 그 내용이 흐려서 안 읽히면 반드시 적는다. 가린 곳은 넣지 않는다. 다 읽었으면 [].
 - title: 종이의 제목 그대로. from: 보낸 곳의 이름 그대로.
 - must: 받는 사람이 꼭 해야 하는 일이 있으면 must(세금, 과태료, 의무 신고, 제출), 원하는 사람만 하면 되면 choice(지원 신청, 행사 참여), 알아 두기만 하면 되면 info, 모르겠으면 unclear.
@@ -49,6 +49,7 @@ summary, todo, who, miss, words에서 쓰는 숫자와 날짜는 종이에 적�
 
 const PROMPT = (count) => `${count > 1 ? `사진 ${count}장은 이어지는 한 종이다. 차례대로 이어서 읽어라.` : '이 사진을 읽어라.'} 모든 칸을 한국어로 채워라.`;
 
+const MANY_GAPS = 4; // [안 보임]이 이만큼이면 다시 찍어 달라고 한다
 const ID_NUMBER = /\d{6}\s*[-–]?\s*[1-8][\d*]{6}(?!\d)/g;
 // 이름과 주소 칸에 적힌 것. AI가 [개인정보]로 바꾸지 않고 옮길 때가 있어 한 번 더 가린다. 종이마다 모양이 달라 다 막지는 못한다.
 const NAME = /((?:성\s?명|이름|받는 분|받는 사람)[\s:|]+)(?!\[|생년|주민|주소)[가-힣]{2,5}(?![가-힣])/g;
@@ -77,6 +78,9 @@ export function checked(raw) {
   if (!unread.length && all.includes('[안 보임]')) unread.push('글자 일부');
   if (raw?.kind !== 'letter' || plain(all).length < 20) return { kind: raw?.kind === 'other' ? 'other' : 'unreadable', unread };
 
+  // 못 읽은 곳이 많으면 읽은 것도 믿기 어렵다. 흐린 사진에서 전화번호를 지어낸 적이 있어, 다시 찍게 한다.
+  if (all.split('[안 보임]').length > MANY_GAPS) return { kind: 'unreadable', unread };
+
   const base = plain(all), known = knownNumbers(all);
   for (const n of numbersIn(all)) known.add(n);
   const written = (quote) => plain(quote).length > 1 && base.includes(plain(quote));
@@ -100,7 +104,7 @@ export function checked(raw) {
     money: keep(raw.money, 5, (x) => written(x.quote) && /\d/.test(x.quote)).map((x) => ({ what: say(x.what, 40), quote: say(x.quote) })),
     who: both(raw.who, 6),
     miss: both(raw.miss, 3),
-    phones: keep(raw.phones, 4, (x) => phone(x.number).length >= 3 && phone(all).includes(phone(x.number))).map((x) => ({ who: say(x.who, 40), number: say(x.number, 20) })),
+    phones: keep(raw.phones, 4, (x) => phone(x.number).length >= 3 && !/^0+$/.test(phone(x.number)) && phone(all).includes(phone(x.number))).map((x) => ({ who: say(x.who, 40), number: say(x.number, 20) })),
     words: keep(raw.words, 5, (x) => written(x.word) && honest(x.easy)).map((x) => ({ word: say(x.word, 30), easy: say(x.easy, 120) })),
     dropped,
   };

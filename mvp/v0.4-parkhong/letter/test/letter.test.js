@@ -48,6 +48,13 @@ test('공문이 아니거나 못 읽은 사진은 내용을 돌려주지 않는�
   assert.equal(checked(null).kind, 'unreadable');
 });
 
+test('못 읽은 곳이 많으면 읽은 것도 보여주지 않고 다시 찍게 한다', () => {
+  assert.equal(checked({ ...RAW, text: `${TEXT}\n[안 보임]` }).kind, 'letter');
+  assert.deepEqual(checked({ ...RAW, text: `${TEXT}\n[안 보임]` }).unread, ['글자 일부']);
+  assert.equal(checked({ ...RAW, text: `${TEXT}${'\n[안 보임]'.repeat(4)}` }).kind, 'unreadable');
+  assert.deepEqual(checked({ ...RAW, text: `${TEXT}\n000-000-0000`, phones: [{ who: '', number: '000-000-0000' }] }).phones, []);
+});
+
 test('날짜는 달, 날, 해, 요일이 종이와 맞을 때만 쓴다', () => {
   assert.equal(checkedDate('2027-01-06', '1월 6일(수) 오후 4시까지', '2027년 1월 4일'), '2027-01-06');
   assert.equal(checkedDate('2027-01-06', '1월 6일까지', '해가 없는 종이'), '');

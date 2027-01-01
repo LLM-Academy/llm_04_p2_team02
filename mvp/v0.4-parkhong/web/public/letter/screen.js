@@ -64,7 +64,7 @@ export function letterScreen({ letter, on }) {
       const images = await Promise.all(letter.photos.map(toSend)), result = await post({ images }, asking.signal);
       if (letter.asking !== asking || asking.signal.aborted) return;
       if (result.kind !== 'letter') { set({ stage: 'pick', error: result.kind === 'other' ? 'other' : 'blurry' }); return; }
-      Object.assign(letter, { stage: 'pick', result, made: {} });
+      Object.assign(letter, { stage: 'pick', result: { ...result, blurry: letter.photos.some((photo) => photo.blurry) }, made: {} });
       if (on.here()) on.open();
     } catch (error) {
       if (asking.signal.aborted) return;
@@ -85,7 +85,7 @@ export function letterScreen({ letter, on }) {
   langSelect(letter, (value) => set({ lang: value })),
   has && h('section', { class: 'box hide-how' }, h('h2', {}, say(lang, 'hide')), h('p', {}, say(lang, 'hideHow'))),
   letter.photos.map((photo, i) => photoBox(photo, {
-    at: i + 1,
+    at: i + 1, blurText: say(lang, 'blurry'),
     remove: () => { letter.photos.splice(i, 1); set({ hidden: false, error: null }); },
     // 더 가리거나 되돌렸으면 다시 확인받는다.
     changed: () => { if (letter.hidden) { letter.hidden = false; check.querySelector('input').checked = false; root.querySelector('.big').classList.add('waiting'); } },
@@ -172,7 +172,7 @@ export function letterResultScreen({ letter, on, supports, now }) {
     box('money', x.money, (m) => h('div', {}, m.what && named(m.what), line(m.quote))),
     box('miss', x.miss, (m) => line(m.text), 'dots', ' warn'),
   ];
-  const unsure = [x.unread.length > 0 && ['사진에서 읽지 못한 곳: ', x.unread.map((u, i) => [i > 0 && ', ', text(u)])], x.dropped > 0 && `종이의 글과 맞지 않아 뺀 내용이 ${x.dropped}가지 있어요.`].filter(Boolean);
+  const unsure = [x.blurry && say(lang, 'blurry'), x.unread.length > 0 && ['사진에서 읽지 못한 곳: ', x.unread.map((u, i) => [i > 0 && ', ', text(u)])], x.dropped > 0 && `종이의 글과 맞지 않아 뺀 내용이 ${x.dropped}가지 있어요.`].filter(Boolean);
 
   let reading = null;
   const listen = h('button', { type: 'button', class: 'big listen', 'data-key': 'listen', disabled: !ready }, icon('sound'), h('span', {}, say(lang, 'listen')));

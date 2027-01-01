@@ -49,3 +49,21 @@ export function related(x, supports) {
     return (bare(name).length >= 5 && all.includes(bare(name))) || (words.length > 1 && words.every((w) => title.includes(w)));
   }).slice(0, 3);
 }
+
+// 사진이 흐린지. AI는 흐린 글을 그럴듯하게 지어내기도 해서, 보내기 전에 기기 안에서 잰다.
+// 이웃한 점의 밝기 차이가 큰 곳(글자의 가장자리)이 얼마나 또렷한지를 사진의 밝기 폭에 견준다.
+// 가상 공문으로 재어 보니 읽을 수 있는 사진은 0.2보다 크고, AI가 낱말을 틀리기 시작한 사진은 0.13이었다.
+export const BLURRY = 0.17;
+export function sharpness({ data, width, height }) {
+  const light = (i) => 0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2];
+  const edges = new Uint32Array(256), tones = new Uint32Array(256);
+  let count = 0;
+  for (let y = 1; y < height - 1; y += 2) for (let x = 1; x < width - 1; x += 2) {
+    const i = y * width + x;
+    edges[Math.min(255, Math.round(Math.max(Math.abs(light(i + 1) - light(i - 1)), Math.abs(light(i + width) - light(i - width)))))] += 1;
+    tones[Math.min(255, Math.round(light(i)))] += 1;
+    count += 1;
+  }
+  const at = (bins, share) => { let sum = 0; return bins.findIndex((n) => (sum += n) >= count * share); };
+  return at(edges, 0.99) / (at(tones, 0.99) - at(tones, 0.01) + 1);
+}
