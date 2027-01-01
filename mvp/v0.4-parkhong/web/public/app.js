@@ -326,6 +326,11 @@ function changePlan(id, edit, text, canUndo = true) {
 }
 
 const act = {
+  // 지원 상세에서 주민센터 찾기를 연다. 부모님을 위한 지원이면 부모님이 사는 구로 맞춘다.
+  center(gu) {
+    if (gu && letter.place.gu !== gu) letter.place = { gu, dong: '' };
+    go({ step: 'letterCenter' });
+  },
   // 지원 상세의 확인할 것에 바로 답한다. 답에 따라 판정이 달라지므로 무엇이 되었는지 알리고, 되돌릴 수 있게 한다.
   answer(id, edit, text) {
     const before = answers;

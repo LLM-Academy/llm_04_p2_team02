@@ -4,6 +4,7 @@ import { STAGE_NAMES, chatLink, kinObject, tagsOf } from './rules/answers.js';
 import { closedOrder, conflictsOf, emptyFields, endingOrder, loanTitle, sectionsOf } from './rules/list.js';
 import { STAGE } from './rules/plan.js';
 import { FLOW, STEPS, firstMissing } from './rules/steps.js';
+import { placesOf } from './rules/places.js';
 import { LOAN, VERDICT } from './rules/support.js';
 import { monthDay } from './rules/util.js';
 import { openedText, whenText, words } from './rules/words.js';
@@ -13,6 +14,7 @@ import { coursesRow, hasCourses } from './courses.js';
 import { planBar } from './plan.js';
 import { h, icon } from './ui/dom.js';
 import { FIELDS } from './ui/fields.js';
+import { placeBox } from './ui/map.js';
 import { turnDots } from './ui/slide.js';
 import { frame, glyph, heading, listOf, logo, marks, phoneSection, rowButton, section, small } from './ui/parts.js';
 
@@ -169,6 +171,7 @@ export function itemScreen({ r, id, plan, go, act }) {
   let bottom = toOfficial('big', official);
   if (!event && !p && x.open) bottom = put('picked', '내 계획에 담기', '내 계획에 담았어요.');
   else if (!event && !p && x.opens.length) bottom = put('later', '다음에 다시 보기로 담기', '다음에 열릴 때쯤 내 계획에서 알려드릴게요.');
+  const { places, center, gu } = placesOf(x, r.answers);
   const contact = !event && rowButton({ key: 'write', onPress: () => go({ step: 'letterWrite', id }) }, h('span', { class: 'row-text' }, h('b', {}, '문의 글 써 주기'), h('small', {}, '이메일, 문자, 전화할 때 읽을 말')), icon('next'));
   const checked = [x.source && `${x.source}로만 확인했어요.`, x.note, event ? '일정은 바뀔 수 있어요.' : LAST_WORD];
 
@@ -194,6 +197,9 @@ export function itemScreen({ r, id, plan, go, act }) {
   x.yes.length > 0 && section('맞는 조건', marks(x.yes, true)),
   x.quote && !x.quoteRepeats && section('공고에 적힌 문장', h('blockquote', {}, words(x.quote))),
   phoneSection(x),
+  (places.length > 0 || center) && section(event ? '찾아가는 길' : '찾아갈 곳', places.map(placeBox),
+    center && rowButton({ key: 'center', onPress: () => act.center(gu) }, icon('home'), h('span', { class: 'row-text' }, h('b', {}, `${gu ? `${gu} ` : ''}주민센터 찾기`), h('small', {}, '동을 고르면 주소와 전화번호, 지도가 나와요')), icon('next')),
+    !event && h('p', { class: 'note-in' }, '가기 전에 전화로 여는 시간과 준비물을 물어보세요.')),
   h('p', { class: 'note' }, checked.filter(Boolean).join(' ')));
 }
 

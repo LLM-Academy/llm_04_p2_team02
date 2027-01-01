@@ -2,6 +2,8 @@
 // 사진과 결과는 이 창의 기억에만 있고, 저장하지 않는다. 고른 언어도 저장하지 않는다.
 import { dateOnly, parseDay } from '../rules/util.js';
 import { h, icon } from '../ui/dom.js';
+import { letterPlaces } from '../rules/places.js';
+import { placeBox } from '../ui/map.js';
 import { frame, glyph, listOf, pickFrame, rowButton } from '../ui/parts.js';
 import { toast } from '../ui/toast.js';
 import { errorText, post, quoted, say, textOf, speakOf, translated } from './api.js';
@@ -206,7 +208,7 @@ export function letterResultScreen({ letter, on, supports, now }) {
   h('section', { class: 'box' }, head('call'), listOf([
     ...x.phones.map((p) => h('a', { class: 'row', href: `tel:${p.number.replace(/[^\d+]/g, '')}` }, icon('phone'), h('span', { class: 'row-text' }, h('b', {}, `${p.who} ${p.number}`), h('small', {}, letter.reply ? '답변에 적힌 번호' : '종이에 적힌 번호')), icon('next'))),
     lang !== 'ko' && h('a', { class: 'row', href: `tel:${DANURI}` }, icon('phone'), h('span', { class: 'row-text' }, h('b', {}, `다누리콜센터 ${DANURI}`), h('small', { lang }, UI[lang].help)), icon('next')),
-  ].filter(Boolean)), h('p', { class: 'note-in' }, say(lang, 'real'))),
+  ].filter(Boolean)), letterPlaces(x).map(placeBox), h('p', { class: 'note-in' }, say(lang, 'real'))),
   h('section', { class: 'box' }, h('h2', {}, say(lang, 'help2')), listOf([
     tool('write', 'chat', textOf, on.write), tool('share', 'people', textOf, () => share.showModal()),
     lang !== 'ko' && tool('name', 'talk', (code) => CARDS[code].name, on.cards), tool('center', 'home', textOf, on.center),

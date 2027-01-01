@@ -667,3 +667,11 @@ textarea.line-input { resize: vertical; }
 .photo .picks .icon { width: 1rem; height: 1rem; }
 .photo .picks:empty { display: none; }
 .photo .picks + canvas { margin-top: 0.6rem; }
+
+/* 지도로 보기 */
+.maps { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.maps a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: none; }
+.spot { padding: 0.6rem 0; }
+.spot + .spot, .spot + .row { border-top: 1px solid var(--line); }
+.spot b, .spot small { display: block; }
+.spot small { font-size: 0.90625rem; color: var(--sub); }
