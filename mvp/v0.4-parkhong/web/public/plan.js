@@ -1,6 +1,7 @@
 // 지원 고르기, 내 계획, 담은 지원 하나의 화면. (app/lib/ui/review/pick_page.dart, detail/plan_page.dart, plan_item_page.dart를 옮김)
 // act는 내 계획을 고치는 일들: move(지원, 단계, 알림), drop(번호, 알림), edit(번호, 고칠 값)
 import { compareRows } from './compare.js';
+import { linkOf } from './rules/links.js';
 import { loanTitle } from './rules/list.js';
 import { STAGE, changesOf, choicesOf, conflictText, conflictsIn, dateHint, nextText, nextUp, planLine, questionOf, questionText } from './rules/plan.js';
 import { LOAN, VERDICT } from './rules/support.js';
@@ -143,7 +144,7 @@ export function planItemScreen({ r, id, plan, go, act }) {
     applying: ['신청했어요', () => move('waiting')],
     waiting: ['결과가 나왔어요', () => result.showModal()],
     selected: ['혜택을 받았어요', () => move('done')],
-    later: ['공고 보기', visit],
+    later: [linkOf(x).title, visit],
   }[p.stage];
 
   const choose = (stage) => {

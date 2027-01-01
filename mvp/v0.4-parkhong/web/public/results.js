@@ -4,6 +4,7 @@ import { STAGE_NAMES, chatLink, kinObject, tagsOf } from './rules/answers.js';
 import { closedOrder, conflictsOf, emptyFields, endingOrder, loanTitle, sectionsOf } from './rules/list.js';
 import { STAGE } from './rules/plan.js';
 import { FLOW, STEPS, firstMissing } from './rules/steps.js';
+import { linkOf } from './rules/links.js';
 import { placesOf } from './rules/places.js';
 import { LOAN, VERDICT } from './rules/support.js';
 import { monthDay } from './rules/util.js';
@@ -164,11 +165,11 @@ export function itemScreen({ r, id, plan, go, act }) {
     x.who && h('span', {}, `${parentAge === null ? '' : `${parentAge}세 `}${kinObject(x.who)} 위한 지원이에요. `),
     x.aside && h('span', {}, LOAN[x.loan].sentence),
   ].filter(Boolean);
-  const official = event ? '행사 안내 보기' : x.source ? `${x.source} 보기` : '공식 안내 보기';
-  const toOfficial = (look, ...text) => h('a', { class: look, href: x.url, target: '_blank', rel: 'noopener noreferrer' }, text, h('span', { class: 'hidden' }, ' (새 창)'));
-  // 큰 버튼은 하나만: 담기 전에는 담기, 담은 뒤에는 공식 안내
+  const link = linkOf(x);
+  const open = (look, ...inside) => h('a', { class: look, href: link.url, target: '_blank', rel: 'noopener noreferrer' }, inside, h('span', { class: 'hidden' }, ' (새 창)'));
+  // 큰 버튼은 하나만: 담기 전에는 담기, 담은 뒤에는 공고나 안내
   const put = (stage, text, done) => h('button', { type: 'button', class: 'big', 'data-key': 'put', onclick: () => act.move(x, stage, done) }, text);
-  let bottom = toOfficial('big', official);
+  let bottom = open('big', link.title);
   if (!event && !p && x.open) bottom = put('picked', '내 계획에 담기', '내 계획에 담았어요.');
   else if (!event && !p && x.opens.length) bottom = put('later', '다음에 다시 보기로 담기', '다음에 열릴 때쯤 내 계획에서 알려드릴게요.');
   const { places, center, gu } = placesOf(x, r.answers);
@@ -183,7 +184,8 @@ export function itemScreen({ r, id, plan, go, act }) {
   },
   x.hard && h('section', { class: 'box warn' }, h('h2', {}, '답한 내용으로는 어려워 보여요'), h('p', {}, words(x.hard))),
   h('div', { class: `facts${fitsHalf(x.get) && fitsHalf(when) ? ' beside' : ''}`, 'data-field': x.field },
-    fact(event ? '장소와 요금' : '받는 것', x.get, big), fact(event ? '기간' : '신청', when, null, !event && !p && toOfficial('open', '신청 안내 열기', icon('next')))),
+    fact(event ? '장소와 요금' : '받는 것', x.get, big), fact(event ? '기간' : '신청', when)),
+  h('section', { class: 'box line', 'data-field': 'link' }, open('row', icon('paper'), h('span', { class: 'row-text' }, h('b', {}, link.title), h('small', {}, link.from), link.note && h('small', {}, link.note)), icon('next'))),
   x.facts.length > 0 && section('내 답으로 더 자세히', h('ul', { class: 'dots' }, x.facts.map((f) => h('li', {}, words(f.text), ' ',
     h('a', { class: 'from', href: f.url, target: '_blank', rel: 'noopener noreferrer' }, f.name, h('span', { class: 'hidden' }, ' (새 창)')))))),
   others.length > 0 && h('section', { class: 'box warn' }, h('h2', {}, '같이 못 받아요'),
