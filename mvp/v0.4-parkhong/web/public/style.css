@@ -508,7 +508,7 @@ html.large { font-size: 112.5%; }
   html.large { font-size: 125%; }
   :root { --side: 1.75rem; }
 }
-@media (max-width: 349px) { .facts.beside { grid-template-columns: 1fr; } .with-otter img { display: none; } }
+@media (max-width: 349px) { .facts.beside { grid-template-columns: 1fr; } .with-otter img, .row .link-picture { display: none; } }
 /* 눕힌 폰: 제목과 버튼은 왼쪽, 내용은 오른쪽 */
 @media (max-height: 499px) and (min-width: 560px) {
   .page { max-width: 57.5rem; }
@@ -523,7 +523,7 @@ html.large { font-size: 112.5%; }
   .map { width: min(100%, 72dvh); }
   .brand { padding-block: 0.3rem 0.2rem; }
   .start .bottom { padding-top: 0.6rem; }
-  .with-otter img { display: none; }
+  .with-otter img, .row .link-picture { display: none; }
   .hello { flex-direction: row; align-items: center; padding-block: 0.9rem 0; }
   .hello h1 { font-size: 1.5rem; }
   .hello p { margin: 0.5rem 0 0.9rem; }
@@ -667,6 +667,12 @@ textarea.line-input { resize: vertical; }
 .photo .picks .icon { width: 1rem; height: 1rem; }
 .photo .picks:empty { display: none; }
 .photo .picks + canvas { margin-top: 0.6rem; }
+
+/* 공고와 안내 링크의 그림 */
+.link-picture { position: relative; display: grid; flex: none; place-items: end center; width: 5.25rem; height: 5.25rem; margin: 0.25rem 0; border-radius: 1rem; background: var(--tint); }
+.link-picture img { width: auto; height: 4.5rem; }
+.link-badge { position: absolute; top: -0.35rem; left: -0.35rem; display: grid; place-items: center; width: 2rem; height: 2rem; border: 2px solid var(--card); border-radius: 50%; background: var(--deep); color: #fff; }
+.link-badge .icon { width: 1.15rem; height: 1.15rem; }
 
 /* 지도로 보기 */
 .maps { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }

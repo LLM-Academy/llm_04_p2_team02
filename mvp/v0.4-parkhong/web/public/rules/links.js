@@ -96,6 +96,7 @@ export function linkOf(x) {
   const past = (kind === 'notice' || kind === 'noticeFile') && !x.open && !x.soon && !x.unclear && !x.hard;
   return {
     kind, title, url: x.url,
+    official: !!kind && kind !== 'article' && kind !== 'blog', // 기관이 쓴 쪽인지
     from: who ? `${who} · ${site}` : site,
     note: [note, past && '지난 공고예요. 다음 공고는 내용이 다를 수 있어요.'].filter(Boolean).join(' '),
   };

@@ -149,6 +149,14 @@ export function closedScreen({ r, go }) {
 // 받는 것과 신청이 둘 다 짧으면 나란히, 길면 위아래로 둔다. 긴 낱말이 있으면 낱말 중간에서 줄이 바뀌므로 위아래로 둔다.
 const fitsHalf = (text) => text.length <= 34 && text.split(/\s/).every((word) => word.length <= 7);
 
+// 링크 줄의 그림: 분야의 색, 앱의 수달, 지원의 아이콘. 포스터는 써도 된다는 근거가 있는 것을 찾지 못해 쓰지 않는다.
+// 기관이 쓰지 않은 글은 살펴보라는 뜻으로 갸웃하는 수달, 행사는 손을 흔드는 수달, 나머지는 종이를 든 수달.
+const OTTERS = { look: [382, 480], hello: [493, 480], paper: [267, 299] };
+function linkPicture(x, link) {
+  const pose = link.official ? (x.field === 'culture' ? 'hello' : 'paper') : 'look', [width, height] = OTTERS[pose];
+  return h('span', { class: 'link-picture', 'aria-hidden': 'true' }, h('img', { src: `/images/otter_${pose}.webp`, alt: '', width, height }), h('span', { class: 'link-badge' }, icon(x.icon)));
+}
+
 export function itemScreen({ r, id, plan, go, act }) {
   const x = r.find(id);
   if (!x) {
@@ -185,7 +193,7 @@ export function itemScreen({ r, id, plan, go, act }) {
   x.hard && h('section', { class: 'box warn' }, h('h2', {}, '답한 내용으로는 어려워 보여요'), h('p', {}, words(x.hard))),
   h('div', { class: `facts${fitsHalf(x.get) && fitsHalf(when) ? ' beside' : ''}`, 'data-field': x.field },
     fact(event ? '장소와 요금' : '받는 것', x.get, big), fact(event ? '기간' : '신청', when)),
-  h('section', { class: 'box line', 'data-field': 'link' }, open('row', icon('paper'), h('span', { class: 'row-text' }, h('b', {}, link.title), h('small', {}, link.from), link.note && h('small', {}, link.note)), icon('next'))),
+  h('section', { class: 'box line', 'data-key': 'link', 'data-field': x.field }, open('row', linkPicture(x, link), h('span', { class: 'row-text' }, h('b', {}, link.title), h('small', {}, link.from), link.note && h('small', {}, link.note)), icon('next'))),
   x.facts.length > 0 && section('내 답으로 더 자세히', h('ul', { class: 'dots' }, x.facts.map((f) => h('li', {}, words(f.text), ' ',
     h('a', { class: 'from', href: f.url, target: '_blank', rel: 'noopener noreferrer' }, f.name, h('span', { class: 'hidden' }, ' (새 창)')))))),
   others.length > 0 && h('section', { class: 'box warn' }, h('h2', {}, '같이 못 받아요'),

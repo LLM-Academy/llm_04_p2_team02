@@ -23,6 +23,7 @@ test('기사와 안내 글은 자료에 적힌 출처와 같고, 기관이 쓴 �
   for (const x of supports) {
     const link = at(x.url), source = x.level ?? x.source ?? '';
     assert.equal({ article: '기사', blog: '안내 글' }[link.kind] ?? '', source, x.url);
+    assert.equal(link.official, !source, x.url);
     if (source) assert.match(link.note, /기관이 쓴 글이 아니에요/);
   }
 });
@@ -44,4 +45,8 @@ test('접수가 끝난 지원의 공고는 지난 공고라고 알린다', () =>
 
 test('화면의 옛 이름이 남아 있지 않다', () => {
   for (const file of readdirSync(new URL('../public/', import.meta.url)).filter((f) => f.endsWith('.js'))) assert.doesNotMatch(read(`../public/${file}`), /신청 안내 열기|공식 안내 보기/);
+});
+
+test('링크 줄의 그림은 앱 안의 것만 쓰고, 다른 누리집의 그림을 불러오지 않는다', () => {
+  for (const file of ['results.js', 'rules/links.js', 'style.css']) assert.doesNotMatch(read(`../public/${file}`), /(src: [`']|url\(['"]?)https?:|attachFiles|getImageFile\S*\.(jpg|png)/);
 });
