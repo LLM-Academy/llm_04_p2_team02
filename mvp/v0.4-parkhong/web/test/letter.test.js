@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { LANGS } from '../../letter/src/translate.js';
+import { ASKS, CARDS, REPLIES, extraOf } from '../public/letter/cards.js';
 import { UI, guessLang } from '../public/letter/langs.js';
 import { calendarFile, leftText, linesOf, longDate, nextDeadline, related, sharpness, BLURRY } from '../public/letter/sheet.js';
 import { voiceFor } from '../public/letter/speak.js';
@@ -60,7 +61,7 @@ test('목소리는 그 언어의 것만 쓰고, 기기 안의 것을 먼저 고�
 
 test('연습용 공문 사진이 있고, 사진과 결과를 저장하는 코드가 없다', () => {
   assert.ok(existsSync(fileFor('/letter/sample.jpg')));
-  for (const name of ['screen', 'photo', 'sheet', 'speak', 'langs']) assert.doesNotMatch(readFileSync(fileFor(`/letter/${name}.js`), 'utf8'), /localStorage|sessionStorage|indexedDB|document\.cookie/);
+  for (const name of ['screen', 'cards', 'photo', 'sheet', 'speak', 'langs']) assert.doesNotMatch(readFileSync(fileFor(`/letter/${name}.js`), 'utf8'), /localStorage|sessionStorage|indexedDB|document\.cookie/);
 });
 
 test('또렷한 글자와 흐린 글자를 가린다', () => {
@@ -73,4 +74,13 @@ test('또렷한 글자와 흐린 글자를 가린다', () => {
   assert.ok(sharpness(stripes(1)) > BLURRY);
   const flat = { data: new Uint8ClampedArray(200 * 40 * 4).fill(200), width: 200, height: 40 };
   assert.ok(sharpness(flat) < BLURRY);
+});
+
+test('창구 카드는 언어마다 모든 문장이 있고, 상담 번호가 그대로다', () => {
+  assert.deepEqual(Object.keys(CARDS).sort(), Object.keys(UI).sort());
+  for (const [lang, texts] of Object.entries(CARDS)) {
+    for (const key of ['name', 'mine', 'staff', ...ASKS, ...REPLIES]) assert.ok(texts[key], `${lang} ${key}`);
+    assert.ok(!('undefined' in texts) && texts.interpreter.includes('1577-1366'), lang);
+  }
+  assert.deepEqual([extraOf('why', X), extraOf('papers', X), extraOf('pay', X)], [['이사비 안내'], ['신분증'], []]);
 });

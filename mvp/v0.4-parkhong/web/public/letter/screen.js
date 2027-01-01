@@ -4,6 +4,7 @@ import { dateOnly, parseDay } from '../rules/util.js';
 import { h, icon } from '../ui/dom.js';
 import { frame, glyph, listOf, pickFrame, rowButton } from '../ui/parts.js';
 import { toast } from '../ui/toast.js';
+import { CARDS } from './cards.js';
 import { UI, guessLang } from './langs.js';
 import { loadPhoto, photoBox, photoButton, toSend } from './photo.js';
 import { calendarFile, leftText, linesOf, longDate, nextDeadline, related } from './sheet.js';
@@ -201,6 +202,7 @@ export function letterResultScreen({ letter, on, supports, now }) {
     ...x.phones.map((p) => h('a', { class: 'row', href: `tel:${p.number.replace(/[^\d+]/g, '')}` }, icon('phone'), h('span', { class: 'row-text' }, h('b', {}, `${p.who} ${p.number}`), h('small', {}, '종이에 적힌 번호')), icon('next'))),
     lang !== 'ko' && h('a', { class: 'row', href: `tel:${DANURI}` }, icon('phone'), h('span', { class: 'row-text' }, h('b', {}, `다누리콜센터 ${DANURI}`), h('small', { lang }, UI[lang].help)), icon('next')),
   ].filter(Boolean)), h('p', { class: 'note-in' }, say(lang, 'real'))),
+  lang !== 'ko' && h('div', { class: 'box line' }, rowButton({ key: 'cards', onPress: on.cards }, glyph('talk'), h('span', { class: 'row-text' }, h('b', { lang }, CARDS[lang].name), h('small', { class: 'ko', lang: 'ko' }, CARDS.ko.name)), icon('next'))),
   near.length > 0 && h('section', { class: 'box' }, h('h2', {}, '이름이 비슷한 지원이 앱에 있어요'), listOf(near.map((s) => rowButton({ key: s.id, field: s.field, onPress: () => on.item(s.id) }, glyph(s.icon), h('span', { class: 'row-text' }, h('b', {}, s.name), h('small', {}, '같은 지원인지는 확인이 필요해요')), icon('next'))))),
   h('details', { class: 'box origin' }, h('summary', {}, say(lang, 'korean')), h('p', { lang: 'ko' }, x.text)),
   h('p', { class: 'note' }, say(lang, 'check')),
