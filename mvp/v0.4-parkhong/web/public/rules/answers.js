@@ -14,7 +14,7 @@ export const NOW_NAMES = { seek: '구직 중', student: '학생', rest: '쉬는 
 //   company sme·big·unknown, income "0-3600", staff none·some, sales under·over, insurance yes·no·unknown
 //   rent 월세·전세, house yes·no, apart yes·no(부모님과 따로), people 1~6, monthly "1280000:1530000"
 export class Answers {
-  constructor({ age = null, parentAge = null, noFamily = false, kidYear = null, kidMonth = null, pick, family, extra, priority, birth = null, more, sample = false } = {}) {
+  constructor({ age = null, parentAge = null, noFamily = false, kidYear = null, kidMonth = null, pick, family, extra, priority, birth = null, more, said, sample = false } = {}) {
     Object.assign(this, { age, parentAge, noFamily, kidYear, kidMonth });
     this.pick = { ...pick };
     this.family = [...(family ?? [])]; // parent, kid, preg, wed(예비 부부), multi(다문화 가족)
@@ -22,10 +22,11 @@ export class Answers {
     this.priority = [...(priority ?? [])]; // 더 크게 보고 싶다고 고른 분야
     this.birth = birth && { ...birth }; // 생년월일 { year, month, day }. 만 나이를 셈할 때만 쓰고 저장하지 않는다.
     this.more = { ...more }; // 보증금, 교육 이력처럼 저장하지 않는 선택 사항. { 질문: Set(고른 값) }
+    this.said = { ...said }; // 지원 화면에서 바로 답한 것 { 확인할 것의 글: fit·not·unsure }. 저장하지 않는다.
     this.sample = sample; // 고용24에서 불러오는 모습을 보여주는 가상 인물인지. 저장하지 않는다.
   }
 
-  // 다문화 가족인지와 "더 고르기"의 답, 생년월일, 저장하지 않는 선택 사항(more)은 민감할 수 있어 저장하는 모양에서 뺀다.
+  // 다문화 가족인지와 "더 고르기"의 답, 생년월일, 저장하지 않는 선택 사항(more), 지원 화면에서 답한 것(said)은 민감할 수 있어 저장하는 모양에서 뺀다.
   toJSON() {
     const { age, parentAge, kidYear, kidMonth, priority, pick } = this;
     const family = this.family.filter((who) => who !== 'multi');
@@ -100,6 +101,12 @@ export class Answers {
     const next = new Set(on ? [...rest, value] : rest);
     if (next.size) this.more = { ...this.more, [key]: next };
     else delete this.more[key];
+  }
+
+  // 확인할 것에 바로 답한다. value가 없으면 답을 지운다.
+  say(text, value) {
+    const { [text]: old, ...rest } = this.said;
+    this.said = value ? { ...rest, [text]: value } : rest;
   }
 
   toggleExtra(group) {

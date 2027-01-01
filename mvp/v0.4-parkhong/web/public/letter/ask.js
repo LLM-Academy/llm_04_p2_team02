@@ -43,6 +43,6 @@ export function askBox({ letter }) {
   return h('section', { class: 'box ask' }, h('h2', {}, say(lang, 'ask')),
     talkButton({ lang, onText: (text) => { input.value = text; put(text, true); } }),
     h('form', { class: 'ask-form', onsubmit: (event) => { event.preventDefault(); put(input.value); } }, input, h('button', { type: 'submit', class: 'second' }, textOf(lang, 'askGo'))),
-    h('div', { class: 'choices' }, ['q1', 'q2', 'q3'].map((key) => h('button', { type: 'button', lang, onclick: () => put(textOf(lang, key)) }, textOf(lang, key)))),
+    h('div', { class: 'picks' }, ['q1', 'q2', 'q3'].map((key) => h('button', { type: 'button', lang, onclick: () => put(textOf(lang, key)) }, textOf(lang, key)))),
     busy, list);
 }

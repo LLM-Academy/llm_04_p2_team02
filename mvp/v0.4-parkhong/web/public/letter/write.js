@@ -59,7 +59,7 @@ export function letterWriteScreen({ lang, source, draft, email, on }) {
 
   return frame({ field: 'home', title: textOf(lang, 'write'), subtitle: lang === 'ko' ? source.title : [h('span', { lang: 'ko' }, textOf('ko', 'write')), h('br'), source.title], bottom: [busy, go] },
     h('section', { class: 'box' }, h('h2', {}, say(lang, 'writeWhat')),
-      h('div', { class: 'choices' }, ['w1', 'w2', 'w3'].map((key) => h('button', { type: 'button', lang, onclick: () => add(textOf(lang, key)) }, textOf(lang, key)))),
+      h('div', { class: 'picks' }, ['w1', 'w2', 'w3'].map((key) => h('button', { type: 'button', lang, onclick: () => add(textOf(lang, key)) }, textOf(lang, key)))),
       area, talkButton({ lang, onText: add }),
       h('p', { class: 'note-in' }, '적은 말과 안내 글을 구글의 AI(Gemini)로 보내요. 이름, 주민등록번호, 연락처는 적지 마세요.')),
     out && [h('p', { class: 'box warn written' }, say(lang, 'fix')),

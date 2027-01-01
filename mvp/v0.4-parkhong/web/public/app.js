@@ -326,6 +326,22 @@ function changePlan(id, edit, text, canUndo = true) {
 }
 
 const act = {
+  // 지원 상세의 확인할 것에 바로 답한다. 답에 따라 판정이 달라지므로 무엇이 되었는지 알리고, 되돌릴 수 있게 한다.
+  answer(id, edit, text) {
+    const before = answers;
+    const apply = (next) => {
+      answers = next;
+      review = newReview(); // 조건이 바뀌면 옛 추천은 쓰지 않는다
+      save();
+      redraw();
+    };
+    const next = answers.copy();
+    edit(next);
+    apply(next);
+    const x = resultNow().find(id), left = x?.ask.length;
+    const said = !x ? '이 답으로는 볼 수 없는 지원이에요.' : x.hard ? '이 답으로는 어려워 보여요.' : left ? `답을 반영했어요. 확인할 것이 ${left}가지 남았어요.` : '답을 반영했어요. 조건이 맞아 보여요.';
+    toast(text ?? said, () => apply(before));
+  },
   move: (x, stage, text) => changePlan(x.id, () => plan.move(x, stage, today(), catalog.version), text),
   drop: (id, text) => changePlan(id, () => plan.remove(id), text),
   edit: (id, values, text) => changePlan(id, () => plan.edit(id, values), text, false),

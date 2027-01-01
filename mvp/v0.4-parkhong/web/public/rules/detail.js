@@ -59,7 +59,7 @@ const GROUPS = {
 };
 const nameOf = (group, a) => GROUPS[group].name ?? { work: '회사와 소득', self: '가게와 소득' }[a.pick.job] ?? '일과 소득';
 
-const isDone = (a, key) => {
+export const isDone = (a, key) => {
   if (key === 'extra') return a.extra.size > 0;
   if (key === 'parentAge') return a.parentAge !== null;
   return a.pick[key] !== undefined || Boolean(a.more[key]?.size);

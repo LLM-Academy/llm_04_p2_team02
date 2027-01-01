@@ -7,6 +7,7 @@ import { applyFamily, newlyWed } from './family.js';
 import { familySupports, shopSupports } from './life.js';
 import { APART } from './more.js';
 import { compareSenior, seniorSupports } from './senior.js';
+import { applySaid } from './said.js';
 import { Support, compareVerdict } from './support.js';
 import { dateOnly, daysBetween, parseDay } from './util.js';
 import { youthSupports } from './youth.js';
@@ -66,7 +67,7 @@ export class Result {
     this.catalog = catalog;
     this.today = dateOnly(now);
     // 대출과 마감된 지원까지 모두
-    this.supports = supportsOf(this.answers, catalog, now, { more, keep });
+    this.supports = supportsOf(this.answers, catalog, now, { more, keep }).map((x) => applySaid(x, this.answers.said));
     // 끝나는 날이 지난 행사는 뺀다.
     this.culture = catalog.events.filter((e) => !e.end || daysBetween(this.today, parseDay(e.end)) >= 0).map((e) => new Support({ ...e, field: 'culture', short: e.name, verdict: 'none' }));
 

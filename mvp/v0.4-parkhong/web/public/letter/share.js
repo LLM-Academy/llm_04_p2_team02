@@ -13,7 +13,7 @@ export function shareDialog({ letter, today }) {
     for (const b of event.target.parentNode.children) b.setAttribute('aria-pressed', String(b === event.target));
   } }, UI[code].name);
   const box = h('dialog', { class: 'show-card' }, h('h2', { tabindex: -1, autofocus: true }, say(lang, 'share')), h('p', { class: 'note-in' }, say(lang, 'shareNote')),
-    lang !== 'ko' && h('div', { class: 'choices' }, pick('ko'), pick(lang)),
+    lang !== 'ko' && h('div', { class: 'picks' }, pick('ko'), pick(lang)),
     area, sendButtons({ lang, area }), h('button', { type: 'button', class: 'big', onclick: () => box.close() }, '닫기 · OK'));
   return box;
 }

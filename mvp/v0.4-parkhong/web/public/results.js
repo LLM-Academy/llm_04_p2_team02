@@ -7,6 +7,7 @@ import { FLOW, STEPS, firstMissing } from './rules/steps.js';
 import { LOAN, VERDICT } from './rules/support.js';
 import { monthDay } from './rules/util.js';
 import { openedText, whenText, words } from './rules/words.js';
+import { askSections } from './asks.js';
 import { compareRows } from './compare.js';
 import { coursesRow, hasCourses } from './courses.js';
 import { planBar } from './plan.js';
@@ -168,6 +169,7 @@ export function itemScreen({ r, id, plan, go, act }) {
   let bottom = toOfficial('big', official);
   if (!event && !p && x.open) bottom = put('picked', '내 계획에 담기', '내 계획에 담았어요.');
   else if (!event && !p && x.opens.length) bottom = put('later', '다음에 다시 보기로 담기', '다음에 열릴 때쯤 내 계획에서 알려드릴게요.');
+  const contact = !event && rowButton({ key: 'write', onPress: () => go({ step: 'letterWrite', id }) }, h('span', { class: 'row-text' }, h('b', {}, '문의 글 써 주기'), h('small', {}, '이메일, 문자, 전화할 때 읽을 말')), icon('next'));
   const checked = [x.source && `${x.source}로만 확인했어요.`, x.note, event ? '일정은 바뀔 수 있어요.' : LAST_WORD];
 
   return frame({
@@ -188,11 +190,10 @@ export function itemScreen({ r, id, plan, go, act }) {
   p && h('div', { class: 'box line' }, rowButton({ key: 'plan', onPress: () => go({ step: 'planItem', id }) },
     h('span', { class: 'row-text' }, h('b', {}, p.stage === 'picked' ? '내 계획에 담았어요' : STAGE[p.stage])), h('span', { class: 'mark-text' }, '내 계획에서 보기'), icon('next'))),
   !x.open && x.opens.length > 0 && fact('지난 신청', openedText(x.opens.at(-1))),
-  x.ask.length > 0 && section('이것만 확인하면 돼요', marks(x.ask, false)),
+  askSections({ r, x, keep: plan.ids, answer: (edit, text) => act.answer(id, edit, text), contact }),
   x.yes.length > 0 && section('맞는 조건', marks(x.yes, true)),
   x.quote && !x.quoteRepeats && section('공고에 적힌 문장', h('blockquote', {}, words(x.quote))),
   phoneSection(x),
-  !event && h('div', { class: 'box line' }, rowButton({ key: 'write', onPress: () => go({ step: 'letterWrite', id }) }, h('span', { class: 'row-text' }, h('b', {}, '문의 글 써 주기'), h('small', {}, '이메일, 문자, 전화할 때 읽을 말')), icon('next'))),
   h('p', { class: 'note' }, checked.filter(Boolean).join(' ')));
 }
 

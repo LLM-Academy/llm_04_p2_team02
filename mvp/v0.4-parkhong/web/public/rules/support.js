@@ -37,6 +37,7 @@ const DEFAULTS = {
   hard: '', // "몇 가지 더"나 소득의 답으로 보아 어려운 이유
   unclear: false, // 접수 중인지 자료로는 알 수 없음
   soon: false, // 아직 열리지 않았고, 앞으로 열린다고 알려진 것
+  said: Object.freeze([]), // 지원 화면에서 바로 답한 것 [{ text, value }]
   note: '', // 언제 어떻게 확인했는지
 };
 
