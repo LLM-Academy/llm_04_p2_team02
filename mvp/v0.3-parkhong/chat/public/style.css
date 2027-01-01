@@ -1,0 +1,193 @@
+@font-face { font-family: Pretendard; font-weight: 400; font-display: swap; src: url(fonts/Pretendard-Regular.woff2) format("woff2"); }
+@font-face { font-family: Pretendard; font-weight: 600; font-display: swap; src: url(fonts/Pretendard-SemiBold.woff2) format("woff2"); }
+@font-face { font-family: Pretendard; font-weight: 700; font-display: swap; src: url(fonts/Pretendard-Bold.woff2) format("woff2"); }
+
+/* 광클 로고의 색. 보라는 광클이 하는 말, 살구는 내가 한 말, 검정은 누르는 곳에 쓴다. */
+:root {
+  --cream: #fbf1d3;
+  --lilac: #cdb1ee;
+  --peach: #ffb59e;
+  --ink: #16161a;
+  --card: #fffdf7;
+  --soft: #5d584c;
+  --line: #e6dab6;
+  --check: #ffdb6b;
+}
+
+* { box-sizing: border-box; }
+
+/* 고정한 위쪽 영역에 질문이 가려지지 않게, 그 높이만큼 아래에서 멈춘다 */
+html { scroll-padding-top: 3.8rem; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  color: var(--ink);
+  font: 1rem/1.6 Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+[hidden] { display: none !important; }
+
+.hidden, .known dt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.top, .log, .bottom { width: 100%; padding-inline: max(1.25rem, 50% - 22.5rem); }
+
+.top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 0.75rem; padding-block: 0.6rem 0.5rem; background: var(--cream); }
+.top img { display: block; width: auto; height: 2.6rem; margin-left: -0.3rem; }
+.top h1 { flex: 1; margin: 0; color: var(--soft); font-size: 1rem; font-weight: 400; line-height: 1.35; }
+
+.plain {
+  padding: 0.6rem 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  white-space: nowrap;
+}
+
+/* 앱으로 돌아가기. 좁으면 두 줄이 된다 */
+.back { flex: 1; display: flex; align-items: center; min-height: 2.75rem; padding: 0; color: inherit; line-height: 1.35; white-space: normal; }
+
+.log { flex: 1; padding-block: 0.25rem 1.5rem; }
+
+/* 첫 화면 */
+.hero { position: relative; min-height: 21rem; padding: 1.75rem 1.6rem; border-radius: 1.75rem; background: var(--lilac); }
+.lead { max-width: 14rem; margin: 0; font-size: 1.65rem; font-weight: 700; line-height: 1.38; letter-spacing: -0.03em; }
+.guide { max-width: 11.5rem; margin: 0.75rem 0 0; font-size: 1.0625rem; line-height: 1.55; }
+.hero img { position: absolute; right: 0.75rem; bottom: 0.6rem; width: 10.5rem; height: auto; }
+
+.examples { display: grid; gap: 0.6rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
+.examples li { display: grid; }
+.examples button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.75rem;
+  padding: 0.6rem 0.7rem 0.6rem 1.25rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--card);
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+}
+.examples button::after { content: ""; flex: none; width: 2.25rem; height: 2.25rem; background: url(images/send.svg) center / contain no-repeat; }
+.examples button:hover, .more:hover { background: #fff; }
+
+/* 대화 */
+.mine {
+  width: fit-content;
+  max-width: 85%;
+  margin: 0.5rem 0 0.75rem auto;
+  scroll-margin-top: 0.5rem;
+  padding: 0.75rem 1.15rem;
+  border-radius: 1.25rem 1.25rem 0.35rem 1.25rem;
+  background: var(--peach);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.log > * + .mine { margin-top: 2rem; }
+.log > .intro + .mine { margin-top: 0.5rem; }
+
+.say { display: flex; align-items: flex-end; gap: 0.7rem; margin: 0 0 0.75rem; }
+.say img { flex: none; width: 3rem; height: 3rem; object-fit: contain; }
+.say p { margin: 0; padding: 0.8rem 1.15rem; border-radius: 1.25rem 1.25rem 1.25rem 0.35rem; background: var(--lilac); line-height: 1.5; }
+.say.follow { margin-top: 1rem; }
+.say.follow p { font-weight: 600; }
+.say.failed p { border: 2px solid #b3261e; background: var(--card); }
+
+.found { position: relative; min-height: 7.5rem; margin: 0 0 0.75rem; padding: 1.15rem 7.25rem 1.2rem 1.3rem; border-radius: 1.5rem; background: var(--lilac); }
+.found strong { display: block; margin-bottom: 0.3rem; font-size: 1.375rem; line-height: 1.35; letter-spacing: -0.025em; }
+.found p { margin: 0; line-height: 1.5; }
+.found img { position: absolute; right: 0.9rem; bottom: 0.5rem; width: 5.6rem; height: auto; }
+
+/* 정책 */
+.policies { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.policy { min-width: 0; padding: 1.3rem 1.3rem 0.8rem; border-radius: 1.5rem; background: var(--card); }
+.policy h2 { margin: 0; font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.025em; }
+.only { width: fit-content; margin: 0.5rem 0 0; padding: 0.1rem 0.7rem; border-radius: 1rem; background: var(--lilac); font-size: 0.9375rem; font-weight: 600; }
+
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem 1rem; margin: 0.85rem 0 0.95rem; }
+.fields .wide { grid-column: 1 / -1; }
+.fields dt { color: var(--soft); font-size: 0.875rem; line-height: 1.4; }
+.fields dd { margin: 0; font-weight: 600; line-height: 1.45; }
+
+/* 직접 확인해야 하는 칸에만 노란색을 칠한다 */
+.check { display: inline-block; margin-top: 0.1rem; padding: 0 0.65rem; border-radius: 1rem; background: var(--check); }
+
+.benefit { margin: 0; white-space: pre-line; }
+.benefit.short { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.benefit + .plain { padding-block: 0.4rem; color: var(--soft); }
+
+.links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; margin: 0.8rem 0 0; padding-top: 0.6rem; border-top: 1px solid var(--line); }
+.links a { padding-block: 0.6rem; color: var(--soft); font-size: 0.9375rem; text-underline-offset: 0.25em; }
+.links a:first-child { display: flex; align-items: center; gap: 0.6rem; padding-block: 0.25rem; color: var(--ink); font-size: 1rem; font-weight: 700; text-decoration: none; }
+.links a:first-child::before { content: ""; flex: none; width: 2.25rem; height: 2.25rem; background: url(images/open.svg) center / contain no-repeat; }
+.links a:first-child:hover { text-decoration: underline; }
+
+.more { width: 100%; min-height: 3.5rem; margin-top: 0.75rem; padding: 0.75rem; border: 0; border-radius: 1.5rem; background: var(--card); font-weight: 700; }
+
+/* 입력 */
+.bottom { position: sticky; bottom: 0; padding-block: 0.4rem 0.5rem; background: var(--cream); box-shadow: 0 2px 0 var(--cream); }
+
+.known { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.4rem; }
+.known div { position: relative; padding: 0.15rem 0.75rem; border-radius: 1rem; background: var(--peach); font-size: 0.9375rem; font-weight: 600; }
+.known dd { margin: 0; }
+
+.form { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.25rem 0.25rem 1rem; border: 1.5px solid var(--ink); border-radius: 2rem; background: var(--card); }
+.form:focus-within { outline: 2px solid var(--ink); }
+.form input { flex: 1; min-width: 0; padding: 0.4rem 0; border: 0; outline: 0; background: none; letter-spacing: -0.02em; }
+.form input::placeholder { color: var(--soft); opacity: 1; }
+.form button { padding: 0.55rem 1rem; border: 0; border-radius: 1.6rem; background: var(--ink); color: #fff; font-weight: 700; white-space: nowrap; }
+.form button:disabled { opacity: 0.55; cursor: wait; }
+
+.privacy { margin: 0.3rem 0 0; color: var(--soft); font-size: 0.875rem; line-height: 1.4; }
+
+@media (min-width: 44rem) {
+  html { scroll-padding-top: 4.6rem; }
+  .top { padding-block: 0.9rem 0.6rem; }
+  .top img { height: 3rem; }
+
+  .hero { min-height: 17rem; padding: 2.25rem 2.4rem; }
+  .lead { max-width: 20rem; font-size: 2.125rem; }
+  .guide { max-width: 22rem; font-size: 1.125rem; }
+  .hero img { right: 1.75rem; bottom: 0.9rem; width: 13.5rem; }
+
+  .examples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .examples button { flex-direction: column; align-items: flex-start; min-height: 7rem; padding: 1.1rem 1.1rem 1rem 1.25rem; }
+  .examples button::after { align-self: flex-end; margin-top: auto; }
+
+  .say p { max-width: 34rem; }
+  .found { min-height: 8.25rem; padding-block: 1.6rem; }
+  .policy { padding: 1.5rem 1.6rem 0.9rem; }
+  .fields { grid-template-columns: 1fr 1fr 1.7fr 0.8fr; }
+
+  .form { padding-left: 1.3rem; }
+  .form button { padding-inline: 1.4rem; }
+}
+
+/* 작은 휴대폰에서도 링크 두 개와 안내 문구가 한 줄에 들어가게 한다 */
+@media (max-width: 27rem) {
+  .privacy { font-size: 0.8125rem; letter-spacing: -0.03em; }
+  .links { column-gap: 0.5rem; }
+  .links a { font-size: 0.875rem; }
+  .links a:first-child { gap: 0.5rem; }
+  .links a:first-child::before { width: 2rem; height: 2rem; }
+}
