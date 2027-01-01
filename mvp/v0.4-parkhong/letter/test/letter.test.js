@@ -1,0 +1,129 @@
+// 공문 풀이: AI의 답에서 확인되지 않는 것을 빼는지, 번역이 숫자를 바꾸면 쓰지 않는지, 서버가 받을 것만 받는지.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createHandler } from '../src/handle.js';
+import { numbersIn, sameNumbers } from '../src/numbers.js';
+import { checked, checkedDate } from '../src/read.js';
+import { LANGS, datesIn, pure, translate } from '../src/translate.js';
+
+const TEXT = '2027년 청년 이사비 지원사업 안내\n누리구에 주민등록을 둔 19세~39세\n1인당 최대 30만 원\n신청 기간 2027. 1. 4.(월) ~ 2027. 1. 22.(금) 18:00까지\n① 신분증 사본 1부\n문의 누리구청 ☎ 062-000-0123\n누리구청장';
+const RAW = {
+  kind: 'letter', text: TEXT, unread: [], title: '2027년 청년 이사비 지원사업 안내', from: '누리구청장', must: 'choice',
+  summary: ['이사비를 지원하는 안내예요.'], todo: [], who: [{ text: '19세부터 39세까지', quote: '19세~39세' }], miss: [],
+  dates: [{ what: '신청 마감', quote: '2027. 1. 4.(월) ~ 2027. 1. 22.(금) 18:00까지', date: '2027-01-22', deadline: true }],
+  bring: [{ name: '신분증 사본 1부', easy: '신분증 복사본', quote: '신분증 사본 1부' }],
+  money: [{ what: '지원하는 돈', quote: '1인당 최대 30만 원' }], phones: [{ who: '누리구청', number: '062-000-0123' }], words: [],
+};
+
+test('사진에 적힌 내용은 그대로 둔다', () => {
+  const out = checked(RAW);
+  assert.equal(out.dropped, 0);
+  assert.equal(out.dates[0].date, '2027-01-22');
+  assert.deepEqual([out.title, out.from, out.money[0].quote, out.phones[0].number], [RAW.title, '누리구청장', '1인당 최대 30만 원', '062-000-0123']);
+});
+
+test('사진에 없는 금액, 날짜, 전화, 서류, 숫자는 빼고 몇 가지를 뺐는지 센다', () => {
+  const out = checked({ ...RAW, title: '없는 제목', money: [{ what: '돈', quote: '500만 원' }], phones: [{ who: '도우미', number: '010-9999-9999' }],
+    dates: [{ what: '마감', quote: '2027. 1. 29.까지', date: '2027-01-29', deadline: true }], bring: [{ name: '통장 사본', easy: '', quote: '통장 사본' }],
+    summary: ['이사비를 50만 원까지 줘요.', '이사비를 300,000원까지 지원해요.'] });
+  assert.deepEqual([out.money, out.phones, out.dates, out.bring, out.title], [[], [], [], [], '']);
+  assert.deepEqual(out.summary, ['이사비를 300,000원까지 지원해요.']);
+  assert.equal(out.dropped, 5);
+});
+
+test('주민등록번호는 어디에 있어도 가린다', () => {
+  const out = checked({ ...RAW, text: `${TEXT}\n990101-1234567`, summary: ['번호는 990101-1234567이에요.'] });
+  assert.doesNotMatch(JSON.stringify(out), /1234567/);
+});
+
+test('AI가 이름과 주소를 옮겼으면 가리고, 다른 글은 그대로 둔다', () => {
+  const { text } = checked({ ...RAW, text: `${TEXT}\n성명\t홍가상\t주민등록번호\n주소\t가온시 누리구 연습로 12, 301호\n주소지 관할 동 행정복지센터\n학년 반 이름: ______` });
+  assert.doesNotMatch(text, /홍가상|연습로/);
+  assert.match(text, /주민등록번호\n주소\t\[개인정보\]\n주소지 관할 동 행정복지센터\n학년 반 이름: ______/);
+});
+
+test('공문이 아니거나 못 읽은 사진은 내용을 돌려주지 않는다', () => {
+  assert.deepEqual(checked({ ...RAW, kind: 'other' }), { kind: 'other', unread: [] });
+  assert.equal(checked({ ...RAW, text: '안내' }).kind, 'unreadable');
+  assert.equal(checked(null).kind, 'unreadable');
+});
+
+test('날짜는 달, 날, 해, 요일이 종이와 맞을 때만 쓴다', () => {
+  assert.equal(checkedDate('2027-01-06', '1월 6일(수) 오후 4시까지', '2027년 1월 4일'), '2027-01-06');
+  assert.equal(checkedDate('2027-01-06', '1월 6일까지', '해가 없는 종이'), '');
+  assert.equal(checkedDate('2027-02-06', '1월 6일까지', '2027년'), '');
+  assert.equal(checkedDate('2027-01-06', '1월 6일(금)까지', '2027년'), '');
+  assert.equal(checkedDate('2027-02-30', '2월 30일', '2027년'), '');
+});
+
+test('수를 같은 값으로 읽는다', () => {
+  assert.deepEqual([...numbersIn('20만 원, 200,000원, 200.000 won')], ['200000']);
+  assert.deepEqual([...numbersIn('3만 5천 원')], ['35000']);
+  assert.ok(numbersIn('४०,००० वन').has('40000'));
+});
+
+test('번역이 숫자나 달을 바꾸면 알아챈다', () => {
+  const from = '2027년 1월 18일까지 과태료를 내야 해요.';
+  assert.ok(sameNumbers(from, 'You must pay by January 18, 2027.', 'en'));
+  assert.ok(sameNumbers(from, 'Вам нужно заплатить до 18 января 2027 г.', 'ru'));
+  assert.ok(sameNumbers(from, 'Hạn là ngày 18 tháng 1 năm 2027.', 'vi'));
+  assert.ok(!sameNumbers(from, 'Dapat bayaran hanggang Oktubre 18, 2027.', 'tl')); // 실제로 나온 잘못
+  assert.ok(!sameNumbers(from, 'You must pay by January 8, 2027.', 'en'));
+  assert.ok(!sameNumbers(from, 'ภายในวันที่ 18 มกราคม 2570', 'th')); // 불기
+  assert.ok(!sameNumbers('최대 30만 원', 'Up to 3,000,000 won', 'en'));
+  assert.ok(sameNumbers('신청 기한: 1월 6일(수) 오후 4시까지', 'Until January 6 (Wed) 16:00', 'en'));
+  assert.ok(!sameNumbers('신청 기한: 1월 6일(수) 오후 4시까지', 'Until January 6 (Wed) 17:00', 'en'));
+  assert.ok(!sameNumbers('2027. 1. 4. ~ 2027. 1. 22.', 'From March 4, 2027 to January 22, 2027', 'en'));
+});
+
+test('날짜를 그 언어로 적어 주고, 태국어도 서기를 쓴다', () => {
+  assert.deepEqual(datesIn(['2027. 1. 4.(월) ~ 2027. 1. 22.(금)', '1월 6일(수)까지'], 'en'), { '2027. 1. 4': 'January 4, 2027', '2027. 1. 22': 'January 22, 2027', '1월 6일': 'January 6' });
+  assert.match(Object.values(datesIn(['2027년 1월 18일'], 'th'))[0], /2027/);
+});
+
+test('다른 언어의 글자가 섞이거나 돈의 단위가 바뀐 줄은 쓰지 않는다', async () => {
+  assert.ok(!pure('ចំណូល 150% ឬទាបกว่า', 'km'));
+  assert.ok(pure('Rental Agreement (임대차계약서)', 'en'));
+  const run = (line, lang) => translate(['40,000원'], lang, async () => ({ lines: [line] }));
+  assert.deepEqual(await run("40,000 so'm (von)", 'uz'), [null]);
+  assert.deepEqual(await run('40,000 von', 'uz'), ['40,000 von']);
+  await assert.rejects(translate(['가', '나'], 'en', async () => ({ lines: ['a'] })));
+});
+
+const IMAGE = `/9j/${'A'.repeat(40)}`;
+const post = (handle, body, headers = {}) => handle(new Request('https://a.test/api/letter', { method: 'POST', body: JSON.stringify(body), headers }));
+const quiet = async (work) => { const { error } = console; const logs = []; console.error = (...x) => logs.push(x.join(' ')); try { await work(logs); } finally { console.error = error; } };
+
+test('서버는 사진이나 번역할 줄만 받는다', async () => {
+  const handle = createHandler({ ask: async ({ images }) => (images ? RAW : { lines: ['hello'] }), key: () => 'x', allow: () => true });
+  assert.equal((await (await post(handle, { images: [IMAGE] })).json()).kind, 'letter');
+  assert.deepEqual(await (await post(handle, { lang: 'en', lines: ['안녕'] })).json(), { lines: ['hello'] });
+  for (const body of [{}, { images: [] }, { images: ['<svg>'] }, { images: Array(4).fill(IMAGE) }, { lang: 'xx', lines: ['가'] }, { lang: 'en', lines: [] }, { lang: 'toString', lines: ['가'] }, { lang: 'en', lines: ['가'.repeat(5001)] }]) {
+    assert.equal((await post(handle, body)).status, 400);
+  }
+  assert.equal((await post(handle, { images: [IMAGE] }, { origin: 'https://evil.test' })).status, 403);
+  assert.equal((await handle(new Request('https://a.test/api/letter'))).status, 405);
+  assert.equal((await post(createHandler({ key: () => '' }), { images: [IMAGE] })).status, 503);
+  assert.equal((await post(createHandler({ key: () => 'x', allow: () => false }), { images: [IMAGE] })).status, 429);
+});
+
+test('붐비면 다른 모델에 다시 묻고, 기록에는 내용이 남지 않는다', () => quiet(async (logs) => {
+  const turns = [];
+  const handle = createHandler({ key: () => 'x', allow: () => true, pause: async () => {}, ask: async ({ turn }) => {
+    turns.push(turn);
+    if (turn < 2) throw Object.assign(new Error('Gemini 오류 503 UNAVAILABLE'), { status: 503 });
+    return RAW;
+  } });
+  const res = await post(handle, { images: [IMAGE] });
+  assert.deepEqual([res.status, turns, res.headers.get('cache-control')], [200, [0, 1, 2], 'no-store']);
+  const broken = createHandler({ key: () => 'x', allow: () => true, pause: async () => {}, ask: async () => { throw Object.assign(new Error('Gemini 오류 400'), { status: 400 }); } });
+  assert.equal((await post(broken, { images: [IMAGE] })).status, 502);
+  assert.ok(logs.every((line) => !line.includes(IMAGE)));
+}));
+
+test('고를 수 있는 언어마다 날짜와 글자 검사가 된다', () => {
+  for (const lang of Object.keys(LANGS)) {
+    const [made] = Object.values(datesIn(['2027년 1월 18일'], lang));
+    assert.ok(sameNumbers('2027년 1월 18일', made, lang) && pure(made, lang), `${lang} ${made}`);
+  }
+});

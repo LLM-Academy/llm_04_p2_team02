@@ -1,0 +1,51 @@
+// 풀이 결과에서 화면이 쓸 것을 만드는 규칙. 화면(DOM)을 쓰지 않아 검사하기 쉽다.
+import { daysBetween, isoDate, addDays, parseDay } from '../rules/util.js';
+
+// 번역할 줄들. 겹치는 줄은 한 번만 보낸다.
+export const linesOf = (x) => [...new Set([
+  x.title, ...x.summary, ...x.todo.map((t) => t.text), ...x.dates.flatMap((d) => [d.what, d.quote]), ...x.bring.flatMap((b) => [b.name, b.easy]),
+  ...x.who.map((w) => w.text), ...x.money.flatMap((m) => [m.what, m.quote]), ...x.miss.map((m) => m.text), ...x.words.map((w) => w.easy), ...x.unread,
+].filter(Boolean))];
+
+// 가장 먼저 챙길 마감일. 지난 것보다 남은 것이 먼저다.
+export function nextDeadline(x, today) {
+  const all = x.dates.filter((d) => d.deadline && d.date).sort((a, b) => a.date.localeCompare(b.date));
+  return all.find((d) => daysBetween(today, parseDay(d.date)) >= 0) ?? all.at(-1) ?? null;
+}
+
+export function leftText(iso, today) {
+  const left = daysBetween(today, parseDay(iso));
+  return left < 0 ? '지났어요' : left === 0 ? '오늘' : `D-${left}`;
+}
+
+const LOCALE = { th: 'th-TH-u-ca-gregory', tl: 'fil', ne: 'ne-u-nu-latn', km: 'km-u-nu-latn' };
+export const longDate = (iso, lang) => new Intl.DateTimeFormat(LOCALE[lang] ?? lang, { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }).format(parseDay(iso));
+
+// 휴대폰 달력에 넣는 파일. 마감일 하루짜리 일정이고, 하루 전 아침 9시에 알린다.
+export function calendarFile(title, { what, date, quote }, now = new Date()) {
+  const safe = (text) => text.replace(/[\\;,]/g, '\\$&').replace(/\s+/g, ' ');
+  const day = (d) => isoDate(d).replaceAll('-', ''), start = parseDay(date);
+  // 한 줄은 75바이트까지라서 나눠 적는다.
+  const fold = (line) => {
+    const out = [''];
+    for (const c of line) {
+      if (new TextEncoder().encode(out.at(-1) + c).length > 73) out.push(' ');
+      out[out.length - 1] += c;
+    }
+    return out.join('\r\n');
+  };
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//gwangcle//letter//KO', 'BEGIN:VEVENT', `UID:${date}-${now.getTime()}@gwangcle`,
+    `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${day(start)}`, `DTEND;VALUE=DATE:${day(addDays(start, 1))}`,
+    `SUMMARY:${safe(`[${what || '마감'}] ${title}`)}`, `DESCRIPTION:${safe(`공문에 적힌 글: ${quote}. AI가 읽은 날짜이니 종이에서 다시 확인하세요.`)}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${safe(title)}`, 'TRIGGER:-PT15H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].map(fold).join('\r\n');
+}
+
+// 이름이 공문에 나오는 앱 속 지원. 같은 지원인지는 알 수 없으므로 화면에서 "이름이 비슷한"이라고 적는다.
+const bare = (text) => text.normalize('NFKC').replace(/\([^)]*\)/g, '').replace(/[\s\p{P}\p{S}]/gu, '');
+export function related(x, supports) {
+  const all = bare(x.text), title = bare(x.title);
+  return supports.filter(({ name }) => {
+    const words = name.replace(/\([^)]*\)/g, '').split(/\s+/).map(bare).filter((w) => w.length > 1);
+    return (bare(name).length >= 5 && all.includes(bare(name))) || (words.length > 1 && words.every((w) => title.includes(w)));
+  }).slice(0, 3);
+}

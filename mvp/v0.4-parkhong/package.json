@@ -1,0 +1,15 @@
+{
+  "name": "gwangcle",
+  "version": "0.4.0",
+  "private": true,
+  "description": "광클 앱(web)과 챗봇(chat)을 한 주소로 묶은 것. 설치할 패키지가 없다",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node web/server.js",
+    "build": "node web/build.js",
+    "test": "node --test web/test/*.test.js chat/test/*.test.js app/server/test/*.test.js letter/test/*.test.js"
+  }
+}

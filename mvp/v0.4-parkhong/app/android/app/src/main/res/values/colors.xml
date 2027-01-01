@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 앱 아이콘의 파란 바탕 -->
+    <color name="ic_launcher_background">#2F64D9</color>
+</resources>

@@ -1,0 +1,7 @@
+.env*
+node_modules
+test
+examples
+local.js
+try.js
+README.md

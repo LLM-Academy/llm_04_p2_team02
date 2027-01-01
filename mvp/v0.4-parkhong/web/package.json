@@ -1,0 +1,14 @@
+{
+  "name": "gwangcle-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "광클 앱의 HTML판. 판정 규칙은 mvp/v0.4-parkhong/app(박홍, Flutter)을 옮긴 것",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

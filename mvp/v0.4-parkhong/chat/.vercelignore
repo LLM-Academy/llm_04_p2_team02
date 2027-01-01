@@ -1,0 +1,14 @@
+# 버셀에 올리지 않을 것. 서버가 쓰는 파일만 올린다.
+node_modules
+.vercel
+.env
+.env.*
+*.md
+test
+scripts
+data/*
+!data/policies.json
+src/answers.js
+src/classify.js
+src/correct.js
+src/validate.js
