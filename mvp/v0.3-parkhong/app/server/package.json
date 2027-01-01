@@ -1,0 +1,13 @@
+{
+  "name": "gwangcle-review-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "광클 앱의 AI 점검 서버. AI 키를 앱 대신 보관합니다.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node --env-file=.env local.js",
+    "try": "node --env-file=.env try.js",
+    "test": "node --test"
+  }
+}

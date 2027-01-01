@@ -1,0 +1,12 @@
+{
+  "광주에서 살려고 해, 1999년생 이야.": {
+    "onTopic": true, "district": null, "elsewhere": false, "age": null, "birthYear": 1999,
+    "tags": ["월세", "전세", "주택구입", "임대주택", "이사·중개비", "주거환경"], "declined": false
+  },
+  "월세 지원 있어?": {
+    "onTopic": true, "district": null, "elsewhere": false, "age": null, "birthYear": null, "tags": ["월세"], "declined": false
+  },
+  "50살인데 취업 지원 있어?": {
+    "onTopic": true, "district": null, "elsewhere": false, "age": 50, "birthYear": null, "tags": ["취업"], "declined": false
+  }
+}
