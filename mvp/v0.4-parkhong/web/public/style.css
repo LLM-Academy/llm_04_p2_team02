@@ -670,7 +670,10 @@ textarea.line-input { resize: vertical; }
 
 /* 지도로 보기 */
 .maps { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
-.maps a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: none; }
+.maps a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 3.75rem; color: inherit; text-decoration: none; }
+.maps a { border-radius: 2rem; }
+.maps img { width: auto; height: 1.75rem; margin-right: 0.6rem; }
+.maps .icon { width: 1.25rem; height: 1.25rem; }
 .spot { padding: 0.6rem 0; }
 .spot + .spot, .spot + .row { border-top: 1px solid var(--line); }
 .spot b, .spot small { display: block; }
