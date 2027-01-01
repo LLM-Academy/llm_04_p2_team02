@@ -23,11 +23,19 @@ const inside = (text) => hide(text).replace(/[<>]/g, ' ');
 // 줄바꿈은 살리고 다듬는다.
 const tidy = (value, most) => (typeof value === 'string' ? hide(value).replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, most) : '');
 
+// AI가 자주 지어내는 까닭. 이용자가 말하지 않았는데 나오면 한 번 다시 쓰게 하고, 또 나오면 그 칸을 비운다.
+const EXCUSE = /부득이|불가피|(?:개인|피치 못할|어려운)\s*(?:적인\s*)?사정|사정(?:으로|이 있|상)|바빠서/;
+
 // { title, post, sms, call }. 자료에 없던 숫자가 든 칸은 비운다. 쓸 것이 없으면 { failed: true }.
 export async function write({ text, want }, ask) {
-  const made = await ask({ system: SYSTEM, prompt: `<자료>\n${inside(text)}\n</자료>\n<물을 것>${inside(want)}</물을 것>`, schema: SCHEMA });
+  const turn = (more = '') => ask({ system: SYSTEM + more, prompt: `<자료>\n${inside(text)}\n</자료>\n<물을 것>${inside(want)}</물을 것>`, schema: SCHEMA });
+  const excuse = (value) => EXCUSE.test(value) && !EXCUSE.test(want);
+  let made = await turn();
+  if ([made?.post, made?.sms, ...[made?.call ?? []].flat()].some((value) => typeof value === 'string' && excuse(value))) {
+    made = await turn('\n- 중요: 방금 쓴 글에 이용자가 말하지 않은 까닭이 있었다. "부득이한", "사정"이라는 말과 왜 묻는지의 까닭을 쓰지 말고, 물을 것만 바로 묻는다.');
+  }
   const known = new Set([text, want].flatMap((from) => [...knownNumbers(from), ...numbersIn(from)]));
-  const good = (value) => value && !value.includes('안 보임') && [...numbersIn(value)].every((n) => known.has(n));
+  const good = (value) => value && !value.includes('안 보임') && !excuse(value) && [...numbersIn(value)].every((n) => known.has(n));
   const keep = (value, most) => { const out = tidy(value, most); return good(out) ? out : ''; };
   const call = (Array.isArray(made?.call) ? made.call : []).slice(0, 8).map((x) => tidy(x, 200));
   const out = { title: keep(made?.title, 80), post: keep(made?.post, 1200), sms: keep(made?.sms, 300), call: call.length && call.every(good) ? call : [] };

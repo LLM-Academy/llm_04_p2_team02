@@ -58,6 +58,7 @@ export function letterWriteScreen({ lang, source, draft, on }) {
       area, talkButton({ lang, onText: add }),
       h('p', { class: 'note-in' }, '적은 말과 안내 글을 구글의 AI(Gemini)로 보내요. 이름, 주민등록번호, 연락처는 적지 마세요.')),
     out && [h('p', { class: 'box warn written' }, say(lang, 'fix')),
+      !(out.post && out.sms && out.call.length) && h('p', { class: 'box' }, '검사를 통과하지 못해 뺀 글이 있어요. 필요하면 다시 만들어 주세요.'),
       out.post && written('post', 9, mine(first.post)), out.sms && written('sms', 4, mine(first.sms)),
       out.call.length > 0 && h('section', { class: 'box' }, h('h2', {}, say(lang, 'phone')),
         h('ol', { class: 'steps' }, out.call.map((ko) => h('li', {}, h('span', { lang: 'ko' }, ko), made[ko] && h('small', { class: 'ko', lang }, made[ko])))),

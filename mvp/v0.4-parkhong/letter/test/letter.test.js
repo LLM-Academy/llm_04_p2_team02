@@ -170,3 +170,9 @@ test('문의 글은 자료에 없는 숫자가 든 칸을 비운다', async () =
   assert.equal((await post(handle, { want: '언제까지예요?', text: TEXT })).status, 200);
   assert.equal((await post(handle, { want: '가'.repeat(301), text: TEXT })).status, 400);
 });
+
+test('이용자가 말하지 않은 까닭을 쓰면 한 번 다시 쓰고, 또 쓰면 뺀다', async () => {
+  const good = { title: '문의', post: '늦게 내도 되나요?', sms: '늦게 내도 되나요?', call: [] }, bad = { ...good, post: '부득이한 사정으로 늦을 것 같습니다.' };
+  const run = async (...answers) => { let n = 0; const out = await write({ text: TEXT, want: '늦게 내도 되는지' }, async () => answers[n++]); return [n, out.post]; };
+  assert.deepEqual([await run(good), await run(bad, good), await run(bad, bad)], [[1, good.post], [2, good.post], [2, '']]);
+});
