@@ -7,6 +7,8 @@ import { FLOW, firstMissing } from './rules/steps.js';
 const KEY = 'gwangcle.web.v1';
 const DRAFT_KEY = 'gwangcle.web.draft.v1'; // 아직 결과를 보기 전의 답
 
+const MAIL_KEY = 'gwangcle.web.email.v1'; // 선택 사항에 등록한 이메일. 이용자가 등록을 누를 때만 저장한다
+
 const STEP_NAMES = new Set(FLOW.slice(1));
 
 // 저장해 둔 { answers, todos, plan }. plan은 내 계획에 담은 지원. 없거나 읽을 수 없으면 null이고, 그러면 처음부터 시작한다.
@@ -34,8 +36,31 @@ export function clear(storage) {
   try {
     storage.removeItem(KEY);
     storage.removeItem(DRAFT_KEY);
+    storage.removeItem(MAIL_KEY);
   } catch (error) {
     console.warn('지우지 못함', error);
+  }
+}
+
+// ── 답 받을 이메일 ──
+
+export function readEmail(storage) {
+  try {
+    return storage.getItem(MAIL_KEY) ?? '';
+  } catch {
+    return '';
+  }
+}
+
+// 빈 글이면 지운다. 저장했으면 true.
+export function writeEmail(email, storage) {
+  try {
+    if (email) storage.setItem(MAIL_KEY, email);
+    else storage.removeItem(MAIL_KEY);
+    return true;
+  } catch (error) {
+    console.warn('저장하지 못함', error);
+    return false;
   }
 }
 

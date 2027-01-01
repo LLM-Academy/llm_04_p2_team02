@@ -1,6 +1,6 @@
 // 결과 화면의 "이 종이에 대해 물어보세요". 종이에 적힌 것만 답하고, 근거가 된 글을 함께 보여준다.
 import { h, icon } from '../ui/dom.js';
-import { errorText, post, say, textOf, translated } from './api.js';
+import { errorText, post, quoted, say, textOf, translated } from './api.js';
 import { UI } from './langs.js';
 import { speak, voiceFor, voicesReady } from './speak.js';
 import { talkButton } from './talk.js';
@@ -16,7 +16,7 @@ export function askBox({ letter }) {
   const spoken = (a) => (a.found ? [{ text: a.made[lang] ?? a.answer, tag: a.made[lang] ? UI[lang].speech : 'ko-KR' }] : [{ text: textOf(lang, 'noAnswer'), tag: UI[lang].speech }]);
   const read = async (a) => { await voicesReady(); if (voiceFor(spoken(a)[0].tag)) speak(spoken(a), { slow: letter.slow, ended() {} }); };
   const card = (a) => h('div', { class: 'answer' }, h('p', { class: 'asked' }, a.question),
-    a.found ? [h('p', { class: 'bold' }, a.made[lang] ? [h('span', { lang }, a.made[lang]), h('small', { class: 'ko', lang: 'ko' }, a.answer)] : a.answer), h('p', { class: 'quote' }, '종이에 적힌 글: ', a.quote)] : h('p', { class: 'bold' }, say(lang, 'noAnswer')),
+    a.found ? [h('p', { class: 'bold' }, a.made[lang] ? [h('span', { lang }, a.made[lang]), h('small', { class: 'ko', lang: 'ko' }, a.answer)] : a.answer), h('p', { class: 'quote' }, quoted(), a.quote)] : h('p', { class: 'bold' }, say(lang, 'noAnswer')),
     h('button', { type: 'button', class: 'open', onclick: () => read(a) }, icon('sound'), h('span', { lang }, UI[lang].listen)));
   const draw = () => list.replaceChildren(...asked.map(card));
 

@@ -12,6 +12,8 @@ import { letterResultScreen, letterScreen, newLetter } from './letter/screen.js'
 import { stop as stopReading } from './letter/speak.js';
 import { letterCenterScreen } from './letter/center.js';
 import { stopTalking } from './letter/talk.js';
+import { emailBox } from './letter/mail.js';
+import { letterReplyScreen } from './letter/reply.js';
 import { letterWriteScreen, newDraft, supportText } from './letter/write.js';
 import { pickScreen, planItemScreen, planScreen } from './plan.js';
 import { closedScreen, endingScreen, itemScreen, listScreen, mineScreen, priorityContent } from './results.js';
@@ -73,7 +75,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const complete = () => firstMissing(answers) === null;
 const missing = () => STEPS[here.step].missing(answers);
 const buttonText = () => (here.edit ? '이렇게 바꾸기' : STEPS[here.step].button?.(answers) ?? '다음');
-const LETTER = ['letter', 'letterResult', 'letterCards', 'letterCenter', 'letterWrite'];
+const LETTER = ['letter', 'letterResult', 'letterCards', 'letterCenter', 'letterWrite', 'letterReply'];
+const email = { get: () => store.readEmail(storage), set: (value) => store.writeEmail(value, storage) }; // 답 받을 이메일(선택)
 const NEED_LETTER = ({ step, id }) => ['letterResult', 'letterCards'].includes(step) || (step === 'letterWrite' && !id); // 풀이 결과가 있어야 그리는 화면 // 조건을 고르지 않아도 여는 공문 풀이 화면
 const NEED_DATA = ['detail', 'priority']; // 지원 자료가 있어야 그리는 고르기 화면
 // 가상 인물로 채운 예시는 저장하지 않아, 전에 저장한 내 답이 그대로 남는다.
@@ -251,7 +254,7 @@ function change(edit) {
 const resultNow = () => new Result(answers, catalog, now(), { keep: plan.ids });
 function content() {
   if (here.step === 'priority') return priorityContent({ a: answers, r: resultNow(), change });
-  if (here.step === 'detail') return detailContent({ a: answers, result: resultNow, catalog, now: now(), change, touch, opened: openedDetails, redraw });
+  if (here.step === 'detail') return detailContent({ mail: answers.sample ? null : emailBox({ email, reply: email.get() && (() => go({ step: 'letterReply' })) }), a: answers, result: resultNow, catalog, now: now(), change, touch, opened: openedDetails, redraw });
   return contentOf(here.step, { a: answers, now: now(), change, touch, opened: openedDetails });
 }
 
@@ -350,6 +353,8 @@ function letterPage(at) {
     cards: () => go({ step: 'letterCards' }),
     center: () => go({ step: 'letterCenter' }),
     write: () => go({ step: 'letterWrite' }),
+    reply: () => go({ step: 'letterReply' }),
+    photo: () => go({ step: 'letter' }),
     item: (id) => go({ step: 'item', id }),
     again: () => { letter = { ...newLetter(), lang: letter.lang }; history.back(); },
   };
@@ -360,8 +365,9 @@ function letterPage(at) {
     const x = at.id ? catalog && complete() && resultNow().find(at.id) : letter.result;
     if (!x) return noticeScreen(catalog || failed ? '지금은 쓸 수 없어요' : '지원을\n찾고 있어요', '뒤로', () => history.back());
     const source = at.id ? { title: x.name, text: supportText(x), phones: phonesOf(x).map((p) => ({ who: p.gu, number: p.number })) } : { title: x.title || '공문', text: x.text, phones: x.phones };
-    return letterWriteScreen({ lang: at.id ? 'ko' : letter.lang, source, draft: letter.drafts[at.id ?? ''] ??= newDraft(), on });
+    return letterWriteScreen({ lang: at.id ? 'ko' : letter.lang, source, draft: letter.drafts[at.id ?? ''] ??= newDraft(), email, on });
   }
+  if (at.step === 'letterReply') return letterReplyScreen({ letter, on });
   if (at.step === 'letterCards') return letterCardsScreen({ letter });
   return letterResultScreen({ letter, on, now: now(), supports: catalog && complete() ? resultNow().supports : [] });
 }

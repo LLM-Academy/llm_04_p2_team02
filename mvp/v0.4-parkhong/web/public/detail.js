@@ -26,7 +26,7 @@ function field(q, { a, now, change, touch, opened }) {
 }
 
 // opened: 펼친 묶음의 이름들, result: 지금 답으로 본 결과를 만드는 함수
-export function detailContent({ a, result, catalog, now, change, touch, opened, redraw }) {
+export function detailContent({ a, result, catalog, now, change, touch, opened, redraw, mail }) {
   const box = h('section', { class: 'box tally', role: 'status' });
   const count = () => {
     const { total, ok, asks, hard } = tally(result());
@@ -54,6 +54,7 @@ export function detailContent({ a, result, catalog, now, change, touch, opened, 
   return [
     box,
     h('div', { class: 'cards' }, groups),
+    mail,
     h('p', { class: 'note' }, '답하면 결과가 달라지는 것과 소득을 어림하는 것만 물어요. 모르는 것은 안 골라도 돼요. 교육과 수당, 건강보험료, 보증금, 한부모인지, 혼인신고 시기, 해당하는 상황처럼 민감할 수 있는 답은 저장하지 않아서, 채팅에 다녀오거나 앱을 새로 열면 다시 골라야 해요.'),
   ];
 }

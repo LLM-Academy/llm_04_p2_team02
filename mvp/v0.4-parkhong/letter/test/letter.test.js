@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { answer } from '../src/answer.js';
+import { looksFake, readText } from '../src/read.js';
 import { write } from '../src/write.js';
 import { createHandler } from '../src/handle.js';
 import { numbersIn, sameNumbers } from '../src/numbers.js';
@@ -175,4 +176,22 @@ test('이용자가 말하지 않은 까닭을 쓰면 한 번 다시 쓰고, 또 
   const good = { title: '문의', post: '늦게 내도 되나요?', sms: '늦게 내도 되나요?', call: [] }, bad = { ...good, post: '부득이한 사정으로 늦을 것 같습니다.' };
   const run = async (...answers) => { let n = 0; const out = await write({ text: TEXT, want: '늦게 내도 되는지' }, async () => answers[n++]); return [n, out.post]; };
   assert.deepEqual([await run(good), await run(bad, good), await run(bad, bad)], [[1, good.post], [2, good.post], [2, '']]);
+});
+
+test('붙여 넣은 답변은 AI가 옮긴 글이 아니라 받은 글로 검사한다', async () => {
+  const reply = '보완 서류는 2027. 1. 29.(금)까지 내시기 바랍니다.\n성명: 홍길동\n990101-1234567\n문의: 누리구청 062-000-0123';
+  const date = { what: '서류', quote: '2027. 1. 29.(금)까지', date: '2027-01-29', deadline: true };
+  const out = await readText(reply, async ({ prompt }) => {
+    assert.doesNotMatch(prompt, /1234567|홍길동/);
+    return { ...RAW, kind: 'letter', text: '지어낸 글 3월 3일까지', dates: [date, { ...date, quote: '3월 3일까지', date: '2027-03-03' }], phones: [{ who: '담당', number: '062-000-0123' }, { who: '가짜', number: '010-9999-9999' }] };
+  });
+  assert.deepEqual([out.dates.map((d) => d.date), out.phones.length, out.text.includes('지어낸')], [['2027-01-29'], 1, false]);
+});
+
+test('돈이나 로그인을 요구하는 답변은 할 일로 옮기지 않고 가짜일 수 있다고 알린다', async () => {
+  for (const text of ['오늘까지 300,000원을 입금하세요.', '아래 링크에서 로그인하세요.', 'http://epeople.go.kr.example.com 로그인', '네이버 로그인 후 확인']) assert.ok(looksFake(text), text);
+  for (const text of ['국민신문고 로그인 후 나의 민원 보기에서 확인하시기 바랍니다.', 'https://www.epeople.go.kr 로그인', '서류를 내시기 바랍니다.']) assert.ok(!looksFake(text), text);
+  const reply = '과태료 미납으로 계좌가 정지됩니다. 오늘까지 300,000원을 입금하세요.';
+  const out = await readText(reply, async () => ({ ...RAW, kind: 'letter', must: 'must', summary: ['돈을 내세요.'], todo: [{ text: '입금하세요.', quote: '입금하세요' }] }));
+  assert.deepEqual([out.fake, out.must, out.summary, out.todo], [true, 'unclear', [], []]);
 });

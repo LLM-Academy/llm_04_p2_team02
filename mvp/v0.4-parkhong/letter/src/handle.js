@@ -1,10 +1,10 @@
-// 공문 풀이 주소 /api/letter. { images } 를 받으면 읽어 정리하고, { lang, lines } 를 받으면 번역하고, { question, text } 를 받으면 그 글에서 답을 찾고, { want, text } 를 받으면 문의 글을 쓴다.
+// 공문 풀이 주소 /api/letter. { images } 를 받으면 읽어 정리하고, { lang, lines } 를 받으면 번역하고, { question, text } 를 받으면 그 글에서 답을 찾고, { want, text } 를 받으면 문의 글을 쓰고, { reply } 를 받으면 기관의 답변을 쉽게 푼다.
 // 받은 사진과 글은 저장하지도 기록하지도 않는다.
 import { isAllowed } from '../../app/server/src/handle.js';
 import { createLimiter } from '../../app/server/src/limit.js';
 import { MAX_QUESTION, MAX_TEXT, answer } from './answer.js';
 import { askJson } from './gemini.js';
-import { readLetter } from './read.js';
+import { readLetter, readText } from './read.js';
 import { LANGS, MAX_CHARS, MAX_LINES, translate } from './translate.js';
 import { MAX_WANT, write } from './write.js';
 
@@ -20,6 +20,7 @@ const isText = (x, most) => typeof x === 'string' && x.trim() !== '' && x.length
 function jobFor(body) {
   if (isImages(body?.images)) return (ask) => readLetter(body.images, ask);
   if (Object.hasOwn(LANGS, body?.lang ?? '') && isLines(body.lines)) return async (ask) => ({ lines: await translate(body.lines, body.lang, ask) });
+  if (isText(body?.reply, MAX_TEXT)) return (ask) => readText(body.reply, ask);
   if (isText(body?.question, MAX_QUESTION) && isText(body.text, MAX_TEXT)) return (ask) => answer(body, ask);
   if (isText(body?.want, MAX_WANT) && isText(body.text, MAX_TEXT)) return (ask) => write(body, ask);
   return null;

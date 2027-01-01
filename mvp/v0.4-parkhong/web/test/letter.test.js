@@ -6,10 +6,12 @@ import { LANGS } from '../../letter/src/translate.js';
 import { ASKS, CARDS, REPLIES, extraOf } from '../public/letter/cards.js';
 import { CENTERS, HOURS } from '../public/letter/centers.js';
 import { HELP } from '../public/letter/help.js';
+import { emailsIn, isEmail, mailLink, withEmail } from '../public/letter/mail.js';
 import { UI, guessLang } from '../public/letter/langs.js';
 import { alarmsFor, calendarFile, leftText, linesOf, longDate, nextDeadline, related, shareText, sharpness, BLURRY } from '../public/letter/sheet.js';
 import { voiceFor } from '../public/letter/speak.js';
 import { supportText } from '../public/letter/write.js';
+import { clear, readEmail, writeEmail } from '../public/store.js';
 import { fileFor } from '../server.js';
 import { catalog, day } from './helpers.js';
 
@@ -66,7 +68,7 @@ test('목소리는 그 언어의 것만 쓰고, 기기 안의 것을 먼저 고�
 
 test('연습용 공문 사진이 있고, 사진과 결과를 저장하는 코드가 없다', () => {
   assert.ok(existsSync(fileFor('/letter/sample.jpg')));
-  for (const name of ['screen', 'cards', 'photo', 'sheet', 'speak', 'langs', 'api', 'ask', 'talk', 'write', 'share', 'center']) assert.doesNotMatch(readFileSync(fileFor(`/letter/${name}.js`), 'utf8'), /localStorage|sessionStorage|indexedDB|document\.cookie/);
+  for (const name of ['screen', 'cards', 'photo', 'sheet', 'speak', 'langs', 'api', 'ask', 'talk', 'write', 'share', 'center', 'mail', 'reply']) assert.doesNotMatch(readFileSync(fileFor(`/letter/${name}.js`), 'utf8'), /localStorage|sessionStorage|indexedDB|document\.cookie/);
 });
 
 test('또렷한 글자와 흐린 글자를 가린다', () => {
@@ -116,4 +118,21 @@ test('주민센터는 5개 구 96곳이고, 주소와 전화번호가 그 구의
 test('지원 문의 글에는 지원 자료만 보내고 내 답은 넣지 않는다', () => {
   const text = supportText({ name: '월세 지원', get: '월 20만 원', when: '상시', quote: '', yes: ['만 29세입니다.'] });
   assert.equal(text, '월세 지원\n내용: 월 20만 원\n신청: 상시');
+});
+
+test('보낼 이메일은 글에 적힌 것만 찾고, 메일 주소의 다른 칸으로 새지 않는다', () => {
+  assert.deepEqual(emailsIn('문의: youth@nuri.example.kr, 팩스 062-000-0000. youth@nuri.example.kr'), ['youth@nuri.example.kr']);
+  assert.deepEqual(['a@b.kr', 'a@b', 'a b@c.kr', 'a@b.kr?cc=x@y.kr', ''].map(isEmail), [true, false, false, false, false]);
+  const link = new URL(mailLink('a@b.kr', '제목 & 둘', '첫 줄\n&cc=x@y.kr'));
+  assert.deepEqual([link.pathname, [...link.searchParams.keys()], link.searchParams.get('body')], ['a@b.kr', ['subject', 'body'], '첫 줄\r\n&cc=x@y.kr']);
+  assert.equal(withEmail(withEmail('글', 'a@b.kr'), ''), '글');
+});
+
+test('이메일은 등록할 때만 저장하고, 모두 지우면 함께 지운다', () => {
+  const kept = new Map(), storage = { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v), removeItem: (k) => kept.delete(k) };
+  assert.equal(readEmail(storage), '');
+  writeEmail('a@b.kr', storage);
+  assert.equal(readEmail(storage), 'a@b.kr');
+  clear(storage);
+  assert.equal(kept.size, 0);
 });

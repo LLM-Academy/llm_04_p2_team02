@@ -636,3 +636,13 @@ textarea.line-input { resize: vertical; }
 .center-pick .number { display: block; margin-top: 0.3rem; }
 .answer:first-child { border-top: 0; }
 .show-card h2:focus { outline: none; }
+.email { margin-top: 0.9rem; }
+.email h2 small { font-weight: 400; color: var(--sub); }
+.known-mail summary { min-height: 2.75rem; padding-block: 0.6rem; font-weight: 600; cursor: pointer; }
+.example { border: 2px dashed var(--line); }
+.example h2 { margin-top: 0.5rem; }
+.mail-card { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 3.5rem; margin: 0.6rem 0; padding: 0.7rem 0.9rem; border: 0; border-radius: 1rem; background: #ffdc6b; text-align: left; }
+.mail-card span { flex: 1; }
+.mail-card small { display: block; font-size: 0.875rem; }
+.content > .fake { background: #f5aaa6; }
+.fake .ko { color: inherit; }

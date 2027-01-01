@@ -110,6 +110,25 @@ export function checked(raw) {
   };
 }
 
+// 기관의 답변 메일처럼 글로 받은 것. 옮겨 적을 필요가 없어, 이용자가 붙여 넣은 글을 그대로 원문으로 삼아 검사한다.
+const AS_TEXT = `
+
+이번에는 사진이 아니라 이용자가 붙여 넣은 <글>이다. 기관이 민원이나 문의에 이메일 등으로 보낸 답변이다.
+- 위의 "사진 속 글"은 모두 <글>을 말한다. text는 ""로 둔다. kind는 기관이 보낸 답변이나 안내면 letter, 광고나 개인끼리 주고받은 글이면 other.
+- title은 글의 제목이 있으면 그대로, 없으면 "". summary의 첫 문장에는 물어본 것에 대한 답(된다, 안 된다, 더 내야 한다)을 쉬운 말로 쓴다.
+- 답변 내용은 없고 누리집에서 확인하라는 알림뿐이면, summary에 답변 내용이 이 글에 없다고 쓰고 todo에 글에 적힌 확인 방법을 쓴다.`;
+
+// 답변 메일이 돈이나 비밀번호를 달라거나, 링크로 들어가 로그인하라고 하면 가짜일 수 있다. AI가 그 말을 "할 일"로 옮긴 적이 있어 코드로 막는다.
+const ASKS_FOR = /입금|송금|이체|비밀번호|인증\s?번호|카드\s?번호|네이버\s?로그인/, LINK = /https?:\/\/(?!(?:[\w-]+\.)*(?:go|or)\.kr(?:[/\s]|$))|링크|클릭/;
+export const looksFake = (text) => ASKS_FOR.test(text) || (LINK.test(text) && /로그인/.test(text));
+
+export async function readText(given, ask) {
+  const text = hide(given).replace(/[<>]/g, ' ').trim();
+  const raw = await ask({ system: SYSTEM + AS_TEXT, prompt: `<글>\n${text}\n</글>\n모든 칸을 한국어로 채워라.`, schema: SCHEMA });
+  const out = checked({ ...raw, text });
+  return out.kind === 'letter' && looksFake(text) ? { ...out, fake: true, must: 'unclear', summary: [], todo: [], miss: [], dates: out.dates.map((d) => ({ ...d, deadline: false })) } : out;
+}
+
 export async function readLetter(images, ask) {
   return checked(await ask({ system: SYSTEM, prompt: PROMPT(images.length), images, schema: SCHEMA }));
 }

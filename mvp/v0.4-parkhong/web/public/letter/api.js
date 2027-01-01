@@ -23,7 +23,12 @@ export async function translated(lang, lines) {
   }
 }
 
-export const textOf = (lang, key) => UI[lang][key] ?? HELP[lang][key];
+// 붙여 넣은 답변을 풀 때는 한국어 글의 "종이"를 "답변"으로 바꿔 적는다.
+let reply = false;
+export const speakOf = (isReply) => { reply = isReply; };
+const textIn = (text) => (reply ? text.replaceAll('종이나', '답변이나').replaceAll('종이', '답변') : text);
+export const quoted = () => textIn('종이에 적힌 글: ');
+export const textOf = (lang, key) => { const text = UI[lang][key] ?? HELP[lang][key]; return lang === 'ko' ? textIn(text) : text; };
 // 고른 언어로 크게, 한국어를 그 아래 작게. 한국어를 고르면 한 번만.
 export const say = (lang, key) => (lang === 'ko' ? textOf('ko', key) : [h('span', { lang }, textOf(lang, key)), h('small', { class: 'ko', lang: 'ko' }, textOf('ko', key))]);
 
