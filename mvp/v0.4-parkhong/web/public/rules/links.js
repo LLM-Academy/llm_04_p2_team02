@@ -48,7 +48,7 @@ const PAGES = [
   ['mindlink.or.kr/', '마인드링크', 'guide'],
   ['bitown.or.kr/', '빛고을노인건강타운', 'guide'],
   ['hyotown.or.kr/', '효령노인복지타운', 'guide'],
-  ['buknobok.or.kr/', '', 'guide'],
+  ['buknobok.or.kr/', '광주북구노인종합복지관', 'guide'],
   ['gjbizinfo.or.kr/', '', 'guide'],
   ['voucher.sbiz24.kr/', '소상공인24', 'home'],
   ['plus.gov.kr/', '정부24', 'guide'],
@@ -81,7 +81,7 @@ const PAGES = [
   ['artmuse.gwangju.go.kr', '광주시립미술관', 'home'],
   ['gjart.gwangju.go.kr', '광주예술의전당', 'home'],
   ['dmgj.kr', '', 'home'],
-  ...[['newsgj.kr', ''], ['pressian.com', '프레시안'], ['jnilbo.com', '전남일보'], ['newsro.kr', ''], ['namdonews.com', '남도일보'], ['honammaeil.com', '호남매일'],
+  ...[['newsgj.kr', '호남특별시뉴스'], ['pressian.com', '프레시안'], ['jnilbo.com', '전남일보'], ['newsro.kr', '뉴스로'], ['namdonews.com', '남도일보'], ['honammaeil.com', '호남매일'],
     ['kmib.co.kr', '국민일보'], ['segye.com', '세계일보'], ['siminilbo.co.kr', '시민일보'], ['bigtanews.co.kr', '']].map(([at, who]) => [`${at}/`, who, 'article']),
   ...['brionpartners.co.kr', 'amydesign.tistory.com', 'gwangjuzine.com', 'chchclub.com', 'welfare.gonow.kr', 'modubokji.com', 'cdn.agoneco.com', 'welfarehello.com', 'factlog.kr'].map((at) => [`${at}/`, '', 'blog']),
 ];
