@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { Answers, EXAMPLES } from '../public/rules/answers.js';
 import { Result } from '../public/rules/result.js';
-import { aiRequest, reviewByAi, reviewByRules } from '../public/rules/review.js';
-import { readInput } from '../../app/server/src/review.js';
+import { SITUATIONS, aiRequest, reviewByAi, reviewByRules, situationsOf } from '../public/rules/review.js';
+import { buildPrompt, findProblem, readInput } from '../../app/server/src/review.js';
 import { catalog, day, ids } from './helpers.js';
 
 const people = (now) => EXAMPLES.map(({ make }) => new Result(make(), catalog, now));
@@ -69,7 +69,9 @@ test('보내는 내용이 앱이 보내는 것과 글자까지 같고, 서버가
   people(DEC30).forEach((r, i) => {
     const example = JSON.parse(readFileSync(new URL(`../../app/server/examples/${NAMES[i]}.json`, import.meta.url), 'utf8'));
     const request = JSON.parse(JSON.stringify(aiRequest(r)));
-    assert.deepEqual(request, example, NAMES[i]);
+    const { situations, ...rest } = request; // 고른 상황은 이 앱에서만 보낸다. Flutter 앱은 보내지 않는다.
+    assert.deepEqual(rest, example, NAMES[i]);
+    assert.deepEqual(readInput(request).situations, situations);
     assert.ok(readInput(request), NAMES[i]);
   });
 });
@@ -80,12 +82,24 @@ test('정확한 나이, 성별, 가족의 나이, 누구를 위한 것인지는 
   for (const who of ['wed', 'multi']) wed.toggleFamily(who, true); // "상황별 혜택"은 통째로 뺀다
   for (const r of [yujin, hyunwoo, new Result(wed, catalog, DEC30)]) {
     const request = aiRequest(r), text = JSON.stringify(request);
-    assert.deepEqual(Object.keys(request), ['ageBand', 'gu', 'today', 'fields', 'supports']);
+    assert.deepEqual(Object.keys(request), ['ageBand', 'gu', 'today', 'fields', 'situations', 'supports']);
     assert.equal(request.ageBand, '30대');
     for (const s of request.supports) for (const key of Object.keys(s)) assert.ok(['id', 'field', 'name', 'get', 'when', 'verdict', 'askCount', 'endsOn'].includes(key), key);
     assert.doesNotMatch(text, /어머니|아버지|72세|35세|39세|2026-03|결혼|다문화|"extra"/);
     assert.ok(Buffer.byteLength(text) < 12_000);
   }
+});
+
+test('직접 고른 상황만 정해진 표시로 보내고, 민감한 상황은 보내지 않는다', () => {
+  assert.deepEqual(EXAMPLES.map(({ make }) => situationsOf(make())), [['work', 'moving'], ['self', 'kid'], ['seek', 'parent']]);
+  const a = EXAMPLES[1].make();
+  for (const who of ['preg', 'multi']) a.toggleFamily(who, true);
+  for (const group of ['disability', 'fraud', 'mind', 'caring']) a.toggleExtra(group);
+  a.toggleMore('single', 'yes');
+  assert.deepEqual(aiRequest(new Result(a, catalog, DEC30)).situations, ['self', 'kid']);
+  // 화면이 아는 표시를 서버도 모두 안다.
+  const body = aiRequest(people(DEC30)[0]);
+  for (const key of Object.keys(SITUATIONS)) assert.ok(readInput({ ...body, situations: [key] }), key);
 });
 
 // ── AI의 답 검사 ──
@@ -127,4 +141,28 @@ test('끝나는 날과 조건을 틀리게 말한 답은 쓰지 않는다', () =
     ['a3', '전세사기 예방 상담을 해 주는데 오늘 끝나요. 전화로 예약해 보세요.'], ['a3', '계약 전에 전문가에게 물어볼 수 있는데 오늘 끝나요.'],
     ['a10', '돈 걱정을 상담하는 곳인데 내일 끝나요.'], ['a20', '내일배움카드는 조건이 맞아 보여 먼저 살펴보면 좋아요.'],
   ]) assert.ok(used(jisu, id, reason), reason);
+});
+
+// 1월 1일에 상황을 함께 보내고 물었을 때 실제로 나온 이유들과, 막아야 하는 이유들이다.
+test('고르지 않은 상황을 짐작한 이유는 앱과 서버가 똑같이 거른다', () => {
+  const [jisu, , hyunwoo] = people(DEC30);
+  const both = (r, id, reason) => {
+    const app = reviewByAi(r, say(id, reason)) !== null, server = findProblem(readInput(aiRequest(r)), say(id, reason)) === null;
+    assert.equal(app, server, reason);
+    return app;
+  };
+  for (const [r, id, reason] of [
+    [hyunwoo, 'a20', '직업훈련비를 보태 줘서 일자리를 찾을 때 좋아요'], [hyunwoo, 'c15', '선별검사를 무료로 해 줘서 부모님을 모실 때 좋아요'],
+    [jisu, 'a20', '직업훈련비를 보태 줘서 직장에 다닐 때 좋아요'],
+  ]) assert.ok(both(r, id, reason), reason);
+  for (const [r, id, reason] of [
+    [jisu, 'a20', '직업훈련비를 보태 줘서 일자리를 찾을 때 좋아요'], [jisu, 'a20', '직업훈련비를 보태 줘서 아이를 키울 때 좋아요'],
+    [hyunwoo, 'a20', '구직 중이라서 지원돼요'], [hyunwoo, 'a20', '직업훈련비를 보태 줘서 한부모에게 좋아요'], [hyunwoo, 'c15', '검사를 무료로 해 줘서 어머니께 좋아요'],
+  ]) assert.ok(!both(r, id, reason), reason);
+});
+
+test('상황을 보내지 않는 앱에는 전과 같은 질문을 한다', () => {
+  const { situations, ...old } = aiRequest(people(DEC30)[2]);
+  assert.doesNotMatch(buildPrompt(readInput(old)), /고른 상황/);
+  assert.match(buildPrompt(readInput({ ...old, situations })), /\n고른 상황: 구직 중, 부모님을 모심\n\n<목록>/);
 });

@@ -59,7 +59,22 @@ function cautionsOf(r) {
 // 문화는 행사라서, "상황별 혜택"은 장애나 건강 같은 형편이 드러나서 통째로 뺀다.
 const UNSENT = ['culture', 'extra'];
 
-// 이름 없이 나이대, 구, 지원 목록만 보낸다. 부모님과 아이의 나이, 누구를 위한 지원인지는 보내지 않는다.
+// 이용자가 직접 고른 상황 가운데 보내는 것: 표시(서버가 아는 것)와 [화면에 적는 글, 이유에서 그 상황을 말하는 낱말]
+// 한부모, 장애, 건강, 임신, 전세사기, 다문화는 민감해서 보내지 않는다. 더할 때는 서버(app/server/src/review.js)와 함께 고친다.
+export const SITUATIONS = {
+  work: ['직장에 다녀요', /직장|회사/], self: ['가게를 해요', /가게|사장/], seek: ['구직 중', /구직|일자리를 (찾|구)|취업을? 준비/],
+  student: ['학생', /학생|학업/], rest: ['쉬는 중', /쉬는 동안/],
+  moving: ['곧 이사해요', /이사/], moved: ['최근에 이사했어요', /이사/],
+  kid: ['아이를 키워요', /아이|육아|자녀/], parent: ['부모님을 모셔요', /부모님/],
+};
+export const situationsOf = (a) => [
+  a.jobNow,
+  a.stage !== null && (a.stage === 0 ? 'moving' : 'moved'),
+  a.has('kid') && 'kid',
+  a.has('parent') && 'parent',
+].filter((key) => key && Object.hasOwn(SITUATIONS, key));
+
+// 이름 없이 나이대, 구, 고른 상황, 지원 목록만 보낸다. 부모님과 아이의 나이, 누구를 위한 지원인지는 보내지 않는다.
 // 맞는 조건과 확인할 것의 문장에는 정확한 나이나 형편이 드러날 수 있어(예: 만 39세도 되는지) 개수만 보낸다.
 export function aiRequest(r) {
   const fields = r.rank.map((x) => x.field).filter((f) => !UNSENT.includes(f));
@@ -68,6 +83,7 @@ export function aiRequest(r) {
     gu: r.answers.gu,
     today: isoDate(r.today),
     fields,
+    situations: situationsOf(r.answers),
     supports: fields.flatMap((f) => r.inField(f)).map((x) => ({
       id: x.id, field: x.field, name: x.name, get: x.get, when: x.when, verdict: x.verdict, askCount: x.ask.length,
       ...(x.endsSoon(r.today) && { endsOn: isoDate(x.endsOn) }),
@@ -97,6 +113,15 @@ function wrongFact(x, reason, today) {
     || (reason.includes('전화') && !PHONE.test(x.when));
 }
 
+// 이유가 고르지 않은 상황을 짐작하거나, 상황을 까닭으로 지원된다고 하는지
+const ENTITLED = /(라서|이니까|이시니|이니|해서|아서|어서) .{0,12}(지원돼|해당돼|해당해|더 (줘|주|보태|지원))/;
+const HIDDEN = /한부모|혼자 (아이|키우)|어머니|아버지|할머니|할아버지/;
+function wrongSituation(x, reason, a) {
+  const own = situationsOf(a).map((key) => SITUATIONS[key][1].source), source = `${x.name} ${x.get}`;
+  return HIDDEN.test(reason) || ENTITLED.test(reason)
+    || Object.values(SITUATIONS).some(([, word]) => word.test(reason) && !word.test(source) && !own.includes(word.source));
+}
+
 const numbersIn = (text) => (text.match(/\d[\d,.]*/g) ?? []).map((n) => n.replace(/[,.]/g, ''));
 
 // 답의 모양: { first: [{ id: 'a10', reason: '…' }] }. 하나라도 어긋나면 null이고, 그때는 규칙이 고른 것을 그대로 쓴다.
@@ -109,7 +134,7 @@ export function reviewByAi(r, answer) {
     if (!item || typeof reason !== 'string') return null;
     known.delete(item.id); // 두 번 나오면 걸린다
     const text = reason.trim();
-    if (!text || text.length > 80 || CONFIRMING.test(text) || UNWANTED.test(text) || wrongFact(item, text, r.today)) return null;
+    if (!text || text.length > 80 || CONFIRMING.test(text) || UNWANTED.test(text) || wrongFact(item, text, r.today) || wrongSituation(item, text, r.answers)) return null;
     // 자료에 없는 금액이나 날짜를 지어내지 않았는지
     const facts = numbersIn([item.name, item.get, item.when, item.amount, item.fund, ...item.ask, item.endsOn ? monthDay(item.endsOn) : ''].join(' '));
     if (!numbersIn(text).every((n) => facts.includes(n))) return null;

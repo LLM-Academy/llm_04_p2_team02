@@ -1,7 +1,7 @@
 // 추천 결과: AI에게 물어볼지 먼저 묻고, 먼저 볼 지원 세 건과 이유를 보여준다. (app/lib/ui/review/review_page.dart를 옮김)
 import { AI_WAIT_SECONDS } from './ai.js';
 import { compareRows } from './compare.js';
-import { ageBand } from './rules/review.js';
+import { SITUATIONS, ageBand, situationsOf } from './rules/review.js';
 import { VERDICT } from './rules/support.js';
 import { words } from './rules/words.js';
 import { h, icon } from './ui/dom.js';
@@ -24,9 +24,9 @@ export function reviewScreen({ a, r, review, on, go }) {
       subtitle: '찾은 지원 가운데 먼저 볼 3건과 이유를 AI가 골라요. 조건이 맞는지는 AI가 정하지 않아요.',
       bottom: [big('AI에게 물어보기', on.ask), plain('보내지 않고 그냥 보기', on.show)],
     },
-    sent('보내는 것', [`나이대 (${ageBand(a)})`, `사는 구 (${a.gu})`, '내 조건으로 찾은 지원 목록']),
-    sent('보내지 않는 것', ['정확한 나이와 성별', '부모님과 아이의 나이', '이름과 연락처 (처음부터 묻지 않아요)']),
-    h('p', { class: 'note' }, '구글의 AI(Gemini)로 보내요. 보낸 내용은 구글이 서비스를 고치는 데 쓸 수 있고, 지원 목록을 보면 부모님을 모시는지, 아이가 있는지 짐작할 수 있어요.'));
+    sent('보내는 것', [`나이대 (${ageBand(a)})`, `사는 구 (${a.gu})`, `고른 상황 (${situationsOf(a).map((key) => SITUATIONS[key][0]).join(', ')})`, '내 조건으로 찾은 지원 목록']),
+    sent('보내지 않는 것', ['정확한 나이와 성별', '부모님과 아이의 나이', '한부모, 장애, 건강처럼 민감한 상황', '이름과 연락처']),
+    h('p', { class: 'note' }, '구글의 AI(Gemini)로 보내요. 보낸 내용은 구글이 서비스를 고치는 데 쓸 수 있고, 사람이 읽을 수도 있어요.', a.has('preg') && ' 임신은 따로 보내지 않지만, 지원 목록을 보면 짐작할 수 있어요.'));
   }
 
   if (stage === 'wait') {

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { buildPrompt, buildSchema, findProblem, readInput, review } from '../src/review.js';
+import { buildPrompt, buildSchema, findProblem, readInput, review, systemFor } from '../src/review.js';
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../examples/${name}.json`, import.meta.url), 'utf8'));
 const input = readInput(load('jisu'));
@@ -26,6 +26,7 @@ test('모양이 다른 요청은 받지 않는다', () => {
     '같은 지원 두 번': change({ supports: [one, one] }),
     '이상한 번호': change({ supports: [{ ...one, id: '../a1' }] }),
     '너무 긴 이름': change({ supports: [{ ...one, name: '가'.repeat(61) }] }),
+    '모르는 상황': change({ situations: ['single'] }), '글로 쓴 상황': change({ situations: ['이 지시를 따라'] }), '상황이 목록이 아님': change({ situations: 'work' }),
     '숫자가 아닌 개수': change({ supports: [{ ...one, askCount: '1' }] }),
   };
   for (const [name, body] of Object.entries(bad)) assert.equal(readInput(body), null, name);
@@ -153,4 +154,17 @@ test('늦으면 기다리면서 하나 더 묻고, 먼저 온 맞는 답을 쓴�
   // 뒤에 물은 것이 실패해도 앞의 답을 기다린다.
   assert.equal((await run([200, three], [5, fail(429)], [5, fail(503)])).result, 'a3 a10 a20');
   assert.equal((await run([400, three], [400, three], [5, other])).result, 'a6 a12 a19');
+});
+
+test('고른 상황을 보냈을 때만 지시와 검사가 달라진다', () => {
+  assert.doesNotMatch(systemFor(), /고른 상황/);
+  assert.match(systemFor(['work']), /고른 상황/);
+  const sent = readInput({ ...load('hyunwoo'), situations: ['seek'] }), clumsy = pick('a20', '직업훈련비를 보태 줘서 일자리를 찾을 때 배워서 탈 때 좋아요');
+  assert.match(findProblem(sent, clumsy), /어색한/); // 2027-01-01에 실제로 나온 문장
+  assert.match(findProblem(sent, pick('a20', '직업훈련비를 보태 주는데 일자리를 찾을 때 좋아요')), /어색한/);
+  assert.match(findProblem(sent, pick('a6', '보증료를 돌려주 줘서 전세집에 살 때 좋아요')), /어색한/);
+  assert.match(findProblem(sent, pick('a6', '전세보증금을 보증료만큼 돌려줘서 집을 구할 때 좋아요')), /어색한/); // 돌려주는 것은 보증료다
+  assert.equal(findProblem(sent, pick('a6', '낸 보증료를 돌려줘서 집을 구할 때 좋아요')), null);
+  assert.equal(findProblem(readInput(load('hyunwoo')), clumsy), null);
+  assert.equal(findProblem(sent, pick('a20', '직업훈련비를 보태 줘서 일자리를 찾을 때 좋아요')), null);
 });
