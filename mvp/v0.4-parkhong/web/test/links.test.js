@@ -20,12 +20,17 @@ test('규칙 안에 적은 지원의 링크도 표에 있다', () => {
 });
 
 test('기사와 안내 글은 자료에 적힌 출처와 같고, 기관이 쓴 글이 아니라고 알린다', () => {
-  for (const x of supports) {
+  for (const x of supports.filter((x) => x.id !== 111)) { // 111번은 자료에 공식과 민간이 함께 적혀 있다
     const link = at(x.url), source = x.level ?? x.source ?? '';
     assert.equal({ article: '기사', blog: '안내 글' }[link.kind] ?? '', source, x.url);
     assert.equal(link.official, !source, x.url);
     if (source) assert.match(link.note, /기관이 쓴 글이 아니에요/);
   }
+});
+
+test('비공식 정보 누리집을 공식처럼 부르지 않고, 빈 주소가 없다', () => {
+  assert.equal(at('https://modoo.business/round3').official, false);
+  for (const x of supports) assert.doesNotMatch(x.url, /(menuId|mid|pblancId|seqNo|policyId)=(&|$)/);
 });
 
 test('공고가 아닌 것을 공고라고 부르지 않는다', () => {

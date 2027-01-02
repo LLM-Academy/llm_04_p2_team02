@@ -18,7 +18,7 @@ const KINDS = {
 
 // [주소의 앞부분, 누구의 것, 종류]. 위에서부터 보고 처음 맞는 것을 쓴다. "www."와 "m."은 떼고 본다.
 const PAGES = [
-  ['modoo.business/', '모두의 창업', 'guide'],
+  ['modoo.business/', '', 'blog'], // 이름은 공식 누리집 같지만, 스스로 비공식이라고 적은 정보 누리집
   ['mss.go.kr/site/smba/ex/bbs/', '중소벤처기업부', 'press'],
   ['gjtp.or.kr/home/business.cs', '광주테크노파크', 'notice'],
   ['bizinfo.go.kr/cmm/fms/', '기업마당', 'noticeFile'],
