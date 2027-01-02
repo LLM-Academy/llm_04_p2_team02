@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { LANGS } from '../../letter/src/translate.js';
 import { ASKS, CARDS, REPLIES, extraOf } from '../public/letter/cards.js';
-import { CENTERS, HOURS } from '../public/letter/centers.js';
+import { CENTERS, hoursOf } from '../public/letter/centers.js';
 import { HELP } from '../public/letter/help.js';
 import { emailsIn, isEmail, mailLink, withEmail } from '../public/letter/mail.js';
 import { UI, guessLang } from '../public/letter/langs.js';
@@ -112,7 +112,20 @@ test('주민센터는 5개 구 96곳이고, 주소와 전화번호가 그 구의
   for (const [gu, list] of Object.entries(CENTERS)) for (const [dong, address, phone] of list) {
     assert.ok(address.startsWith(`${gu} `) && phone.startsWith(prefix[gu]) && /^[\d-]{12}$/.test(phone), `${gu} ${dong}`);
   }
-  for (const gu of Object.keys(HOURS)) assert.ok(HOURS[gu].url.includes('.go.kr/'));
+});
+
+test('주민센터 운영 시간은 96곳 모두 그 구의 공식 근거가 있고, 조례에 없는 주말은 지어내지 않는다', () => {
+  const byOrdinance = [];
+  for (const [gu, list] of Object.entries(CENTERS)) for (const [dong] of list) {
+    const hours = hoursOf(gu, dong);
+    assert.ok(hours.text.includes('09:00~18:00') && hours.from.startsWith(gu) && /^https:\/\/www\.(law|gwangsan)\.go\.kr\//.test(hours.url), `${gu} ${dong}`);
+    if (!hours.url.includes('law.go.kr')) continue;
+    byOrdinance.push(dong);
+    assert.ok(!/평일|주말/.test(hours.text) && /주말.*전화/.test(hours.ask), `${gu} ${dong}`);
+  }
+  assert.equal(byOrdinance.length, 76);
+  assert.match(hoursOf('광산구', '비아동').text, /다를 수 있음/);
+  assert.equal(hoursOf('없는 구', '없는 동'), undefined);
 });
 
 test('지원 문의 글에는 지원 자료만 보내고 내 답은 넣지 않는다', () => {

@@ -4,10 +4,20 @@
 export const CHECKED = '2027-01-01';
 export const SOURCE = { name: '공공데이터포털 주민센터 현황(2025년 7월 29일 기준)', url: 'https://www.data.go.kr/data/3082663/fileData.do' };
 
-// 공식 안내에서 운영 시간을 확인한 구만 적는다. 없는 구는 화면에서 전화로 물어보라고 알린다. 광산구는 21개 동 가운데 20곳의 이용안내를 보았고, 비아동은 쪽이 열리지 않아 뺐다(except).
-export const HOURS = {
-  광산구: { text: '평일 09:00~18:00 (점심시간 12:00~13:00). 주말, 공휴일 휴무', from: '광산구 동 행정복지센터 이용안내', url: 'https://www.gwangsan.go.kr/dong/contentsView.do?pageId=dong5', except: ['비아동'] },
+// 운영 시간. 광산구 20곳은 동마다 있는 이용안내에서, 나머지 76곳은 그 구의 "민원실의 설치 및 운영에 관한 조례" 제5조에서 확인했다(2027-01-02, 모두 2026-07-01 시행).
+// 조례 제2조가 민원실에 동 행정복지센터를 포함한다. 조례에는 쉬는 날로 공휴일과 대체공휴일만 적혀 있어, 주말은 적지 않고 물어보라고 알린다(ask).
+// 광산구 조례는 점심시간을 "할 수 있다", "달리 정하여 운영할 수 있다"라고 적어서, 이용안내를 열지 못한 비아동은 점심시간을 확정하지 않는다.
+const ordinance = (gu, seq, lunch = '점심시간 12:00~13:00') => ({
+  text: `09:00~18:00 (${lunch}). 공휴일, 대체공휴일 휴무`, ask: '구 조례에 적힌 시간이에요. 주말 운영은 조례에 적혀 있지 않으니 전화로 물어보세요.',
+  from: `${gu} 민원실의 설치 및 운영에 관한 조례 제5조`, url: `https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=${seq}`,
+});
+const HOURS = {
+  동구: ordinance('동구', 2149407), 서구: ordinance('서구', 2132223), 남구: ordinance('남구', 2141517), 북구: ordinance('북구', 2150007),
+  광산구: { text: '평일 09:00~18:00 (점심시간 12:00~13:00). 주말, 공휴일 휴무', from: '광산구 동 행정복지센터 이용안내', url: 'https://www.gwangsan.go.kr/dong/contentsView.do?pageId=dong5' },
 };
+const HOURS_BY_DONG = { 비아동: ordinance('광산구', 2147429, '점심시간은 12:00~13:00이고 다를 수 있음') };
+// 확인하지 못한 곳은 undefined이고, 화면이 전화로 물어보라고 알린다.
+export const hoursOf = (gu, dong) => HOURS_BY_DONG[dong] ?? HOURS[gu];
 
 export const CENTERS = {
   동구: [
