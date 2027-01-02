@@ -1,0 +1,22 @@
+{
+  "name": "policy-chatbot-mvp",
+  "version": "0.0.2",
+  "private": true,
+  "description": "조건에 맞는 청년 정책을 찾아 목록으로 보여주는 챗봇 MVP",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "test": "node --test",
+    "answers": "node scripts/make-answers.js",
+    "ask": "node --env-file=.env scripts/ask.js",
+    "examples": "node --env-file=.env scripts/examples.js",
+    "compare": "node scripts/compare.js",
+    "classify": "node --env-file=.env scripts/classify.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>공공데이터 받기 (광클)</title>
+<!-- "더 살펴볼 혜택"의 원본을 내 컴퓨터에서 받아 파일로 저장합니다. 키는 공공데이터포털(api.odcloud.kr)에만 보내고, 어디에도 저장하지 않습니다. -->
+<style>
+  body { font: 17px/1.6 "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; background: #fbf6ef; color: #3a2d26; margin: 0; padding: 24px 16px; word-break: keep-all }
+  main { max-width: 520px; margin: auto; background: #fff; border-radius: 20px; padding: 24px }
+  h1 { font-size: 23px; margin: 0 0 8px } p { margin: 0 0 16px }
+  label { font-weight: 700; display: block; margin-bottom: 6px }
+  input { width: 100%; box-sizing: border-box; font: inherit; padding: 12px; border: 2px solid #b9a597; border-radius: 12px }
+  button { width: 100%; font: inherit; font-weight: 700; padding: 14px; margin-top: 14px; border: 0; border-radius: 14px; background: #7d5140; color: #fff; cursor: pointer }
+  button:disabled { background: #b9a597; cursor: default }
+  #say { margin-top: 18px; white-space: pre-line; font-weight: 700 }
+  .bad { color: #a3261b } small { display: block; margin-top: 18px; font-size: 14px; color: #6b5a50 }
+</style>
+<main>
+  <h1>공공데이터 받기</h1>
+  <p>공공데이터포털의 <b>일반 인증키</b>를 붙여 넣고 버튼을 누르세요. 다 받으면 파일이 저장됩니다.</p>
+  <form id="form">
+    <label for="key">일반 인증키</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false">
+    <button id="go">받아서 저장하기</button>
+  </form>
+  <div id="say" role="status"></div>
+  <small>인증키는 공공데이터포털에만 보냅니다. 이 화면을 닫으면 사라지고, 저장되는 파일에도 들어가지 않습니다.</small>
+</main>
+<script>
+const API = 'https://api.odcloud.kr/api/gov24/v3/';
+// 한 번에 받는 건수. 막히면 줄여서 다시 받습니다.
+const SIZES = [1000, 200, 50];
+// 목록을 만들 때 쓰는 칸만 남깁니다. (tool/gov24.dart)
+const FIELDS = ['서비스ID', '서비스명', '소관기관명', '소관기관유형', '사용자구분', '상세조회URL', '신청기한', '지원내용', '서비스목적요약'];
+const $ = (id) => document.getElementById(id), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const say = (text, bad) => { $('say').textContent = text; $('say').className = bad ? 'bad' : ''; };
+
+function clean(raw) {
+  let key = raw.replace(/[\s"']/g, '').replace(/^(DATA_GO_KR_KEY=)?(Infuser|Bearer)?/i, '');
+  if (/%[0-9A-F]{2}/i.test(key)) key = decodeURIComponent(key);
+  return key;
+}
+
+const address = (what, at, size, key) => `${API}${what}?${new URLSearchParams({ page: at, perPage: size, serviceKey: key })}`;
+
+async function page(what, at, size, key, tries = 2) {
+  for (; ; tries--) {
+    try {
+      const res = await fetch(address(what, at, size, key));
+      if (res.status === 401) throw Object.assign(new Error('key'), { key: true });
+      if (!res.ok) throw new Error(`응답 ${res.status}`);
+      return await res.json();
+    } catch (e) {
+      if (e.key || tries <= 1) throw e;
+      await wait(2000);
+    }
+  }
+}
+
+async function all(what, name, key, keep) {
+  for (const size of SIZES) {
+    const out = [];
+    let got = 0;
+    try {
+      for (let at = 1; ; at++) {
+        const j = await page(what, at, size, key);
+        got += j.data.length;
+        out.push(...j.data.map(keep).filter(Boolean));
+        say(`${name} 받는 중 ${got.toLocaleString()} / ${j.totalCount.toLocaleString()}\n창을 닫지 말고 기다려 주세요.`);
+        if (!j.data.length || got >= j.totalCount) return { out, got, total: j.totalCount };
+        await wait(200);
+      }
+    } catch (e) {
+      if (e.key || size === SIZES.at(-1)) throw Object.assign(e, { where: `${name} ${got}건까지` });
+      say(`${name}: 조금씩 나눠서 다시 받습니다.`);
+    }
+  }
+}
+
+// 왜 막혔는지 알아봅니다. 글자 하나로 원인을 알 수 있게 번호를 붙입니다.
+async function reason(key) {
+  const ok = (url, how) => fetch(url, how).then(() => true, () => false);
+  if (!(await ok(address('serviceList', 1, 1, 'test')))) return '1번: 이 화면에서 공공데이터포털로 나가는 연결이 막혀 있습니다.';
+  if (await ok(address('serviceList', 1, 1, key))) return '2번: 연결은 되는데 여러 건을 받다가 끊겼습니다.';
+  return (await ok(address('serviceList', 1, 1, key), { mode: 'no-cors' })) ? '3번: 답은 오는데 브라우저가 읽지 못하게 막습니다.' : '4번: 키를 넣은 요청만 막힙니다.';
+}
+
+// 대화 안의 미리보기는 밖으로 나가는 연결을 막습니다.
+if (self !== top || !(location.protocol === 'file:' || location.hostname === 'localhost')) {
+  $('go').disabled = $('key').disabled = true;
+  say('지금은 미리보기로 열려 있어서 받을 수 없습니다.\n파일을 컴퓨터에 내려받은 뒤, 다운로드 폴더에서 두 번 클릭해 열어 주세요.', true);
+}
+
+$('form').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  let key;
+  try { key = clean($('key').value); } catch { key = ''; }
+  if (!key) return say('인증키를 붙여 넣어 주세요.', true);
+  $('go').disabled = true;
+  say('연결하는 중입니다.');
+  try {
+    // 다른 지역의 것은 여기서 빼고 수만 셉니다. 자세한 규칙은 앱의 도구가 다시 봅니다.
+    const kindOf = new Map();
+    const list = await all('serviceList', '서비스 목록', key, (s) => {
+      const kind = s['소관기관유형'] || '없음';
+      kindOf.set(s['서비스ID'], kind);
+      if (!/중앙|공공기관/.test(kind) && !/광주/.test(s['소관기관명'] || '')) return null;
+      return Object.fromEntries(FIELDS.map((f) => [f, typeof s[f] === 'string' ? s[f].slice(0, 600) : s[f]]));
+    });
+    const kinds = {};
+    for (const k of kindOf.values()) kinds[k] = (kinds[k] || 0) + 1;
+    const ids = new Set(list.out.map((s) => s['서비스ID']));
+    const terms = await all('supportConditions', '지원 조건', key, (c) =>
+      ids.has(c['서비스ID']) ? Object.fromEntries(Object.entries(c).filter(([k, v]) => k === '서비스ID' || (k.startsWith('JA') && v !== null && v !== 'N'))) : null);
+    if (list.got < list.total || terms.got < terms.total) throw new Error('다 받지 못했습니다');
+    // 작업 환경의 시크릿은 키를 주소가 아니라 머리글에 붙입니다. 그 방법도 되는지 함께 봅니다.
+    const header = await fetch(`${API}serviceList?page=1&perPage=1`, { headers: { Authorization: `Infuser ${key}` } }).then((r) => r.ok, () => null);
+    const now = new Date(), day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+    const file = { gov24: 1, savedAt: day, total: list.total, header, kinds, services: list.out, conditions: terms.out };
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(file)], { type: 'application/json' }));
+    a.download = `gov24-${day}.json`;
+    a.click();
+    say(`다 받았습니다.\n전체 ${list.total.toLocaleString()}건 가운데 전국과 광주 ${list.out.length.toLocaleString()}건을 저장했습니다.\n다운로드 폴더의 ${a.download} 파일을 대화에 올려 주세요.`);
+  } catch (e) {
+    if (e.key) return say('등록되지 않은 인증키라고 합니다. 일반 인증키를 처음부터 끝까지 복사했는지 확인해 주세요.', true);
+    say('왜 막혔는지 알아보는 중입니다.');
+    say(`받지 못했습니다. 아래 글을 대화에 적어 주세요.\n${await reason(key)}\n(${e.where ?? ''} ${String(e.message).replaceAll(key, '***')})`, true);
+  } finally {
+    $('go').disabled = false;
+  }
+});
+</script>
+</html>

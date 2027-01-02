@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>광주 청년 정책 찾기</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <img src="images/logo.svg" alt="광클" width="356" height="140">
+    <h1 id="title">광주 청년 정책 찾기</h1>
+    <a id="back" class="plain back" href="/" hidden>앱으로 돌아가기</a>
+    <button type="button" id="reset" class="plain" hidden>처음부터 다시</button>
+  </header>
+
+  <main id="log" class="log" aria-live="polite">
+    <section id="intro" class="intro">
+      <div class="hero">
+        <p class="lead">광주에서 받을 수 있는 지원을 찾아드려요.</p>
+        <p class="guide">몇 살인지, 무엇이 필요한지 적어 주세요.</p>
+        <img src="images/otter-hello.png" alt="" width="520" height="500">
+      </div>
+      <ul id="examples" class="examples">
+        <li><button type="button">광주에서 살려고 해, 1999년생 이야.</button></li>
+        <li><button type="button">월세 지원 있어?</button></li>
+        <li><button type="button">50살인데 취업 지원 있어?</button></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <dl id="known" class="known" hidden></dl>
+    <form id="form" class="form">
+      <label for="message" class="hidden">질문</label>
+      <input id="message" name="message" maxlength="300" autocomplete="off" placeholder="예: 북구 사는 25살인데 방값이 부담돼" required>
+      <button type="submit" id="send">보내기</button>
+    </form>
+    <p class="privacy">개인정보는 입력하지 마세요. 입력한 내용은 구글 AI로 전송됩니다.</p>
+  </footer>
+</body>
+</html>

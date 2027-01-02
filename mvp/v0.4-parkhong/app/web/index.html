@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="내 상황을 고르면 광주에서 알아볼 지원을 모아 보여주는 앱.">
+
+  <!--
+    Uncomment the tag below to lay the app out underneath the parts of the
+    screen that the device obstructs, such as a display cutout, the rounded
+    corners of the screen, or a home indicator.
+
+    Without it, the browser keeps the app clear of them, and `SafeArea` and
+    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
+    screen, and it is up to the app to keep its own content out of the way,
+    which is what `SafeArea` is for.
+  -->
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="광클">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png?v=2">
+
+  <title>광클(광주청년클릭)</title>
+  <!-- 팀 확인용이라 검색에 나오지 않게 합니다. 정식으로 공개할 때 지우세요. -->
+  <meta name="robots" content="noindex">
+  <style>
+    body { margin: 0; background: #f8f2e3; overscroll-behavior-x: none; } /* 옆으로 넘길 때 브라우저의 뒤로 가기가 되지 않게 */
+    #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #5d5862; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+    #loading i { position: relative; display: grid; place-items: center; width: 108px; height: 108px; }
+    #loading i::before { content: ''; position: absolute; inset: 0; box-sizing: border-box; border: 6px solid #ebe4d4; border-top-color: #7d5140; border-radius: 50%; background: #fff; animation: turn 1s linear infinite; }
+    #loading img { position: relative; width: 78px; height: auto; }
+    #loading [hidden] { display: none; }
+    #loading button { min-height: 50px; padding: 0 24px; border: 0; border-radius: 25px; background: #7d5140; color: #fff; font: 700 17px/1 system-ui, sans-serif; cursor: pointer; }
+    #loading button:focus-visible { outline: 3px solid #ffdc6b; outline-offset: 2px; }
+    @keyframes turn { to { transform: rotate(1turn); } }
+    @media (prefers-reduced-motion: reduce) { #loading i::before { animation-duration: 6s; } }
+  </style>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <!-- 앱이 처음 그려질 때까지 보이는 안내 -->
+  <div id="loading"><i><img src="icons/face.png" alt=""></i><span role="status">불러오는 중이에요.<br>처음에는 조금 걸려요.</span><button type="button" hidden>다시 불러오기</button></div>
+  <script>
+    {
+      const box = document.getElementById('loading'), [spinner, text, button] = box.children;
+      // 불러오지 못했거나 너무 오래 걸리면 다시 불러오기 버튼을 보여줍니다.
+      const offer = (message, stopped) => { text.innerHTML = message; spinner.hidden = stopped; button.hidden = false; };
+      const fail = () => offer('앱을 불러오지 못했어요.<br>인터넷 연결을 확인하고 다시 불러와 주세요.', true);
+      const onError = (e) => { if (e.target instanceof HTMLScriptElement) fail(); };
+      const slow = setTimeout(() => { if (button.hidden) offer('오래 걸리고 있어요.<br>조금 더 기다리거나 다시 불러와 주세요.', false); }, 20000);
+      button.onclick = () => location.reload();
+      addEventListener('error', onError, true);
+      addEventListener('unhandledrejection', fail);
+      addEventListener('flutter-first-frame', () => {
+        clearTimeout(slow);
+        removeEventListener('error', onError, true);
+        removeEventListener('unhandledrejection', fail);
+        box.remove();
+      });
+    }
+  </script>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

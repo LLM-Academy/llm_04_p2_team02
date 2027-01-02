@@ -1,0 +1,1768 @@
+[
+ {
+  "id": 111,
+  "group": "startup",
+  "name": "모두의 창업",
+  "short": "모두의 창업",
+  "icon": "rocket",
+  "by": "정부",
+  "ask": [
+   "대상: 예비창업자 등"
+  ],
+  "get": "활동자금 500만 원, 사업화 자금 3,000만 원. 2만 명, 연 2회",
+  "when": "2027년 2~3월 공고 예정",
+  "state": "soon",
+  "on": "2026-12-29",
+  "url": "https://modoo.business/round3"
+ },
+ {
+  "id": 112,
+  "group": "startup",
+  "name": "청년창업사관학교",
+  "short": "청년창업사관학교",
+  "icon": "rocket",
+  "by": "정부",
+  "max": 39,
+  "ask": [
+   "대상: 창업 3년 이내",
+   "조건: 자부담 30% 이상"
+  ],
+  "get": "평균 0.7억 원, 최대 1억 원(2026년 기준)",
+  "when": "2027년 3월 공고 예정",
+  "state": "soon",
+  "level": "안내 글",
+  "on": "2026-12-29",
+  "url": "https://brionpartners.co.kr/youth-startup-academy/"
+ },
+ {
+  "id": 113,
+  "group": "startup",
+  "name": "초기창업패키지",
+  "short": "초기창업패키지",
+  "icon": "rocket",
+  "by": "정부",
+  "ask": [
+   "대상: 업력 3년 이내"
+  ],
+  "get": "사업화 자금(금액 미확인)",
+  "when": "2027년 1월 공고 예정",
+  "state": "soon",
+  "level": "안내 글",
+  "on": "2026-12-29",
+  "url": "https://amydesign.tistory.com/14"
+ },
+ {
+  "id": 114,
+  "group": "startup",
+  "name": "창업도시 조성 프로젝트",
+  "short": "창업도시 조성 프로젝트",
+  "icon": "rocket",
+  "by": "정부",
+  "ask": [
+   "대상: 업력 7년 이내(신산업 10년)"
+  ],
+  "get": "광주 소재 기업 최대 3.5억 원, 옮겨 오는 기업 최대 5억 원",
+  "when": "2027년 2월 공고 예정",
+  "state": "soon",
+  "level": "기사",
+  "on": "2026-12-29",
+  "url": "https://newsgj.kr/View.aspx?No=4375174"
+ },
+ {
+  "id": 115,
+  "group": "startup",
+  "name": "청년전용창업자금",
+  "short": "청년전용창업자금",
+  "icon": "rocket",
+  "by": "정부",
+  "max": 39,
+  "ask": [
+   "대상: 업력 7년 미만 또는 창업 예정자"
+  ],
+  "get": "연 2.5% 고정, 운전자금 2억 원(제조·중점 분야 3억 원), 시설자금 10억 원",
+  "when": "2027-01-04부터. 지방 기업은 1/4~5, 이후 매월 초",
+  "state": "open",
+  "windows": [
+   [
+    "2027-01-04",
+    null
+   ]
+  ],
+  "loan": 1,
+  "read": "part",
+  "on": "2026-12-30",
+  "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1073529&cbIdx=86"
+ },
+ {
+  "id": 116,
+  "group": "startup",
+  "name": "광주청년창업지원센터 입주 21기",
+  "short": "광주청년창업지원센터 입주 21기",
+  "icon": "rocket",
+  "by": "시",
+  "ask": [
+   "나이: 20기 기준 대표 15~39세",
+   "대상: 20기 기준 예비창업자 또는 창업 3년 이내",
+   "조건: 21기 조건은 첨부 공고문을 열지 못해 미확인"
+  ],
+  "get": "입주 공간. 20기 기준 보증금·임대료 무료(수도광열비는 본인 부담), 6개월 단위 최대 2년",
+  "when": "2026-12-24~2027-01-13",
+  "state": "open",
+  "windows": [
+   [
+    "2026-12-24",
+    "2027-01-13"
+   ]
+  ],
+  "read": "all",
+  "on": "2026-12-30",
+  "url": "https://www.gjtp.or.kr/home/business.cs?act=view&bsnssId=2281"
+ },
+ {
+  "id": 117,
+  "group": "startup",
+  "name": "청년창업특례보증",
+  "short": "청년창업특례보증",
+  "icon": "rocket",
+  "by": "시",
+  "max": 39,
+  "ask": [
+   "대상: 업력 7년 이내 소기업·소상공인",
+   "사는 곳: 광주에 사업장",
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "업체당 5,000만 원 보증, 1년간 이자 3%p 지원, 보증료 연 0.5%",
+  "when": "2026년 공고 조건. 2027년 공고 미확인",
+  "state": "open",
+  "loan": 1,
+  "read": "all",
+  "on": "2026-12-29",
+  "url": "https://www.bizinfo.go.kr/cmm/fms/getImageFile.do?atchFileId=FILE_000000000749412&fileSn=1",
+  "unsureFrom": "2027-01-01"
+ },
+ {
+  "id": 118,
+  "group": "startup",
+  "name": "기술기반 예비창업가 사업화자금",
+  "short": "기술기반 예비창업가 사업화자금",
+  "icon": "rocket",
+  "by": "시",
+  "ask": [
+   "대상: 예비창업자",
+   "조건: 사전교육 필수",
+   "사는 곳: 광주 거주"
+  ],
+  "get": "최대 2,000만 원, 10팀 안팎",
+  "when": "2026년 4/3~4/24",
+  "state": "closed",
+  "opens": [
+   "2026-04-03"
+  ],
+  "read": "all",
+  "on": "2026-12-31",
+  "url": "https://www.gjtp.or.kr/home/business.cs?act=view&bsnssId=2116"
+ },
+ {
+  "id": 119,
+  "group": "startup",
+  "name": "청년창업기업 기술고도 사업화자금",
+  "short": "청년창업기업 기술고도 사업화자금",
+  "icon": "rocket",
+  "by": "시",
+  "max": 39,
+  "ask": [
+   "대상: 창업 3년 이내"
+  ],
+  "get": "1,000만~2,000만 원, 6개사",
+  "when": "2026년 5/26~6/8",
+  "state": "closed",
+  "opens": [
+   "2026-05-26"
+  ],
+  "read": "all",
+  "on": "2026-12-31",
+  "url": "https://www.gjtp.or.kr/home/business.cs?act=view&bsnssId=2183"
+ },
+ {
+  "id": 120,
+  "group": "startup",
+  "name": "창업재도전지원사업",
+  "short": "창업재도전지원사업",
+  "icon": "rocket",
+  "by": "시",
+  "ask": [
+   "대상: 재창업자(세부 조건 미확인)"
+  ],
+  "get": "금액 미확인",
+  "when": "2026년 3/20~4/17",
+  "state": "closed",
+  "opens": [
+   "2026-03-20"
+  ],
+  "on": "2026-12-29",
+  "url": "https://www.gjtp.or.kr/home/business.cs?act=view&bsnssId=2096"
+ },
+ {
+  "id": 121,
+  "group": "startup",
+  "name": "동구 빈 점포 청년창업 채움 프로젝트",
+  "short": "동구 빈 점포 청년창업 채움 프로젝트",
+  "icon": "rocket",
+  "by": "구",
+  "gu": "동구",
+  "min": 19,
+  "max": 39,
+  "ask": [
+   "대상: 예비창업자 또는 창업 7년 이내",
+   "조건: 충장로 4·5가"
+  ],
+  "get": "1년차 2,000만 원 + 2년차 1,500만 원, 10팀",
+  "when": "2026년 3/30~4/16",
+  "state": "closed",
+  "opens": [
+   "2026-03-30"
+  ],
+  "level": "기사",
+  "on": "2026-12-29",
+  "url": "https://www.pressian.com/pages/articles/2026031810201853765"
+ },
+ {
+  "id": 122,
+  "group": "startup",
+  "name": "서구 스타트업센터 6기",
+  "short": "서구 스타트업센터 6기",
+  "icon": "rocket",
+  "by": "구",
+  "gu": "서구",
+  "ask": [
+   "나이: 청년 우대",
+   "대상: 서구에 사업자등록을 할 수 있는 (예비)창업자"
+  ],
+  "get": "사무실 무상(독립 5실, 공유 6석), 6개월~최대 2년",
+  "when": "2026년 11/23~11/30",
+  "state": "closed",
+  "opens": [
+   "2026-11-23"
+  ],
+  "level": "안내 글",
+  "read": "part",
+  "on": "2026-12-29",
+  "url": "https://gwangjuzine.com/6001"
+ },
+ {
+  "id": 123,
+  "group": "startup",
+  "name": "남구 창업 아이디어 공모",
+  "short": "남구 창업 아이디어 공모",
+  "icon": "rocket",
+  "by": "구",
+  "gu": "남구",
+  "ask": [
+   "대상: 남구 예비창업자 또는 3년 이내 창업자"
+  ],
+  "get": "사업화 자금 1,000만 원",
+  "when": "2026년 5/26~6/12",
+  "state": "closed",
+  "opens": [
+   "2026-05-26"
+  ],
+  "read": "all",
+  "on": "2026-12-29",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?cat=&condition=&condition1=&cpage=&hashCode=&keyword=&orderGb=&pblancId=PBLN_000000000122451&preKeywords=&rows=15"
+ },
+ {
+  "id": 124,
+  "group": "startup",
+  "name": "남구 백운광장 스트리트 푸드존",
+  "short": "남구 백운광장 스트리트 푸드존",
+  "icon": "rocket",
+  "by": "구",
+  "gu": "남구",
+  "ask": [
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "점포 운영. 월 부담금 12만 5천 원, 보증금 50만 원",
+  "when": "2026년 2/2~12/31",
+  "state": "open",
+  "level": "안내 글",
+  "on": "2026-12-29",
+  "url": "https://chchclub.com/policy/20260407005400212573",
+  "unsureFrom": "2027-01-01"
+ },
+ {
+  "id": 125,
+  "group": "startup",
+  "name": "북구 청년창업공간(각화 등)",
+  "short": "북구 청년창업공간",
+  "icon": "rocket",
+  "by": "구",
+  "gu": "북구",
+  "min": 19,
+  "max": 35,
+  "ask": [
+   "대상: 예비창업자 또는 3년 이내 창업자"
+  ],
+  "get": "상가 무상 임대 2년, 2년 연장 가능",
+  "when": "각화 2026년 11/16~12/4",
+  "state": "closed",
+  "opens": [
+   "2026-11-16"
+  ],
+  "read": "all",
+  "on": "2026-12-31",
+  "url": "https://eminwon.bukgu.gwangju.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=58598&not_ancmt_se_code=01%2C03%2C04&subCheck=Y"
+ },
+ {
+  "id": 126,
+  "group": "startup",
+  "name": "광산구 청년창업자 월 임대료",
+  "short": "광산구 청년창업자 월 임대료",
+  "icon": "rocket",
+  "by": "구",
+  "gu": "광산구",
+  "min": 19,
+  "max": 39,
+  "ask": [
+   "대상: 2023-01-01 이후 등록한 개인사업자, 월세 200만 원 이하",
+   "사는 곳: 광산구 거주"
+  ],
+  "get": "월세의 70%, 월 20만 원 한도, 3개월(최대 60만 원)",
+  "when": "2026년 마감",
+  "state": "closed",
+  "read": "all",
+  "on": "2026-12-29",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?cat=&condition=&condition1=&cpage=&hashCode=&keyword=&orderGb=&pblancId=PBLN_000000000121452&preKeywords=&rows=15"
+ },
+ {
+  "id": 163,
+  "group": "marry",
+  "name": "혼인지원금(2027년 신설)",
+  "short": "혼인지원금",
+  "icon": "ring",
+  "by": "정부",
+  "ask": [
+   "대상: 2027-01-01 이후 혼인신고한 시민. 소득, 이전 혼인 이력 상관없음",
+   "조건: 한 사람당 평생 1회, 각자 본인 계좌로 받음"
+  ],
+  "get": "1인 50만 원(부부 최대 100만 원)",
+  "when": "혼인신고일부터 1년 이내. 2027년 7월부터 시행. 혼인신고 때 구청·동 행정복지센터나 정부24에서 신청",
+  "state": "soon",
+  "read": "all",
+  "on": "2026-12-30",
+  "url": "https://www.yna.co.kr/view/RPR20261216001400353"
+ },
+ {
+  "id": 164,
+  "group": "marry",
+  "name": "혼인 세액공제",
+  "short": "혼인 세액공제",
+  "icon": "ring",
+  "by": "정부",
+  "ask": [
+   "대상: 2024~2026년에 혼인신고한 사람",
+   "조건: 평생 1회. 2026년 신고분이 마지막(2027년부터는 혼인지원금으로 바뀜)"
+  ],
+  "get": "1인 50만 원 세금 공제",
+  "when": "2026년 신고분은 2027년 1월 연말정산",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239096"
+ },
+ {
+  "id": 165,
+  "group": "marry",
+  "name": "신혼부부전용 전세자금 대출",
+  "short": "신혼부부전용 전세자금 대출",
+  "icon": "ring",
+  "by": "정부",
+  "ask": [
+   "나이: 성년 세대주",
+   "대상: 무주택, 혼인 7년 이내 또는 3개월 안에 결혼 예정. 부부합산 소득 7,500만 원 이하(넘더라도 대출 신청인 소득이 5,000만 원 이하이면 포함). 순자산 3.45억 원 이하",
+   "조건: 보증금 3억 원 이하(수도권 밖), 85㎡ 이하"
+  ],
+  "get": "최대 1.6억 원(보증금의 80%), 연 1.9~3.3%",
+  "when": "잔금일과 전입일 중 빠른 날부터 3개월 이내",
+  "state": "open",
+  "loan": 1,
+  "read": "all",
+  "on": "2026-12-31",
+  "url": "http://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020401.jsp"
+ },
+ {
+  "id": 166,
+  "group": "marry",
+  "name": "신혼부부전용 구입자금 대출",
+  "short": "신혼부부전용 구입자금 대출",
+  "icon": "ring",
+  "by": "정부",
+  "ask": [
+   "나이: 성년 세대주",
+   "대상: 생애 처음 집을 사는 사람, 혼인 7년 이내(예정 포함). 부부합산 소득 8,500만 원 이하(넘더라도 대출 신청인 소득이 6,000만 원 이하이면 포함). 순자산 5.11억 원 이하",
+   "조건: 집값 6억 원 이하, 85㎡ 이하"
+  ],
+  "get": "최대 3.2억 원, 연 2.55~3.85%",
+  "when": "소유권이전등기 전(등기 뒤 3개월 이내도 가능)",
+  "state": "open",
+  "loan": 1,
+  "read": "all",
+  "on": "2026-12-31",
+  "url": "http://nhuf.molit.go.kr/FP/FP05/FP0503/FP05030601.jsp"
+ },
+ {
+  "id": 167,
+  "group": "marry",
+  "name": "신혼부부 전세자금 대출이자 지원",
+  "short": "신혼부부 전세자금 대출이자 지원",
+  "icon": "ring",
+  "by": "시",
+  "ask": [
+   "대상: 무주택, 혼인신고 7년차 이내 또는 3개월 안에 혼인 예정",
+   "조건: 주택도시기금 신혼부부 전용 전세자금을 2021-01-01 이후 새로 받았거나 연장한 사람만",
+   "사는 곳: 주민등록과 전셋집이 모두 옛 광주 지역"
+  ],
+  "get": "낸 대출이자 일부 지원(자녀 없음 0.5%, 1명 0.7%, 2명 이상 1.0%). 6년(2명 이상 최대 8년)",
+  "when": "2027-01-04~04-30, 07-01~10-30. 광주아이키움에서 신청",
+  "state": "open",
+  "windows": [
+   [
+    "2027-01-04",
+    "2027-04-30"
+   ],
+   [
+    "2027-07-01",
+    "2027-10-30"
+   ]
+  ],
+  "read": "all",
+  "on": "2026-12-30",
+  "url": "https://www.xn--hc0by27bu6atul3dc6t.kr/dolbom/rentSubsidy"
+ },
+ {
+  "id": 168,
+  "group": "marry",
+  "name": "주거취약계층 중개보수 지원",
+  "short": "주거취약계층 중개보수 지원",
+  "icon": "ring",
+  "by": "시",
+  "ask": [
+   "대상: 신혼부부는 중위소득 100% 이하",
+   "조건: 2022-01-01 이후 3억 원 이하 매매·임대차 계약",
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "30만 원 이내",
+  "when": "2026년 사업. 2027년에 대상을 넓힌다는 보도가 있으나 조건 미확인",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://welfare.jeonnam-gwangju.go.kr/main/board/1/read/12816",
+  "unsureFrom": "2027-01-01"
+ },
+ {
+  "id": 169,
+  "group": "marry",
+  "name": "공공예식장(빛의 정원, 광주인재교육원)",
+  "short": "공공예식장",
+  "icon": "ring",
+  "by": "시",
+  "ask": [
+   "대상: 통합특별시 시민",
+   "조건: 빛의 정원은 주말·공휴일 하루 1팀"
+  ],
+  "get": "장소 사용료 빛의 정원 1만 원, 인재교육원 3만 원(냉난방비는 따로)",
+  "when": "예식일 6개월 전부터 예약",
+  "state": "open",
+  "level": "기사",
+  "on": "2026-12-30",
+  "url": "https://www.jnilbo.com/news/articleView.html?idxno=90000088617"
+ },
+ {
+  "id": 170,
+  "group": "marry",
+  "name": "북구 우리두리 작은 결혼식",
+  "short": "북구 우리두리 작은 결혼식",
+  "icon": "ring",
+  "by": "구",
+  "gu": "북구",
+  "min": 19,
+  "max": 39,
+  "ask": [
+   "대상: 본인 또는 배우자가 북구 주소, 중위소득 130% 이하",
+   "조건: 3쌍 선정",
+   "사는 곳: 북구 주소"
+  ],
+  "get": "예식장·예복·화장·촬영·앨범 무료(추가 선택은 본인 부담)",
+  "when": "2026년은 4/30 마감, 9~11월 예식. 2027년 미확인",
+  "state": "closed",
+  "level": "기사",
+  "on": "2026-12-30",
+  "url": "https://www.newsro.kr/articles/1649509"
+ },
+ {
+  "id": 171,
+  "group": "marry",
+  "name": "예비부부 무료 건강검진",
+  "short": "예비부부 무료 건강검진",
+  "icon": "ring",
+  "by": "구",
+  "ask": [
+   "대상: 동구 혼인 2년 이내 예비 엄마, 서구·북구 첫째 출산 전 예비 부모, 남구 결혼 전 또는 혼인 1년 이내, 광산구 혼인 2년 이내",
+   "조건: 선착순(남구 150명, 광산구 200명)",
+   "사는 곳: 사는 구 보건소",
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "풍진·결핵 등 검진 무료",
+  "when": "2026년 사업. 2027년 미확인",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://xn--hc0by27bu6atul3dc6t.kr/main/contents/prgncyInftiy11",
+  "unsureFrom": "2027-01-01"
+ },
+ {
+  "id": 172,
+  "group": "marry",
+  "name": "임신 사전건강관리(가임력 검사비)",
+  "short": "임신 사전건강관리",
+  "icon": "ring",
+  "by": "정부",
+  "min": 20,
+  "max": 49,
+  "ask": [
+   "대상: 결혼, 자녀 여부 상관없음",
+   "조건: 검사 전에 신청, 주기별 1회(최대 3회). 15~19세는 부부(예비부부, 사실혼 포함)만 해당"
+  ],
+  "get": "여성 최대 13만 원, 남성 최대 5만 원",
+  "when": "연중(예산에 따라 일찍 마감될 수 있음)",
+  "state": "open",
+  "read": "all",
+  "on": "2026-12-31",
+  "url": "https://www.e-health.go.kr/gh/caSrvcGud/selectMdclSupGudInfo.do?heBiz=PG00003&menuId=200097&tp_seq=01"
+ },
+ {
+  "id": 173,
+  "group": "army",
+  "name": "군복무 청년 상해보험",
+  "short": "군복무 청년 상해보험",
+  "icon": "flag",
+  "by": "시",
+  "ask": [
+   "대상: 광주에 주소가 있는 현역병·상근예비역 등",
+   "조건: 신청 없이 자동 가입. 직업군인·사회복무요원 제외",
+   "사는 곳: 광주에 주소"
+  ],
+  "get": "사망·후유장해 3,000만 원, 입원 하루 3만 원, 골절·화상 30만 원, 수술 20만 원 등",
+  "when": "보장 기간 2026-01-20~2027-01-19. 그 뒤 계약은 미확인. 청구는 사고일부터 3년",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://welfare.jeonnam-gwangju.go.kr/main/board/1/read/12817"
+ },
+ {
+  "id": 174,
+  "group": "army",
+  "name": "병사 단체 상해보험(2027년 신설)",
+  "short": "병사 단체 상해보험",
+  "icon": "flag",
+  "by": "정부",
+  "ask": [
+   "대상: 현역병·상근예비역",
+   "조건: 자동 가입, 보험료는 나라가 냄"
+  ],
+  "get": "골절·뇌출혈 등 진단금, 입원비, 수술비(금액은 설계안 요약만 확인)",
+  "when": "2027년 7월부터",
+  "state": "soon",
+  "read": "all",
+  "on": "2026-12-30",
+  "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156780116"
+ },
+ {
+  "id": 175,
+  "group": "army",
+  "name": "청년 제대군인 공공 실손보험(2027년 신설)",
+  "short": "청년 제대군인 공공 실손보험",
+  "icon": "flag",
+  "by": "정부",
+  "ask": [
+   "대상: 의무복무를 마친 사람",
+   "조건: 전역 뒤 1년 6개월(조사 도우미 확인)"
+  ],
+  "get": "의료비 보장, 보험료는 나라가 냄",
+  "when": "2027년 7월부터",
+  "state": "soon",
+  "read": "part",
+  "on": "2026-12-30",
+  "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148977283"
+ },
+ {
+  "id": 176,
+  "group": "army",
+  "name": "국민연금 군복무 크레딧 확대",
+  "short": "국민연금 군복무 크레딧 확대",
+  "icon": "flag",
+  "by": "정부",
+  "ask": [
+   "대상: 2027-01-01 이후 복무를 마친 사람",
+   "조건: 현금이 아니라 연금 가입기간을 더해 줌"
+  ],
+  "get": "복무 기간 전체를 연금 가입기간으로 인정(전에는 최대 12개월)",
+  "when": "2027-01-01 시행. 따로 신청 없음(민간 설명)",
+  "state": "soon",
+  "on": "2026-12-30",
+  "url": "https://www.nps.or.kr/pnsinfo/databbs/getOHAF0275M1Detail.do?menuId=24001492&pstId=ZZ202600000000001139"
+ },
+ {
+  "id": 177,
+  "group": "army",
+  "name": "장병내일준비적금",
+  "short": "장병내일준비적금",
+  "icon": "flag",
+  "by": "정부",
+  "ask": [
+   "대상: 현역·상근예비역·사회복무요원·대체복무요원",
+   "조건: 만기에 해지해야 지원금을 받음"
+  ],
+  "get": "월 최대 55만 원 납입, 원금만큼 나라가 더해 줌(100% 매칭)",
+  "when": "복무 중(남은 기간 1개월 이상)",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://mnd.go.kr/mnd/288/subview.do"
+ },
+ {
+  "id": 178,
+  "group": "army",
+  "name": "예비군 훈련보상비 인상",
+  "short": "예비군 훈련보상비 인상",
+  "icon": "flag",
+  "by": "정부",
+  "ask": [
+   "대상: 훈련에 참가한 예비군"
+  ],
+  "get": "동원Ⅰ형 9.5만 → 13만 원, 동원Ⅱ형 5만 → 7만 원",
+  "when": "2027년 훈련",
+  "state": "soon",
+  "on": "2026-12-30",
+  "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977934&pkgId=49500845"
+ },
+ {
+  "id": 179,
+  "group": "army",
+  "name": "병역 이행 청년 지원 나이 연장",
+  "short": "병역 이행 청년 지원 나이 연장",
+  "icon": "flag",
+  "by": "정부",
+  "ask": [
+   "나이: 사업마다 다름",
+   "대상: 병역을 마친 사람",
+   "조건: 34개 사업부터 적용. 사업마다 시작 시기가 다름",
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "돈이 아니라, 청년 지원을 신청할 수 있는 나이를 복무 기간만큼 늘려 줌",
+  "when": "사업별 지침을 고친 뒤 적용",
+  "state": "open",
+  "read": "all",
+  "on": "2026-12-30",
+  "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156780116"
+ },
+ {
+  "id": 180,
+  "group": "caring",
+  "name": "가족돌봄청년 자기돌봄비(광주청년미래센터)",
+  "short": "가족돌봄청년 자기돌봄비",
+  "icon": "care",
+  "by": "정부",
+  "min": 13,
+  "max": 34,
+  "ask": [
+   "대상: 아픈 가족을 돌보는 청년. 자기돌봄비는 중위소득 100% 이하",
+   "조건: 상담과 사례관리는 소득 상관없음. 고립·은둔 청년 상담도 함"
+  ],
+  "get": "연 200만 원, 상담·사례관리",
+  "when": "상시(마감일 없음은 민간 해설 기준)",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://gwangju.pass.or.kr/notice-material/file_down/id/13703"
+ },
+ {
+  "id": 181,
+  "group": "caring",
+  "name": "일상돌봄 서비스",
+  "short": "일상돌봄 서비스",
+  "icon": "care",
+  "by": "정부",
+  "ask": [
+   "나이: 가족돌봄청년은 39세 이하",
+   "대상: 아픈 가족을 돌보거나, 가족 병원비·생활비를 벌려고 일하는 청년. 소득 기준 없음(본인부담만 다름)",
+   "조건: 돌봄받는 가족의 진단서 등 필요",
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "집안일·돌봄, 병원 동행, 식사, 심리지원 서비스(현금 아님)",
+  "when": "동 행정복지센터에서 신청. 2027년 모집 일정 미확인",
+  "state": "open",
+  "read": "all",
+  "on": "2026-12-30",
+  "url": "https://www.gssc.or.kr/sub.cs?m=116",
+  "unsureFrom": "2027-01-01"
+ },
+ {
+  "id": 182,
+  "group": "caring",
+  "name": "서구 가족돌봄청(소)년 수당",
+  "short": "서구 가족돌봄청년 수당",
+  "icon": "care",
+  "by": "구",
+  "gu": "서구",
+  "min": 9,
+  "max": 39,
+  "ask": [
+   "대상: 함께 사는 가족을 돌봄. 중위소득 100% 이하는 2024년 보도 기준",
+   "조건: 지급 기간 1년(2024년 보도)",
+   "사는 곳: 서구에 1년 이상 거주",
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "월 25만 원(연 최대 300만 원)",
+  "when": "서구 동 행정복지센터. 2027년 미확인",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://gjsc.or.kr/record/recordView.do?key=1b22a27063b67c5fd999fee1585020c679f353f4afa113d2cf280f3bca9820e1aac500507f770d16",
+  "unsureFrom": "2027-01-01"
+ },
+ {
+  "id": 183,
+  "group": "disability",
+  "name": "장애인연금",
+  "short": "장애인연금",
+  "icon": "wheel",
+  "by": "정부",
+  "min": 18,
+  "ask": [
+   "대상: 중증장애인. 소득인정액이 2026년 기준 혼자 140만 원, 부부 224만 원 이하",
+   "조건: 2027년 7월부터 대상이 넓어짐(요약만 확인)"
+  ],
+  "get": "2026년 기초급여 최대 월 349,700원 + 부가급여",
+  "when": "연중",
+  "state": "open",
+  "read": "all",
+  "on": "2026-12-30",
+  "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100"
+ },
+ {
+  "id": 184,
+  "group": "disability",
+  "name": "장애수당",
+  "short": "장애수당",
+  "icon": "wheel",
+  "by": "정부",
+  "min": 18,
+  "ask": [
+   "대상: 중증이 아닌 등록장애인 중 기초수급자·차상위",
+   "조건: 18~20세 재학생 제외"
+  ],
+  "get": "월 6만 원",
+  "when": "연중",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://mohw.go.kr/menu.es?mid=a10710030200"
+ },
+ {
+  "id": 185,
+  "group": "disability",
+  "name": "장애인 활동지원",
+  "short": "장애인 활동지원",
+  "icon": "wheel",
+  "by": "정부",
+  "min": 6,
+  "max": 64,
+  "ask": [
+   "대상: 종합조사 42점 이상, 소득 상관없음",
+   "조건: 본인부담금 있음(수급자는 면제)"
+  ],
+  "get": "월 60~480시간 활동지원사가 도와줌(현금 아님)",
+  "when": "연중",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977980&pkgId=49500845"
+ },
+ {
+  "id": 186,
+  "group": "disability",
+  "name": "활동지원 시 추가지원",
+  "short": "활동지원 시 추가지원",
+  "icon": "wheel",
+  "by": "시",
+  "min": 6,
+  "max": 64,
+  "ask": [
+   "대상: 나라 활동지원을 받는 심한 장애인",
+   "조건: 새로 받는 사람은 구별 예산에 따라 선정",
+   "사는 곳: 옛 광주 지역 주소"
+  ],
+  "get": "월 20~90시간 추가, 본인부담 없음",
+  "when": "상시",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/629000000190"
+ },
+ {
+  "id": 187,
+  "group": "disability",
+  "name": "장애인생활지원금",
+  "short": "장애인생활지원금",
+  "icon": "wheel",
+  "by": "시",
+  "ask": [
+   "대상: 중증장애인 중 기초수급자·차상위",
+   "사는 곳: 옛 광주 지역 거주",
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "월 2만 원",
+  "when": "상시",
+  "state": "open",
+  "level": "안내 글",
+  "on": "2026-12-30",
+  "url": "https://welfare.gonow.kr/services/WLF00001521"
+ },
+ {
+  "id": 188,
+  "group": "disability",
+  "name": "탈시설 장애인 자립정착금",
+  "short": "탈시설 장애인 자립정착금",
+  "icon": "wheel",
+  "by": "시",
+  "min": 18,
+  "ask": [
+   "대상: 거주시설에서 1년 이상 살다가 나오는 중증장애인",
+   "조건: 나온 뒤 6개월 이내",
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "1,200만 원(1회)",
+  "when": "상시(예산 범위)",
+  "state": "open",
+  "level": "안내 글",
+  "on": "2026-12-30",
+  "url": "https://modubokji.com/welfare/%ED%83%88%EC%8B%9C%EC%84%A4%EC%9E%A5%EC%95%A0%EC%9D%B8%EC%9E%90%EB%A6%BD%EC%A7%80%EC%9B%90%EA%B8%88-%EC%A7%80%EC%9B%90-019ada2b"
+ },
+ {
+  "id": 189,
+  "group": "disability",
+  "name": "장애인일자리(일반형·복지형)",
+  "short": "장애인일자리",
+  "icon": "wheel",
+  "by": "정부",
+  "min": 18,
+  "ask": [
+   "대상: 그 구에 주소가 있는 미취업 등록장애인",
+   "조건: 직장가입자·사업자등록자 등 제외",
+   "사는 곳: 그 구에 주소"
+  ],
+  "get": "월 전일제 2,236,300원, 시간제 1,123,500원, 복지형 599,200원",
+  "when": "2027년분 정기모집은 2026년 11~12월에 끝남. 추가모집은 구에 확인",
+  "state": "closed",
+  "on": "2026-12-30",
+  "url": "https://eminwon.bukgu.gwangju.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=58825&not_ancmt_se_code=01%2C03%2C04&subCheck=Y"
+ },
+ {
+  "id": 190,
+  "group": "disability",
+  "name": "장애인 취업성공패키지",
+  "short": "장애인 취업성공패키지",
+  "icon": "wheel",
+  "by": "정부",
+  "min": 18,
+  "max": 69,
+  "ask": [
+   "대상: 취업을 원하는 장애인",
+   "조건: 재학생, 주 30시간 이상 근로자 등 제외"
+  ],
+  "get": "참여수당 15만 원, 훈련수당, 저소득층 구직촉진수당 월 60만 원, 취업성공수당 최대 150만 원",
+  "when": "연중",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://www.kead.or.kr/emplyscspc/cntntsPage.do?menuId=MENU0176"
+ },
+ {
+  "id": 191,
+  "group": "disability",
+  "name": "근로지원인",
+  "short": "근로지원인",
+  "icon": "wheel",
+  "by": "정부",
+  "ask": [
+   "대상: 일하는 중증장애인, 월 60시간 이상 근로",
+   "조건: 사업주 동의"
+  ],
+  "get": "하루 8시간까지 일을 도와주는 사람 지원, 본인부담 시간당 300원",
+  "when": "수시 모집 2027-01-01부터",
+  "state": "open",
+  "windows": [
+   [
+    "2027-01-01",
+    null
+   ]
+  ],
+  "on": "2026-12-30",
+  "url": "https://www.kead.or.kr/sprlbsprt/cntntsPage.do?menuId=MENU0632"
+ },
+ {
+  "id": 192,
+  "group": "disability",
+  "name": "중증장애인 출퇴근비용",
+  "short": "중증장애인 출퇴근비용",
+  "icon": "wheel",
+  "by": "정부",
+  "ask": [
+   "대상: 고용보험에 가입한 중증장애인 중 최저임금 적용제외자 또는 기초수급자·차상위",
+   "조건: 지정 카드 사용"
+  ],
+  "get": "월 7만 원 한도 실비",
+  "when": "새로 신청은 2027-01-06부터. 이미 받는 사람은 2026-12-31까지 연장 신청",
+  "state": "open",
+  "windows": [
+   [
+    "2027-01-06",
+    null
+   ]
+  ],
+  "on": "2026-12-30",
+  "url": "https://www.kead.or.kr/sprcmtsvdsblt/cntntsPage.do?menuId=MENU0643"
+ },
+ {
+  "id": 193,
+  "group": "disability",
+  "name": "새빛콜(교통약자 콜택시)",
+  "short": "새빛콜",
+  "icon": "wheel",
+  "by": "시",
+  "ask": [
+   "대상: 걷기 어려운 심한 장애인",
+   "조건: 미리 등록"
+  ],
+  "get": "기본 2km 660원(일반 택시의 약 20%)",
+  "when": "상시",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://www.gjtsc.com/use.php"
+ },
+ {
+  "id": 194,
+  "group": "disability",
+  "name": "도시철도 무임",
+  "short": "도시철도 무임",
+  "icon": "wheel",
+  "by": "시",
+  "ask": [
+   "대상: 등록장애인(중증은 보호자 1명 포함)",
+   "조건: 장애인복지카드"
+  ],
+  "get": "도시철도 요금 면제",
+  "when": "상시",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/O00018700001"
+ },
+ {
+  "id": 195,
+  "group": "disability",
+  "name": "장애인 지역사회 자립지원(2027년 본사업)",
+  "short": "장애인 지역사회 자립지원",
+  "icon": "wheel",
+  "by": "정부",
+  "ask": [
+   "대상: 지역사회에서 자립해 살고 싶은 장애인"
+  ],
+  "get": "주거와 서비스 연결",
+  "when": "2027년 3월 본사업",
+  "state": "soon",
+  "on": "2026-12-30",
+  "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977980&pkgId=49500845"
+ },
+ {
+  "id": 196,
+  "group": "school",
+  "name": "국가장학금(2027년 1학기)",
+  "short": "국가장학금",
+  "icon": "cap",
+  "by": "정부",
+  "ask": [
+   "나이: 대학생",
+   "대상: 학자금 지원구간 라 구간 이하",
+   "조건: 성적 기준 있음"
+  ],
+  "get": "기초·차상위 등록금 전액. Ⅰ유형 연 가 600만, 나 440만, 다 360만, 라 100만 원(예정)",
+  "when": "1차 2026-11-24~2027-01-07 18시. 2차 2027-02-02~03-16(요약만 확인)",
+  "state": "open",
+  "windows": [
+   [
+    "2026-11-24",
+    "2027-01-07"
+   ],
+   [
+    "2027-02-02",
+    "2027-03-16"
+   ]
+  ],
+  "read": "all",
+  "on": "2026-12-30",
+  "url": "https://www.kosaf.go.kr/ko/info.do?mode=view&pg=press01_02&seqNo=21553"
+ },
+ {
+  "id": 197,
+  "group": "school",
+  "name": "지방 국립대 전액장학금(2027년 신설)",
+  "short": "지방 국립대 전액장학금",
+  "icon": "cap",
+  "by": "정부",
+  "ask": [
+   "나이: 2027년 신입생",
+   "대상: 학자금 지원구간 상관없음",
+   "조건: 국가장학금 신청과 약정 동의 필요. 의약학 계열 제외"
+  ],
+  "get": "등록금 전액",
+  "when": "국가장학금과 같음(1차 2027-01-07 18시까지)",
+  "state": "open",
+  "windows": [
+   [
+    null,
+    "2027-01-07"
+   ]
+  ],
+  "read": "all",
+  "on": "2026-12-30",
+  "url": "https://www.kosaf.go.kr/ko/info.do?mode=view&pg=press01_02&seqNo=21553"
+ },
+ {
+  "id": 198,
+  "group": "school",
+  "name": "취업 후 상환 학자금대출·이자 면제",
+  "short": "취업 후 상환 학자금대출·이자 면제",
+  "icon": "cap",
+  "by": "정부",
+  "ask": [
+   "나이: 35세 이하(일부 45세)",
+   "대상: 등록금 대출은 소득 상관없음. 비수도권 대학생은 중위소득 200% 이하 이자 면제"
+  ],
+  "get": "등록금 전액 + 생활비 학기 200만 원, 금리 1.7%(요약만 확인)",
+  "when": "2027-01-05~05-19(대학 공지 기준)",
+  "state": "open",
+  "windows": [
+   [
+    "2027-01-05",
+    "2027-05-19"
+   ]
+  ],
+  "loan": 1,
+  "on": "2026-12-30",
+  "url": "https://www.kosaf.go.kr/ko/info.do?mode=view&pg=press01_02&seqNo=21504"
+ },
+ {
+  "id": 199,
+  "group": "school",
+  "name": "국가근로장학금(2027년 1학기)",
+  "short": "국가근로장학금",
+  "icon": "cap",
+  "by": "정부",
+  "ask": [
+   "나이: 대학생",
+   "대상: 학자금 지원구간 산정 필요(상한 미확인)",
+   "조건: 일한 시간만큼 받음"
+  ],
+  "get": "2026년 시급 교내 10,320원, 교외 12,790원(2027년 미확인)",
+  "when": "2026-11-24~2027-01-07",
+  "state": "open",
+  "windows": [
+   [
+    "2026-11-24",
+    "2027-01-07"
+   ]
+  ],
+  "on": "2026-12-30",
+  "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&pg=notice02_01_01_01.jsp&seqNo=21507"
+ },
+ {
+  "id": 200,
+  "group": "school",
+  "name": "고졸 후학습자 장학금(희망사다리Ⅱ)",
+  "short": "고졸 후학습자 장학금",
+  "icon": "cap",
+  "by": "정부",
+  "ask": [
+   "대상: 고등학교를 졸업하고 2년 이상 일한 사람(중소·중견기업은 1년)",
+   "조건: 성적 70점 이상"
+  ],
+  "get": "등록금 전액(대기업·비영리는 50%)",
+  "when": "1학기는 3월 중",
+  "state": "soon",
+  "on": "2026-12-30",
+  "url": "https://www.gov.kr/portal/service/serviceInfo/B55252900214"
+ },
+ {
+  "id": 201,
+  "group": "school",
+  "name": "천원의 아침밥",
+  "short": "천원의 아침밥",
+  "icon": "cap",
+  "by": "정부",
+  "ask": [
+   "나이: 대학생",
+   "대상: 소득 조건 미확인",
+   "조건: 2027년 선정 대학(전남광주 권역, 농림축산식품부 2026-12-23 발표): 광주과학기술원, 광주대, 광주여대, 국립목포대, 국립목포대 담양캠퍼스, 국립순천대, 남부대, 동신대, 송원대, 전남과학대, 전남대 광주캠퍼스, 전남대 여수캠퍼스, 전남대 화순캠퍼스, 조선대, 청암대, 초당대, 호남대",
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "아침 한 끼 1,000원",
+  "when": "학교마다 다름",
+  "state": "open",
+  "read": "part",
+  "on": "2026-12-31",
+  "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795240"
+ },
+ {
+  "id": 202,
+  "group": "school",
+  "name": "청년 평생교육이용권(2027년 신설안)",
+  "short": "청년 평생교육이용권",
+  "icon": "cap",
+  "by": "정부",
+  "min": 19,
+  "max": 34,
+  "ask": [
+   "대상: 저소득 우선, 3만 명",
+   "조건: 예산안 기준이라 바뀔 수 있음"
+  ],
+  "get": "35만 원(관계·소통 분야 강좌를 이수하면 15만 원 더)",
+  "when": "2027년 일정 미확인",
+  "state": "soon",
+  "level": "안내 글",
+  "read": "part",
+  "on": "2026-12-31",
+  "url": "https://cdn.agoneco.com/bill-documents/sha256/92/926fa983c075ec1899785b79fba4f805ff5e53cf6bc5a881a966a52d7c9884a5.pdf"
+ },
+ {
+  "id": 203,
+  "group": "school",
+  "name": "빛고을장학금",
+  "short": "빛고을장학금",
+  "icon": "cap",
+  "by": "시",
+  "ask": [
+   "나이: 대학생",
+   "대상: 광주 소재 대학, 평점 3.0",
+   "조건: 대학 추천",
+   "사는 곳: 광주에 1년 이상 주민등록"
+  ],
+  "get": "200만 원",
+  "when": "2026년 11/3~11/13. 2027년 미확인",
+  "state": "closed",
+  "opens": [
+   "2026-11-03"
+  ],
+  "read": "all",
+  "on": "2026-12-31",
+  "url": "https://www.kwu.ac.kr/mod/board/view.do?DOC_NO=179375467589822&MID=KWU_B06010401&page=1"
+ },
+ {
+  "id": 204,
+  "group": "school",
+  "name": "남도학숙(서울 기숙사)",
+  "short": "남도학숙",
+  "icon": "cap",
+  "by": "시",
+  "ask": [
+   "나이: 대학생·석사 과정",
+   "대상: 수도권 대학에 다니는 학생. 생활 정도와 성적 평가",
+   "조건: 원격대학 제외",
+   "사는 곳: 보호자 주소가 광주·전남"
+  ],
+  "get": "식사 포함 기숙사. 입사금 10만 원, 학기 64만 원(요약만 확인)",
+  "when": "2027-01-04~01-18(요약만 확인)",
+  "state": "open",
+  "windows": [
+   [
+    "2027-01-04",
+    "2027-01-18"
+   ]
+  ],
+  "on": "2026-12-30",
+  "url": "https://www.ndhs.or.kr/site/main/content/admission_regular"
+ },
+ {
+  "id": 205,
+  "group": "school",
+  "name": "광산장학회",
+  "short": "광산장학회",
+  "icon": "cap",
+  "by": "구",
+  "gu": "광산구",
+  "ask": [
+   "나이: 재학생",
+   "조건: 세부 조건은 첨부 파일(미확인)",
+   "사는 곳: 본인 또는 부모가 광산구에 1년 이상 거주"
+  ],
+  "get": "종합대 200만 원, 전문대 150만 원",
+  "when": "2026년 8/24~9/18",
+  "state": "closed",
+  "opens": [
+   "2026-08-24"
+  ],
+  "on": "2026-12-30",
+  "url": "https://www.gwangsan.go.kr/boardView.do?boardId=GW_JH&movePage=1&pageId=www521&seq=2031698"
+ },
+ {
+  "id": 206,
+  "group": "school",
+  "name": "북구장학회",
+  "short": "북구장학회",
+  "icon": "cap",
+  "by": "구",
+  "gu": "북구",
+  "ask": [
+   "나이: 재학생",
+   "대상: 성적우수는 평점 3.7, 저소득은 중위소득 65% 이하",
+   "사는 곳: 북구에 1년 이상 거주"
+  ],
+  "get": "종합대 200만 원, 전문대 150만 원",
+  "when": "2026년 10/1~10/23",
+  "state": "closed",
+  "opens": [
+   "2026-10-01"
+  ],
+  "level": "기사",
+  "on": "2026-12-30",
+  "url": "https://www.namdonews.com/news/articleView.html?idxno=925900"
+ },
+ {
+  "id": 207,
+  "group": "school",
+  "name": "남구장학회",
+  "short": "남구장학회",
+  "icon": "cap",
+  "by": "구",
+  "gu": "남구",
+  "ask": [
+   "나이: 재학생",
+   "대상: 유형별 중위소득 100~150%(민간 사이트 기준)",
+   "조건: 원격대학 제외",
+   "사는 곳: 본인 또는 보호자가 남구에 1년 이상 거주"
+  ],
+  "get": "대학생 100만 원",
+  "when": "2026년 9/14~10/2",
+  "state": "closed",
+  "opens": [
+   "2026-09-14"
+  ],
+  "level": "기사",
+  "on": "2026-12-30",
+  "url": "https://www.honammaeil.com/news/view.php?idx=859711"
+ },
+ {
+  "id": 208,
+  "group": "school",
+  "name": "서구장학재단",
+  "short": "서구장학재단",
+  "icon": "cap",
+  "by": "구",
+  "gu": "서구",
+  "ask": [
+   "나이: 재학생",
+   "대상: 유형별 성적·소득 조건",
+   "조건: 원격대학·대학원 제외",
+   "사는 곳: 서구에 1년 이상 거주"
+  ],
+  "get": "대학생 200만 원",
+  "when": "2026년 8/3~9/30",
+  "state": "closed",
+  "opens": [
+   "2026-08-03"
+  ],
+  "level": "안내 글",
+  "on": "2026-12-30",
+  "url": "https://www.welfarehello.com/policy/2026-%EC%A0%84%EB%82%A8%EA%B4%91%EC%A3%BC-%EC%84%9C%EA%B5%AC-%EC%9E%A5%ED%95%99%EC%9E%AC%EB%8B%A8-%EC%9E%A5%ED%95%99%EC%83%9D--eb73277a-525d-493e-9416-29c6e7bc7d19"
+ },
+ {
+  "id": 209,
+  "group": "school",
+  "name": "동구인재육성장학회",
+  "short": "동구인재육성장학회",
+  "icon": "cap",
+  "by": "구",
+  "gu": "동구",
+  "ask": [
+   "나이: 재학생",
+   "대상: 성적·저소득·특정 분야",
+   "사는 곳: 동구에 1년 이상 거주"
+  ],
+  "get": "1인 금액 미확인(81명, 총 1.2억 원)",
+  "when": "2026년 8/31까지",
+  "state": "closed",
+  "level": "안내 글",
+  "on": "2026-12-30",
+  "url": "https://www.factlog.kr/%eb%8f%99%ea%b5%ac%ec%9d%b8%ec%9e%ac%ec%9c%a1%ec%84%b1%ec%9e%a5%ed%95%99%ed%9a%8c-%ec%9e%a5%ed%95%99%ec%83%9d-81%eb%aa%85-%eb%aa%a8%ec%a7%9131%ec%9d%bc%ea%b9%8c%ec%a7%80-%ec%a0%91%ec%88%98/"
+ },
+ {
+  "id": 217,
+  "group": "farm",
+  "name": "남구 청년창업형 후계농(영농정착지원금)",
+  "short": "남구 청년창업형 후계농",
+  "icon": "leaf",
+  "by": "구",
+  "gu": "남구",
+  "ask": [
+   "나이: 18세 이상~39세 미만(1987~2009년생, 공고 표기)",
+   "대상: 농사를 혼자 꾸린 지 3년 이하이거나 시작할 사람",
+   "조건: 1명 모집",
+   "사는 곳: 남구에 실제 거주"
+  ],
+  "get": "월 110만 → 100만 → 90만 원, 최장 3년",
+  "when": "2026-12-28~2027-01-27 18시. 농업e지에서 신청",
+  "state": "open",
+  "windows": [
+   [
+    "2026-12-28",
+    "2027-01-27"
+   ]
+  ],
+  "on": "2026-12-30",
+  "url": "https://eminwon.namgu.gwangju.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&homepage_pbs_yn=Y&jndinm=OfrNotAncmtEJB&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=46594&subCheck=Y"
+ },
+ {
+  "id": 218,
+  "group": "farm",
+  "name": "농어민 공익수당",
+  "short": "농어민 공익수당",
+  "icon": "leaf",
+  "by": "시",
+  "ask": [
+   "나이: 18세 이상(민간 사이트 기준)",
+   "대상: 농어업을 하는 경영체 경영주",
+   "조건: 농가당 1건",
+   "사는 곳: 1년 이상 주소",
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "연 70만 원(지역화폐)",
+  "when": "2027년 접수일 미확인",
+  "state": "open",
+  "level": "기사",
+  "read": "part",
+  "on": "2026-12-30",
+  "url": "https://www.kmib.co.kr/article/20261229501308",
+  "unsureFrom": "2027-01-01"
+ },
+ {
+  "id": 219,
+  "group": "farm",
+  "name": "여성농어업인 행복바우처",
+  "short": "여성농어업인 행복바우처",
+  "icon": "leaf",
+  "by": "시",
+  "ask": [
+   "대상: 여성 농어업인(세부 조건 미확인)",
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "연 20만 원",
+  "when": "미확인",
+  "state": "open",
+  "level": "기사",
+  "on": "2026-12-30",
+  "url": "https://www.kmib.co.kr/article/20261229501308"
+ },
+ {
+  "id": 220,
+  "group": "mind",
+  "name": "정신건강 심리상담 바우처",
+  "short": "정신건강 심리상담 바우처",
+  "icon": "health",
+  "by": "정부",
+  "ask": [
+   "대상: 소득 제한 없음(본인부담만 다름)",
+   "조건: 의뢰서·소견서가 있거나, 건강검진 우울 검사 10점 이상이거나, 자립준비청년"
+  ],
+  "get": "상담 8회. 1회 7만~8만 원, 본인부담 0~50%",
+  "when": "2026년은 예산이 떨어질 때까지. 광주의 2027년 공고 미확인",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://www.mohw.go.kr/menu.es?mid=a10706040800"
+ },
+ {
+  "id": 221,
+  "group": "mind",
+  "name": "국가건강검진 정신건강검사",
+  "short": "국가건강검진 정신건강검사",
+  "icon": "health",
+  "by": "정부",
+  "ask": [
+   "나이: 우울증 검사 20~34세는 2년마다, 35~39세는 1회",
+   "대상: 일반건강검진 대상자"
+  ],
+  "get": "우울증·조기정신증 검사와 상담",
+  "when": "검진 받는 해",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://www.gwangsan.go.kr/health/contentsView.do?pageId=health67"
+ },
+ {
+  "id": 222,
+  "group": "mind",
+  "name": "HPV 백신 지원 확대(2027년)",
+  "short": "HPV 백신 지원 확대",
+  "icon": "health",
+  "by": "정부",
+  "ask": [
+   "나이: 여성 12~26세",
+   "대상: 여성은 소득 제한이 없어짐",
+   "조건: 지금은 18~26세는 저소득층 여성만"
+  ],
+  "get": "9가 백신 접종 지원",
+  "when": "2027년. 시작일 미확인",
+  "state": "soon",
+  "level": "기사",
+  "on": "2026-12-30",
+  "url": "https://www.segye.com/newsView/20261203521440"
+ },
+ {
+  "id": 223,
+  "group": "mind",
+  "name": "재난적의료비 지원",
+  "short": "재난적의료비 지원",
+  "icon": "health",
+  "by": "정부",
+  "ask": [
+   "대상: 중위소득 100% 이하 중심(200%까지 따로 심사), 재산 7억 원 이하",
+   "조건: 의료비가 소득 구간별 기준을 넘어야 함"
+  ],
+  "get": "본인부담 의료비의 50~80%, 연 5천만 원 한도",
+  "when": "퇴원 또는 마지막 진료 다음 날부터 180일 이내. 건강보험공단 1577-1000",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://www.nhis.or.kr/renewal_popup/poster/20260701_poster_longdesc_1.html"
+ },
+ {
+  "id": 224,
+  "group": "mind",
+  "name": "긴급복지 의료지원",
+  "short": "긴급복지 의료지원",
+  "icon": "health",
+  "by": "정부",
+  "ask": [
+   "대상: 중위소득 75% 이하(2026년 1인 1,923,179원), 재산 기준 있음",
+   "조건: 큰 병이나 부상. 퇴원 전에 요청"
+  ],
+  "get": "의료비 300만 원 이내",
+  "when": "상시. 구청, 동 행정복지센터, 전화 129",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/135200005005"
+ },
+ {
+  "id": 225,
+  "group": "mind",
+  "name": "정신건강복지센터·마음건강주치의 상담",
+  "short": "정신건강복지센터·마음건강주치의 상담",
+  "icon": "health",
+  "by": "구",
+  "ask": [
+   "대상: 시민 누구나",
+   "조건: 평일 9~18시. 위기 상담 1577-0199는 24시간"
+  ],
+  "get": "정신과 전문의 상담 무료",
+  "when": "상시(전화 예약). 동구 233-0468, 서구 350-4195, 남구 676-8236, 북구 267-5510, 광산구 941-8567",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://gmhc.kr/contents.do?M=0203000000&S=S01"
+ },
+ {
+  "id": 226,
+  "group": "mind",
+  "name": "마인드링크(청년정신건강센터)",
+  "short": "마인드링크",
+  "icon": "health",
+  "by": "시",
+  "min": 15,
+  "max": 34,
+  "ask": [
+   "대상: 정신 증상으로 치료받은 지 5년 이내(북구 거주자는 조건이 더 넓음)",
+   "조건: 세부 조건은 전화 확인"
+  ],
+  "get": "상담·프로그램 무료",
+  "when": "상시. 전화 062-267-3120",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://www.mindlink.or.kr/page/service/use"
+ },
+ {
+  "id": 227,
+  "group": "mind",
+  "name": "청년층 자살시도자 치료비 지원",
+  "short": "청년층 자살시도자 치료비 지원",
+  "icon": "health",
+  "by": "시",
+  "min": 15,
+  "max": 35,
+  "ask": [
+   "대상: 소득 상관없음",
+   "조건: 응급실에 온 사람, 센터 사례관리 동의",
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "연 100만 원 한도",
+  "when": "상시. 사업 기간은 2026-01-01~2026-12-31로 적혀 있음. 2027년 미확인",
+  "state": "open",
+  "read": "all",
+  "on": "2026-12-31",
+  "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261203005400214898",
+  "unsureFrom": "2027-01-01"
+ },
+ {
+  "id": 228,
+  "group": "fraud",
+  "name": "전세사기피해자 결정 신청",
+  "short": "전세사기피해자 결정 신청",
+  "icon": "home",
+  "by": "정부",
+  "ask": [
+   "대상: 전입신고와 확정일자를 갖춤, 보증금 5억 원 이하(최대 7억 원 이하), 여러 명이 피해를 봤거나 볼 것으로 예상됨, 임대인이 보증금을 돌려주지 않을 의도가 있다고 의심할 만한 상당한 이유가 있음",
+   "조건: 특별법은 2025-05-31 이전 첫 계약에 적용, 유효기간 2027-05-31"
+  ],
+  "get": "아래 지원(대출, 긴급 주거, 법률 지원 등)을 받을 자격",
+  "when": "2027-05-31까지. 광주 전세피해지원센터(시청 1층, 062-613-4871·4872)",
+  "state": "open",
+  "windows": [
+   [
+    null,
+    "2027-05-31"
+   ]
+  ],
+  "read": "all",
+  "on": "2026-12-31",
+  "url": "https://jeonse.kgeop.go.kr/victimRcpt/victimDcsnAply.do"
+ },
+ {
+  "id": 229,
+  "group": "fraud",
+  "name": "전세사기 피해자 최소지원금",
+  "short": "전세사기 피해자 최소지원금",
+  "icon": "home",
+  "by": "정부",
+  "ask": [
+   "대상: 피해자로 결정된 사람 중 돌려받는 돈이 보증금의 3분의 1보다 적은 사람",
+   "조건: 받으면 LH 공공임대 지원에서 빠짐"
+  ],
+  "get": "보증금의 3분의 1까지 모자란 만큼",
+  "when": "2026-11-10부터 온라인 접수, 11-13부터 현장 접수 병행. 결정일부터 3년. LH청약플러스",
+  "state": "open",
+  "windows": [
+   [
+    "2026-11-10",
+    null
+   ]
+  ],
+  "read": "part",
+  "on": "2026-12-31",
+  "url": "https://www.khug.or.kr/hug/homepage_file_upload/1__announcement_application.pdf"
+ },
+ {
+  "id": 230,
+  "group": "fraud",
+  "name": "전세사기 피해자 긴급 주거·저리 전세대출",
+  "short": "전세사기 피해자 긴급 주거·저리 전세대출",
+  "icon": "home",
+  "by": "정부",
+  "ask": [
+   "대상: 피해자 결정 또는 피해확인서. 저리 대출은 부부합산 소득 1.3억 원 이하",
+   "조건: 빌리는 돈(대출) 포함. 저리 대출은 자산 4.69억 원 이하(부부합산)"
+  ],
+  "get": "공공임대(LH·지방도시공사) 최대 2년 이내, 임차료의 70% 지원(관리비 등은 본인 부담). 저리 대출 연 1.2~2.7%, 2억 4천만 원 또는 임차보증금의 80% 중 적은 금액",
+  "when": "상시. 전세피해지원센터, LH, 은행",
+  "state": "open",
+  "read": "all",
+  "on": "2026-12-31",
+  "url": "https://www.khug.or.kr/jeonse/web/s01/s010002.jsp"
+ },
+ {
+  "id": 231,
+  "group": "fraud",
+  "name": "전세사기 피해자 무료 법률상담·소송 지원",
+  "short": "전세사기 피해자 무료 법률상담·소송 지원",
+  "icon": "home",
+  "by": "정부",
+  "ask": [
+   "대상: 무료 소송은 중위소득 125% 이하",
+   "조건: 피해 결정문 또는 확인서 필요"
+  ],
+  "get": "법률 상담 무료, 소송 지원(수임료 250만 원 한도는 요약만 확인), 법무사 비용 30% 할인, 심리상담 1670-5724",
+  "when": "상시. 전세피해지원센터, 법률구조공단 광주지부 062-224-7806",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://www.khug.or.kr/jeonse/web/s01/s010002.jsp"
+ },
+ {
+  "id": 232,
+  "group": "fraud",
+  "name": "전세사기 피해자 생활안정자금·대출이자(2027년)",
+  "short": "전세사기 피해자 생활안정자금·대출이자",
+  "icon": "home",
+  "by": "시",
+  "ask": [
+   "대상: 전세사기 피해자",
+   "조건: 둘 중 하나만 받는 방식으로 보도됨",
+   "사는 곳: 주소와 피해 주택이 모두 전남광주"
+  ],
+  "get": "광주 금액 미확인(옛 전남은 1인 100만 원 1회). 대출이자는 최대 1년, 월 10만 원 한도",
+  "when": "2027-01-01 시행. 접수 방법 미발표",
+  "state": "soon",
+  "on": "2026-12-30",
+  "url": "https://assem.jeonnam-gwangju.go.kr/vod/viewer.do?videoId=260"
+ },
+ {
+  "id": 233,
+  "group": "fraud",
+  "name": "전세사기 피해자 주거안정 지원(월세·이사비)",
+  "short": "전세사기 피해자 주거안정 지원",
+  "icon": "home",
+  "by": "시",
+  "ask": [
+   "대상: 전세사기 피해자로 결정된 사람",
+   "조건: 옛 광주 제도. 2027년에 계속하는지 미확인",
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "월세 월 30만 원씩 12개월, 이사비 100만 원 1회",
+  "when": "예산이 떨어질 때까지. 전화 062-613-4872",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://welfare.jeonnam-gwangju.go.kr/main/board/1/34/read/10278"
+ },
+ {
+  "id": 234,
+  "group": "fraud",
+  "name": "모범 부동산중개사무소 무료 상담·계약 동행",
+  "short": "모범 부동산중개사무소 무료 상담·계약 동행",
+  "icon": "home",
+  "by": "시",
+  "ask": [
+   "대상: 전월세 상담이 필요한 시민",
+   "조건: 지정 기간 2025-03-01~2027-02-28(동구 3, 서구 7, 남구 4, 북구 8, 광산구 8곳)"
+  ],
+  "get": "계약 상담과 동행 무료",
+  "when": "상시",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://www.gwangju.go.kr/build/contentsView.do?pageId=build185"
+ },
+ {
+  "id": 235,
+  "group": "fraud",
+  "name": "동구 1인 가구 청년 안심계약(중개보수 감면)",
+  "short": "동구 1인 가구 청년 안심계약",
+  "icon": "home",
+  "by": "구",
+  "gu": "동구",
+  "min": 19,
+  "max": 39,
+  "ask": [
+   "대상: 혼자 사는 청년",
+   "조건: 보증금 2억 원 미만, 지정된 착한 중개사무소 이용",
+   "사는 곳: 동구에 살거나 동구로 이사",
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "중개보수 20% 감면",
+  "when": "계약할 때. 전화 062-608-2323",
+  "state": "open",
+  "on": "2026-12-30",
+  "url": "https://www.donggu.kr/menu.es?mid=a10407110000"
+ },
+ {
+  "id": 236,
+  "group": "fraud",
+  "name": "광산구 찾아가는 안심상담·안심계약 동행",
+  "short": "광산구 찾아가는 안심상담·안심계약 동행",
+  "icon": "home",
+  "by": "구",
+  "gu": "광산구",
+  "ask": [
+   "대상: 동행은 혼자 사는 청년",
+   "지금 신청을 받는지 확인하세요."
+  ],
+  "get": "계약서 검토, 전문가가 계약에 같이 감",
+  "when": "2026년 사업. 2027년 미확인",
+  "state": "open",
+  "level": "기사",
+  "on": "2026-12-30",
+  "url": "https://siminilbo.co.kr/news/newsview.php?ncode=1160271636544078",
+  "unsureFrom": "2027-01-01"
+ },
+ {
+  "id": 901,
+  "group": "multi",
+  "name": "결혼이민자 통번역서비스",
+  "short": "통번역 서비스",
+  "icon": "chat",
+  "by": "정부",
+  "ask": [
+   "대상: 입국 초기의 결혼이민자와 다문화 가족",
+   "통역해 주는 언어는 가족센터나 다누리콜센터에서 확인하세요."
+  ],
+  "get": "의사소통 문제를 돕는 통역과 번역",
+  "when": "상시. 정부24, 패밀리넷이나 가족센터에서 신청 (다누리콜센터 1577-1366)",
+  "state": "open",
+  "read": "all",
+  "on": "2026-12-30",
+  "quote": "입국 초기 결혼이민자 및 다문화 가족의 의사소통 지원",
+  "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/WII000001240"
+ },
+ {
+  "id": 902,
+  "group": "multi",
+  "name": "다문화가족 방문교육 서비스",
+  "short": "방문교육",
+  "icon": "home",
+  "by": "정부",
+  "ask": [
+   "대상: 가족센터에 직접 가기 어려운 다문화 가족",
+   "소득에 따라 내는 돈이 있어요. 금액은 가족센터에 확인하세요."
+  ],
+  "get": "지도사가 집으로 찾아와 한국어교육, 부모교육, 자녀생활 서비스를 제공",
+  "when": "정부24에서 신청하거나 가족센터에 문의 (다누리콜센터 1577-1366)",
+  "state": "open",
+  "read": "all",
+  "on": "2026-12-30",
+  "quote": "가족센터에 직접 방문하기 어려운 다문화가족을 대상으로 지도사가 가정으로 직접 찾아가 한국어교육, 부모교육, 자녀생활 서비스를 제공합니다.",
+  "url": "https://www.gov.kr/portal/onestopSvc/multicultSvcListR",
+  "conflict": 903
+ },
+ {
+  "id": 903,
+  "group": "multi",
+  "name": "다문화가족 자녀 언어발달 지원",
+  "short": "자녀 언어발달 지원",
+  "icon": "baby",
+  "by": "정부",
+  "ask": [
+   "자녀가 12세 이하인가요?",
+   "언어치료 바우처나 방문교육의 자녀생활 서비스와 함께 받을 수 없어요. 가족센터에 확인하세요."
+  ],
+  "get": "자녀의 언어발달 상태를 평가하고 일대일 언어교육을 제공. 6개월이고 한 번 연장 가능",
+  "when": "정부24에서 신청하거나 가족센터에 문의 (다누리콜센터 1577-1366)",
+  "state": "open",
+  "read": "all",
+  "on": "2026-12-30",
+  "quote": "다문화가족 자녀의 언어발달 상태를 평가하고, 의사소통에 어려움을 가진 아동에게 적절한 언어교육을 실시하는 서비스입니다.",
+  "url": "https://www.gov.kr/portal/onestopSvc/multicultSvcListR",
+  "conflict": 902
+ },
+ {
+  "id": 904,
+  "group": "multi",
+  "name": "다문화가족 자녀 교육활동비",
+  "short": "자녀 교육활동비",
+  "icon": "cap",
+  "by": "정부",
+  "ask": [
+   "자녀가 7~18세인가요?",
+   "가구 소득이 기준중위소득 100% 이하인가요?",
+   "교육급여를 받고 있지 않나요? 함께 받을 수 없습니다."
+  ],
+  "get": "자녀 한 명에 초등학생 연 40만 원, 중학생 연 50만 원, 고등학생 연 60만 원",
+  "when": "2026년은 6/1~6/30에 가족센터에서 신청. 2027년부터 끝난다는 보도가 있어 가족센터에 확인 (1577-9337)",
+  "state": "closed",
+  "opens": [
+   "2026-06-01"
+  ],
+  "read": "all",
+  "on": "2026-12-30",
+  "quote": "(지원대상) 기준중위소득 100% 이하 다문화가족의 7세~18세 이하 자녀",
+  "url": "https://www.gov.kr/portal/gvrnPolicy/view/H2606000001295911"
+ }
+]

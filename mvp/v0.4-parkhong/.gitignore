@@ -1,0 +1,7 @@
+# 버셀이 묶은 화면
+/dist/
+.vercel
+node_modules/
+.env
+.env.*
+!.env.example
