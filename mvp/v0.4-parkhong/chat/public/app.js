@@ -53,13 +53,22 @@ function pairs(list, entries) {
   return list;
 }
 
-function policyItem({ title, onlyFor, fields, benefit, links }) {
+function policyItem({ title, onlyFor, status, fields, benefit, asks = [], notes = [], links }) {
   const item = make('li', 'policy');
   item.append(make('h2', '', title));
   // 모두 광주 정책이라 구 이름만 적는다. 예: 광주 북구 → 북구
   if (onlyFor) item.append(make('p', 'only', onlyFor.replaceAll('광주 ', '')));
+  if (status) item.append(make('p', 'only check', status)); // 예정, 접수 중인지 확인 필요
   item.append(pairs(make('dl', 'fields'), fields));
   if (benefit) item.append(make('p', 'benefit short', benefit));
+  if (asks.length) {
+    const list = make('ul');
+    list.append(...asks.map((text) => make('li', '', text)));
+    const box = make('div', 'asks');
+    box.append(make('h3', '', '확인할 것'), list);
+    item.append(box);
+  }
+  for (const note of notes) item.append(make('p', 'note', note));
   const row = make('p', 'links');
   for (const { label, url } of links) {
     if (!/^https?:\/\//.test(url)) continue;

@@ -104,3 +104,9 @@ test('관계없는 말에는 안내하고 이전 조건을 유지한다', () => 
   const out = reply({ ...none, onTopic: false }, state, [], TODAY);
   assert.deepEqual([out.type, out.state], ['notice', state]);
 });
+
+test('대출을 찾은 것이 아니면 대출을 뒤에 보여준다', () => {
+  const list = [policy('A', { tags: ['월세', '대출'] }), policy('B')];
+  assert.deepEqual(ids(list, user), ['B', 'A']);
+  assert.deepEqual(ids(list, { ...user, tags: ['월세', '대출'] }), ['A', 'B']);
+});

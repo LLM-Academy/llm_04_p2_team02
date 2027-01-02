@@ -3,7 +3,7 @@ import { EXTRACT_THINKING, MODELS } from '../config/models.js';
 // 화면의 예시 질문은 미리 뽑아 둔 조건을 써서 AI를 부르지 않는다.
 import presets from '../config/presets.json' with { type: 'json' };
 import tagConfig from '../config/tags.json' with { type: 'json' };
-import policies from '../data/policies.json' with { type: 'json' };
+import { findPolicies } from './app.js';
 import { remember } from './cache.js';
 import { QUESTIONS, reply } from './chat.js';
 import { EXTRACT_SYSTEM, buildExtractPrompt, extractSchema } from './extract.js';
@@ -30,5 +30,5 @@ export const needsAi = (message, state) => !extract.knows(message, state.lastAsk
 
 export async function ask(message, state, today) {
   const found = await extract(message, state.lastAsked);
-  return { found, ...reply(found, state, policies, today) };
+  return { found, ...reply(found, state, findPolicies, today, tagConfig.situations, message) };
 }

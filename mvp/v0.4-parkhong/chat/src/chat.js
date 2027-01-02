@@ -1,6 +1,6 @@
 // 챗봇1이 뽑은 조건을 모아 되묻거나 검색한다.
 import { DISTRICTS } from './extract.js';
-import { isBirthYear, search } from './search.js';
+import { PARENT, isBirthYear, search } from './search.js';
 
 export const QUESTIONS = {
   tags: '어떤 지원을 찾으세요? 예: 월세, 취업, 대출, 교통비',
@@ -35,7 +35,7 @@ export function cleanState(input, tagNames) {
   };
 }
 
-export function reply(found, state, policies, today) {
+export function reply(found, state, policies, today, situations, message) {
   const next = { ...state, asked: [...state.asked], lastAsked: null };
   if (found.elsewhere) return { type: 'notice', text: OUTSIDE, state };
   const hasNew = found.district || found.age !== null || found.birthYear || found.tags.length > 0;
@@ -58,10 +58,10 @@ export function reply(found, state, policies, today) {
     return { type: 'ask', slot: 'tags', text: QUESTIONS.tags, state: next };
   }
 
-  const result = search(policies, next, today);
+  const result = search(policies, next, today, situations, message);
   next.asked = next.asked.filter((slot) => slot !== 'tags');
-  // 나이를 몰라도 결과를 먼저 보여주고, 나이는 그 뒤에 한 번만 묻는다.
-  const askAge = result.total > 0 && next.age === null && next.birthYear === null && !next.asked.includes('age') && !found.declined;
+  // 나이를 몰라도 결과를 먼저 보여주고, 나이는 그 뒤에 한 번만 묻는다. 부모님 지원을 물으면 본인 나이는 묻지 않는다.
+  const askAge = result.total > 0 && !next.tags.includes(PARENT) && next.age === null && next.birthYear === null && !next.asked.includes('age') && !found.declined;
   if (askAge) {
     next.asked.push('age');
     next.lastAsked = 'age';

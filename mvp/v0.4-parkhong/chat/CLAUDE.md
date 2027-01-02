@@ -27,6 +27,7 @@
 
 ## 코드
 
+- 앱에도 있는 지원은 `data/policies.json`이 아니라 앱의 자료와 규칙으로 답한다(`src/app.js`). 앱에 새 지원을 더하면 `config/app.json`에 태그를 적는다.
 - Node.js + Express, 순수 HTML/CSS/JS. HTML 안에 스크립트를 쓰지 않는다.
 - 분야 없이 태그만 쓴다. 태그 목록은 `config/tags.json`, 모델 이름은 `config/models.js` 한 곳에서만 관리한다.
 - 검색은 AI 없이 코드로 한다.

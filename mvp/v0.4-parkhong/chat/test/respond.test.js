@@ -65,7 +65,7 @@ test('시연용으로 물으면 12월 30일 기준으로 찾는다', async (t) =
   t.mock.timers.enable({ apis: ['Date'], now: new Date('2027-01-04T10:00:00+09:00') });
   const titles = async (demo) => (await respond({ message: EXAMPLE, demo, state: { ...newState(), district: '북구', age: 27 } }, 'f')).json.items.map((x) => x.title);
   const [now, then] = [await titles(false), await titles(true)];
-  assert.ok(then.includes('전·월세 안심거래 상담소 운영'));
-  assert.ok(!now.includes('전·월세 안심거래 상담소 운영')); // 올해 사업이 끝남
+  assert.ok(then.includes('전월세 안심거래 상담소'));
+  assert.ok(!now.includes('전월세 안심거래 상담소')); // 올해 사업이 끝남
   assert.deepEqual(await titles('2020-01-01'), now); // 날짜를 마음대로 넣을 수는 없다
 });

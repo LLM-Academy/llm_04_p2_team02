@@ -25,9 +25,32 @@ export function periodText({ applyStatus, applyStart, applyEnd, applyText }) {
   return applyText ?? { none: '상시', unknown: '확인 필요' }[applyStatus] ?? `${applyStart ?? ''} ~ ${applyEnd ?? ''}`;
 }
 
+const field = (label, value) => ({ label, value, check: value === '확인 필요' });
+
+// 앱에도 있는 지원. 글은 모두 앱의 자료와 규칙에서 온 것이다.
+function appItem({ policy: p, onlyFor }) {
+  return {
+    id: p.id,
+    title: p.title,
+    onlyFor,
+    status: p.status ?? null,
+    fields: [
+      p.by && field('하는 곳', p.by),
+      p.target && field('대상', p.target),
+      p.ageStatus && field('나이', ageText(p)),
+      p.incomeStatus && field('소득', incomeText(p)),
+      field('신청 기간', p.applyText),
+    ].filter(Boolean),
+    benefit: p.benefit,
+    asks: p.asks,
+    notes: [p.loan, p.checked].filter(Boolean),
+    links: [{ label: p.linkTitle, url: p.url }],
+  };
+}
+
 // 화면에 필요한 값만 보낸다. "확인 필요"인 칸은 check로 표시한다.
 export function toItem({ policy, onlyFor }) {
-  const field = (label, value) => ({ label, value, check: value === '확인 필요' });
+  if (policy.app) return appItem({ policy, onlyFor });
   return {
     id: policy.id,
     title: policy.title,
@@ -39,6 +62,7 @@ export function toItem({ policy, onlyFor }) {
       field('신청 기간', periodText(policy)),
     ],
     benefit: policy.benefit,
+    notes: ['챗봇에만 있는 지원이에요. 앱 목록에는 나오지 않아요.'],
     links: [
       { label: policy.urlType === '신청 사이트' ? '신청 사이트 열기' : '안내 페이지 열기', url: policy.url },
       { label: '온통청년에서 원문 보기', url: policy.source.url },
